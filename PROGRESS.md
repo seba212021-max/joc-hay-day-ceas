@@ -6,10 +6,17 @@ Actualizat: 30 decembrie 2026. „Simulator” înseamnă Apple Watch Series 10 
 |---|---|---|
 | 0. Lanțul de instalare | IPA nesemnat din CI, script Windows verificat fără telefon | instalarea pe ceasul real |
 | 1. Reguli | gata: 43 de teste, 10.000 de secvențe la întâmplare, simulare de 60 de zile cu trei feluri de jucători | — |
-| 2. Harta și atingerea | gata în cod | confirmare pe ceas: atingere, coroană, 60 FPS |
+| 2. Harta și atingerea | gata; în simulator: recoltă trasă peste 9 câmpuri, zoom cu coroana | confirmare pe ceas: atingere, coroană, 60 FPS |
 | 3. Grafica | gata: 638 de desene în stilul din `STIL.md` | părerea ta |
-| 4. Meniuri și sisteme | gata în cod | echilibrare după joc real |
+| 4. Meniuri și sisteme | gata; în simulator toate cele 17 meniuri se deschid și se închid | echilibrare după joc real |
 | 5. Finisaj | tutorial, sunet, notificări, diagnostic, copii pe iPhone | test de 3 minute pe ceas, baterie |
+
+## Măsurat în simulator, pe ferma plină (nivel 50)
+| | Măsurat | Limită |
+|---|---|---|
+| Noduri pe ecran | 240–254 | 400 |
+| Desenări pe cadru (estimare din scenă) | 25–27 | 40 |
+| Memorie | 114 MB la pornire, apoi 41–45 MB | 200 MB |
 
 ## Ce nu este dovedit
 - **60 FPS pe ceas.** Simulatorul nu spune nimic despre viteza ceasului. Decide testul de 3 minute.
