@@ -1,0 +1,83 @@
+name: CI
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+concurrency: { group: 'ci-${{ github.ref }}', cancel-in-progress: true }
+permissions: { contents: write }
+env: { DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer }
+jobs:
+  reguli:
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path Packages/Ferma -c release -Xswiftc -enable-testing --parallel
+  ceas:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version && (which xcodegen || brew install xcodegen) && xcodegen generate
+      - name: Build pentru simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project FermaDeBuzunar.xcodeproj -scheme ProbaCeas -configuration Release -destination 'generic/platform=watchOS Simulator' -derivedDataPath build/sim ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build-for-testing 2>&1 | tee sim.log | grep -E 'error:|BUILD|\*\*' || { tail -60 sim.log; exit 1; }
+      - name: Capturi
+        run: bash scripts/ci-capturi.sh build/sim capturi "$(cat scripts/scene.txt)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: capturi, path: capturi }
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: (which xcodegen || brew install xcodegen) && xcodegen generate
+      - name: Build de dispozitiv, fără semnătură
+        run: |
+          set -o pipefail
+          V="${GITHUB_REF_NAME#v}"; [ "$GITHUB_REF_TYPE" = tag ] || V=$(sed -n 's/.*MARKETING_VERSION: "\(.*\)"/\1/p' project.yml)
+          xcodebuild -project FermaDeBuzunar.xcodeproj -scheme PhoneHost -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/dev MARKETING_VERSION="$V" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee dev.log | grep -E 'error:|warning: var|BUILD|\*\*' || { tail -60 dev.log; exit 1; }
+          mkdir -p ipa/Payload && cp -R build/dev/Build/Products/Release-iphoneos/PhoneHost.app ipa/Payload/
+          (cd ipa && zip -qry ../FermaDeBuzunar.ipa Payload) && bash scripts/verifica-ipa.sh FermaDeBuzunar.ipa
+          shasum -a 256 FermaDeBuzunar.ipa | tee FermaDeBuzunar.ipa.sha256
+      - uses: actions/upload-artifact@v4
+        with: { name: ipa, path: 'FermaDeBuzunar.ipa*' }
+  windows:
+    runs-on: windows-latest
+    needs: ipa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: ipa, path: ipa }
+      - name: Scriptul de reînnoire, fără telefon
+        shell: powershell
+        run: |
+          $env:FERMA_TEST = '1'; $env:FERMA_FOLDER = Join-Path $env:RUNNER_TEMP 'Ferma cu spatii'
+          $env:FERMA_IPA_LOCAL = "$PWD\ipa"
+          powershell -NoProfile -ExecutionPolicy Bypass -File instalare\reinnoieste.ps1
+          if ($LASTEXITCODE -ne 0) { throw "Cod $LASTEXITCODE" }
+          Get-ChildItem -Recurse $env:FERMA_FOLDER | Select-Object -First 30 FullName, Length
+          if (-not (Test-Path "$env:FERMA_FOLDER\FermaDeBuzunar.ipa")) { throw 'Lipseste IPA-ul' }
+          if (-not (Test-Path "$env:FERMA_FOLDER\WatchBridge\WatchBridge.exe")) { throw 'Lipseste WatchBridge' }
+          # IPA stricat: scriptul trebuie sa refuze si sa pastreze copia buna
+          $bun = (Get-FileHash "$env:FERMA_FOLDER\FermaDeBuzunar.ipa").Hash
+          Set-Content ipa\FermaDeBuzunar.ipa 'gresit'
+          powershell -NoProfile -ExecutionPolicy Bypass -File instalare\reinnoieste.ps1
+          if ((Get-FileHash "$env:FERMA_FOLDER\FermaDeBuzunar.ipa").Hash -ne $bun) { throw 'A inlocuit copia buna cu un fisier stricat' }
+          exit 0
+  publicare:
+    if: github.ref_type == 'tag'
+    needs: [reguli, ceas, ipa, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: ipa }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          sha256sum -c FermaDeBuzunar.ipa.sha256
+          gh release create "$GITHUB_REF_NAME" FermaDeBuzunar.ipa FermaDeBuzunar.ipa.sha256 instalare/REINNOIESTE.bat instalare/reinnoieste.ps1 instalare/reinnoieste.command --latest --title "Ferma de Buzunar $GITHUB_REF_NAME" --notes "IPA nesemnat (iPhone + Apple Watch). Pe Windows descarcă REINNOIESTE.bat și dă dublu-click. Pașii: INSTALARE.md din repo."

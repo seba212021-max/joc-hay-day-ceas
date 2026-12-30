@@ -1,0 +1,14 @@
+.DS_Store
+.build/
+build/
+DerivedData/
+*.xcodeproj
+*.ipa
+*.mobileprovision
+*.p12
+*.cer
+*.xcresult
+__pycache__/
+ArtPipeline/out/
+capturi/
+.unelte/
