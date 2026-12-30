@@ -280,7 +280,7 @@ private struct FishPanel: View {
     var body: some View {
         let f = session.farm
         VStack(spacing: 4) {
-            HStack { Knob("ui_x", "Închide", .rosu, side: 36) { session.close() }; Ink("Pescuit", 15); Spacer() }.padding(.leading, 14).padding(.top, 8)
+            Headline("Pescuit")
             TimelineView(.animation(minimumInterval: 1.0 / 30, paused: start == nil)) { tl in
                 let t = start.map { tl.date.timeIntervalSince($0) } ?? 0, y = fish(t)
                 HStack(spacing: 14) {
@@ -290,9 +290,9 @@ private struct FishPanel: View {
                     VStack(spacing: 6) { Pic("ui_undita", 48); if start != nil { Bar(part: t / length, text: span(max(0, length - t))); Ink("\(Int(min(1, inside / length) * 100))%", 17) } else if let result { Pic("peste", 34); Ink(result == 0 ? "A scăpat!" : "+\(result)", 15) } else { Note("Ține pluta pe pește", 12, .white) } }.frame(width: 92)
                 }.onChange(of: tl.date) { _, d in tick(d, t) }
             }
-            HStack { Pic("momeala", 22); Ink("\(f.bait)/5", 13); Plank("Aruncă", f.bait > 0 && start == nil ? .verde : .gri) { cast() } }
+            HStack { Pic("momeala", 22); Ink("\(f.bait)/5", 13); Plank("Aruncă", f.bait > 0 && start == nil ? .verde : .gri) { cast() } }.padding(.leading, 48)
             Spacer(minLength: 0)
-        }.frame(maxWidth: .infinity, maxHeight: .infinity).background(Timber()).focusable().focused($focus).digitalCrownRotation($crown, from: 0.1, through: 0.9, sensitivity: .medium, isContinuous: false, isHapticFeedbackEnabled: false).onAppear { focus = true }.accessibilityIdentifier("meniu")
+        }.frame(maxWidth: .infinity, maxHeight: .infinity).background(Timber()).focusable().focused($focus).digitalCrownRotation($crown, from: 0.1, through: 0.9, sensitivity: .medium, isContinuous: false, isHapticFeedbackEnabled: false).onAppear { focus = true }.overlay(alignment: .bottomLeading) { Shut { session.close() } }.accessibilityIdentifier("meniu")
     }
     private func cast() { guard start == nil else { return }; guard session.farm.bait > 0 else { session.say("Momeala revine în curând"); session.buzz(.failure, true); return }; focus = true; result = nil; inside = 0; last = nil; seed = .random(in: 0...6); start = Date(); session.sound.play("apa") }
     private func tick(_ d: Date, _ t: Double) {
@@ -323,14 +323,14 @@ private struct WheelPanel: View {
         ZStack(alignment: .top) {
             Timber()
             VStack(spacing: 2) {
-                HStack { Knob("ui_x", "Închide", .rosu, side: 36) { if !busy { session.close() } }; Ink("Roata", 15); Spacer() }.padding(.leading, 14).padding(.top, 8)
+                Headline("Roata")
                 ZStack {
                     ZStack { ForEach(0..<8, id: \.self) { k in Slice(k: k).fill([Paint.berry, Paint.cream, Paint.gold, Paint.sky][k % 4]); Slice(k: k).stroke(Paint.ink, lineWidth: 1.2); VStack(spacing: -2) { Pic(face(p[k]).0, 24); Ink(short(face(p[k]).1), 10) }.offset(y: -48).rotationEffect(.degrees(Double(k) * 45)) }; Circle().strokeBorder(Paint.bark, lineWidth: 5); Circle().strokeBorder(Paint.ink, lineWidth: 1.2); Pic("b_galben", 30) }.frame(width: 148, height: 148).rotationEffect(.degrees(angle))
                     Pic("fx_indica", 24).offset(y: -76)
                 }
-                if let won, !busy { HStack { Pic(face(p[won]).0, 24); Ink("+\(short(face(p[won]).1))", 15) } } else { Plank(free ? "Învârte" : "Revino mâine", free && !busy ? .verde : .gri) { spin() } }
+                Group { if let won, !busy { HStack { Pic(face(p[won]).0, 24); Ink("+\(short(face(p[won]).1))", 15) } } else { Plank(free ? "Învârte" : "Revino mâine", free && !busy ? .verde : .gri) { spin() } } }.padding(.leading, 48)
             }
-        }.accessibilityIdentifier("meniu")
+        }.overlay(alignment: .bottomLeading) { Shut { if !busy { session.close() } } }.accessibilityIdentifier("meniu")
     }
     private func spin() {
         guard !busy else { return }; guard let e = session.run(.spin(session.day)) else { return }; var w = 0; for case .chest(let k) in e { w = k }; busy = true

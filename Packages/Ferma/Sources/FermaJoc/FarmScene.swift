@@ -55,13 +55,15 @@ import SpriteKit
     }
     /// Ridică nodurile unui lucru din lista lui de imagini.
     func raise(_ p: Piece, _ l: [Look], x: Double, y: Double, seed: Int) {
-        fresh = true; p.all.forEach { $0.removeFromParent() }; p.body = []; p.flat = []; p.night = []; p.beasts = []; p.away = false; p.sways = l.contains { $0.layer == .soil } || l.first?.name.hasPrefix("pom_") == true || l.first?.name.hasPrefix("tufa_") == true; let c = Iso.point(x, y); p.x = c.x; p.y = c.y
+        fresh = true; p.all.forEach { $0.removeFromParent() }; p.body = []; p.flat = []; p.night = []; p.beasts = []; p.away = false; p.sways = l.contains { $0.layer == .soil } || l.first?.name.hasPrefix("pom_") == true || l.first?.name.hasPrefix("tufa_") == true; let c = Iso.point(x, y); p.x = c.x; p.y = c.y; let pen = l.first?.name.hasPrefix("baza_tarc") == true
         for (k, n) in l.enumerated() {
             var q = at(x + n.x, y + n.y); let depth = x + y + n.x + n.y + n.deep
             func flat(_ name: String, _ level: Double) { if let u = atlas.sprite(name) { u.position = q; u.zPosition = level + depth * 0.01 + Double(k) * 0.0001; world.addChild(u); p.flat.append(u) } }
             switch n.layer { case .ground: flat(n.name, 1); continue; case .soil: flat(n.name, 2); continue; case .body: break }
             if !n.shade.isEmpty { flat("u_" + n.shade, 3) }; let fr = atlas.frames(n.name); guard let a = fr.first else { continue }
-            q.y += n.lift; q.x += n.side; let b = SKSpriteNode(texture: a.texture, size: a.size); b.anchorPoint = a.anchor; b.position = q; b.zPosition = n.deep >= 3 && n.deep < 4 ? (n.name == "fx_balon" ? 140 : 142) + depth * 0.01 : 10 + depth + Double(k) * 0.0001   // bulele stau toate deasupra, pe două straturi, ca să se deseneze din două mișcări
+            q.y += n.lift; q.x += n.side; let b = SKSpriteNode(texture: a.texture, size: a.size); b.anchorPoint = a.anchor; b.position = q
+            // Bulele și produsele gata stau toate deasupra, pe două straturi; un țarc, cu gard și animale, este un singur bloc. Așa se desenează din puține mișcări.
+            b.zPosition = n.name == "fx_balon" ? 140 + depth * 0.01 : n.name.hasPrefix("i_") ? 142 + depth * 0.01 : pen ? 10 + x + y + (depth - x - y) * 0.01 : 10 + depth + Double(k) * 0.0001
             if n.name.hasPrefix("i_") { b.setScale(0.55); b.run(.repeatForever(.sequence([.moveBy(x: 0, y: 5, duration: 0.45), .moveBy(x: 0, y: -5, duration: 0.45)]))) }
             if n.name == "fx_balon" { b.run(.repeatForever(.sequence([.scale(to: 1.06, duration: 0.6), .scale(to: 0.97, duration: 0.6)]))) }
             if fr.count == 40 || n.name.hasPrefix("p_") { let w = Beast(b, fr, q); w.shade = p.flat.last; p.beasts.append(w) } else if fr.count > 1 { b.run(.sequence([.wait(forDuration: Double((seed * 7 + k * 5) % 10) / 10), .repeatForever(.animate(with: fr.map(\.texture), timePerFrame: 0.12))])) }

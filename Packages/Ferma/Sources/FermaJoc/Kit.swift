@@ -78,14 +78,24 @@ struct Card<C: View>: View {
     @ViewBuilder let content: C
     var body: some View { content.padding(7).frame(maxWidth: .infinity).background(RoundedRectangle(cornerRadius: 12).fill(LinearGradient(colors: [.white, Paint.cream], startPoint: .top, endPoint: .bottom))).overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Paint.wood.opacity(0.8), lineWidth: 1.6)) }
 }
+/// Titlul stă lângă ceasul sistemului; acolo atingerile nu ajung la joc, deci nu se pune niciun buton.
+struct Headline: View {
+    let text: String; init(_ t: String) { text = t }
+    var body: some View { HStack { Ink(text, 16).lineLimit(1).minimumScaleFactor(0.6); Spacer(minLength: 60) }.frame(height: 34).padding(.leading, 20).padding(.top, 9) }
+}
+/// Butonul de închidere, mereu în stânga jos, sub degetul mare.
+struct Shut: View {
+    let action: () -> Void
+    var body: some View { Knob("ui_x", "Închide", .rosu, side: 44, action: action).padding(.leading, 14).padding(.bottom, 6) }
+}
 /// Meniu pe tot ecranul: scânduri, titlu, buton de închidere. Coroana derulează. Conținutul primește ora curentă, reîmprospătată în fiecare secundă.
 struct Board<C: View>: View {
     let title: String, close: () -> Void; @ViewBuilder let content: (Double) -> C
     var body: some View {
         VStack(spacing: 0) {
-            HStack { Knob("ui_x", "Închide", .rosu, side: 36, action: close); Ink(title, 15).lineLimit(1).minimumScaleFactor(0.6); Spacer(minLength: 52) }.padding(.leading, 14).padding(.top, 8).padding(.bottom, 1)
-            TimelineView(.periodic(from: .now, by: 1)) { t in ScrollView { VStack(spacing: 6) { content(t.date.timeIntervalSince1970) }.padding(.horizontal, 10).padding(.top, 3).padding(.bottom, 34) }.scrollIndicators(.hidden) }
-        }.background(Timber()).accessibilityIdentifier("meniu")
+            Headline(title)
+            TimelineView(.periodic(from: .now, by: 1)) { t in ScrollView { VStack(spacing: 6) { content(t.date.timeIntervalSince1970) }.padding(.horizontal, 10).padding(.top, 3).padding(.bottom, 58) }.scrollIndicators(.hidden) }
+        }.background(Timber()).overlay(alignment: .bottomLeading) { Shut(action: close) }.accessibilityIdentifier("meniu")
     }
 }
 struct Timber: View {

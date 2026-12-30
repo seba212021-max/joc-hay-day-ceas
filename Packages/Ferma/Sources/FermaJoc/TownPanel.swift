@@ -15,8 +15,9 @@ struct TownPanel: View {
             Color(red: 0.62, green: 0.78, blue: 0.22)
             GeometryReader { g in ZStack { TimelineView(.periodic(from: .now, by: 1)) { c in map(f, c.date.timeIntervalSince1970) } }.frame(width: g.size.width, height: g.size.height).offset(x: at.width + drag.width, y: at.height + drag.height) }
                 .contentShape(Rectangle()).gesture(DragGesture(minimumDistance: 8).onChanged { drag = $0.translation }.onEnded { v in at = CGSize(width: min(110, max(-110, at.width + v.translation.width)), height: min(90, max(-90, at.height + v.translation.height))); drag = .zero })
-            HStack { Knob("ui_x", "Închide", .rosu, side: 38) { session.close() }; Ink(t.repaired ? "Satul, nivel \(t.level)" : "Gara veche", 14); Spacer() }.padding(.leading, 14).padding(.top, 8)
-            VStack { Spacer(); TimelineView(.periodic(from: .now, by: 1)) { c in footer(f, c.date.timeIntervalSince1970) }.padding(.horizontal, 12).padding(.bottom, 14) }
+            Headline(t.repaired ? "Satul, nivel \(t.level)" : "Gara veche").allowsHitTesting(false)
+            VStack { Spacer(); TimelineView(.periodic(from: .now, by: 1)) { c in footer(f, c.date.timeIntervalSince1970) }.frame(maxWidth: .infinity).padding(.leading, 62).padding(.trailing, 10).padding(.bottom, 14) }
+            VStack { Spacer(); HStack { Shut { session.close() }; Spacer() } }
             if let shop { ShopSheet(session: session, id: shop) { self.shop = nil } }
         }.ignoresSafeArea().onAppear { image = AtlasTable.image("oras", "jpg") }.onDisappear { image = nil }.accessibilityIdentifier("meniu")
     }

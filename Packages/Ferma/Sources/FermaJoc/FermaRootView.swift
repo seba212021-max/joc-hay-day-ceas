@@ -54,7 +54,7 @@ private struct GameView: View {
             .focusable(session.panel == nil).focused($focused).digitalCrownRotation($crown, from: -1000, through: 1000, by: 1, sensitivity: .low, isContinuous: true, isHapticFeedbackEnabled: false)
             .onChange(of: crown) { _, v in let n = Int((v / 6).rounded()); if n != notch { if scene.zoom(n > notch ? 1 : -1) { session.buzz(.click) }; notch = n } }
             .accessibilityElement().accessibilityLabel("Ferma").accessibilityValue("\(session.farm.counters["recoltat"] ?? 0)").accessibilityIdentifier("harta")
-        Hud(session: session, onExit: onExit).opacity(session.panel == nil ? 1 : 0).allowsHitTesting(session.panel == nil).accessibilityHidden(session.panel != nil)
+        if session.panel == nil { Hud(session: session, onExit: onExit) }
         if let p = session.panel {
             Color.clear.frame(width: 0, height: 0).onChange(of: p, initial: true) { _, v in if v == .diagnostics { scene.figures() } }
             PanelView(session: session, panel: p, onExit: onExit) { finish("") }.transition(.scale(scale: 0.85).combined(with: .opacity)).onDisappear { focused = true }

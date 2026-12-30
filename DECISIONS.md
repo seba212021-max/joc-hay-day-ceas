@@ -18,6 +18,7 @@
 - Coroana trece prin trei trepte de zoom, cu alunecare între ele. Zoom-ul continuu ar fi lăsat sprite-urile la scări la care se văd neclar.
 - `ignoresSiblingOrder` nu poate fi setat prin `SpriteView` pe watchOS; ordinea se ține prin `zPosition`, iar desenele care stau împreună sunt pe aceeași pagină de atlas.
 - Atlasul este împărțit după ordinea de desenare, nu după temă: umbrele, solul, plantele, copacii și decorul pe o pagină, animalele cu gardurile lor pe alta. Fiecare schimbare de pagină costă o desenare.
+- Butonul de închidere stă în stânga jos. În fâșia de sus, lângă ceasul sistemului, testele au arătat că atingerile nu ajung la joc.
 - Meniurile au cel mult două niveluri: harta, meniul, foaia lui.
 - Testul de 3 minute rulează pe cea mai încărcată fermă demonstrativă, cu jocul automat pornit și camera în mișcare.
 - `WCSession` este folosit doar de aplicațiile gazdă (`Apps/Shared/Bridge.swift`), prin protocoalele `FermaLink` și `FermaWatchLink`. Așa, mai multe jocuri pot împărți aceeași sesiune. Mesajele au cheia `ferma`.
