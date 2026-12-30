@@ -167,7 +167,7 @@ private struct OrdersPanel: View {
                 Card { if o.readyAt > now { HStack { Pic("ui_ceas", 26); Note("Comandă nouă în \(span(o.readyAt - now))", 12); Spacer(minLength: 0) } } else { VStack(spacing: 4) {
                     HStack(spacing: 4) { Pic("fata_" + o.person, 34); Needs(farm: f, needs: o.needs); Spacer(minLength: 0) }
                     HStack(spacing: 4) { VStack(alignment: .leading, spacing: 0) { HStack(spacing: 2) { Pic("ui_moneda", 15); Note(short(o.coins), 12) }; HStack(spacing: 2) { Pic("ui_stea", 15); Note("\(o.xp)", 12) } }; Spacer(minLength: 0)
-                        Knob("ui_x", "Refuză comanda", .rosu, side: 34) { session.act(.discard(o.id)) }
+                        Knob("ui_x", "Refuză comanda", .crem, side: 34) { session.act(.discard(o.id)) }
                         Plank("Trimite", f.has(o.needs) && f.truck == nil ? .verde : .gri) { if session.act(.deliver(o.id)) { session.buzz(.success, true); session.close(); session.onFocus?(.truck) } } } } } }
             }
         }

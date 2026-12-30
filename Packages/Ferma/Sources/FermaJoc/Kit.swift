@@ -54,7 +54,7 @@ struct Plank: View {
                 .padding(.horizontal, 10).frame(minWidth: 52, minHeight: 36)
                 .background(RoundedRectangle(cornerRadius: 13).fill(tone.color)).overlay(RoundedRectangle(cornerRadius: 13).fill(LinearGradient(colors: [.white.opacity(0.45), .clear, .black.opacity(0.14)], startPoint: .top, endPoint: .bottom)))
                 .overlay(RoundedRectangle(cornerRadius: 13).strokeBorder(Paint.cream, lineWidth: 2).padding(1.5)).overlay(RoundedRectangle(cornerRadius: 13).strokeBorder(Paint.ink, lineWidth: 1.8)).padding(.vertical, 2).contentShape(Rectangle())
-        }.buttonStyle(Squash()).accessibilityLabel([text, amount ?? ""].filter { !$0.isEmpty }.joined(separator: " "))
+        }.buttonStyle(Squash()).accessibilityLabel([text, amount ?? ""].filter { !$0.isEmpty }.joined(separator: " ")).layoutPriority(text.isEmpty ? 1 : 0)
     }
 }
 /// Ce lipsește se vede cu roșu.
@@ -83,10 +83,10 @@ struct Headline: View {
     let text: String; init(_ t: String) { text = t }
     var body: some View { HStack { Ink(text, 16).lineLimit(1).minimumScaleFactor(0.6); Spacer(minLength: 60) }.frame(height: 34).padding(.leading, 20).padding(.top, 9) }
 }
-/// Butonul de închidere, mereu în stânga jos, sub degetul mare.
+/// Butonul de închidere, mereu în stânga jos. Desenul este mic, ca să nu acopere rândurile; ținta are 50 de puncte.
 struct Shut: View {
     let action: () -> Void
-    var body: some View { Knob("ui_x", "Închide", .rosu, side: 44, action: action).padding(.leading, 14).padding(.bottom, 6) }
+    var body: some View { Button(action: action) { ZStack { Pic("b_rosu", 36); Pic("ui_x", 24) }.frame(width: 50, height: 50).contentShape(Rectangle()) }.buttonStyle(Squash()).accessibilityLabel("Închide").padding(.leading, 5).padding(.bottom, 2) }
 }
 /// Meniu pe tot ecranul: scânduri, titlu, buton de închidere. Coroana derulează. Conținutul primește ora curentă, reîmprospătată în fiecare secundă.
 struct Board<C: View>: View {
@@ -95,7 +95,7 @@ struct Board<C: View>: View {
         VStack(spacing: 0) {
             Headline(title)
             TimelineView(.periodic(from: .now, by: 1)) { t in ScrollView { VStack(spacing: 6) { content(t.date.timeIntervalSince1970) }.padding(.horizontal, 10).padding(.top, 3).padding(.bottom, 58) }.scrollIndicators(.hidden) }
-        }.background(Timber()).overlay(alignment: .bottomLeading) { Shut(action: close) }.accessibilityIdentifier("meniu")
+        }.background(Timber()).overlay(alignment: .bottom) { LinearGradient(colors: [.clear, Paint.bark.opacity(0.85)], startPoint: .top, endPoint: .bottom).frame(height: 40).ignoresSafeArea().allowsHitTesting(false) }.overlay(alignment: .bottomLeading) { Shut(action: close) }.accessibilityIdentifier("meniu")
     }
 }
 struct Timber: View {

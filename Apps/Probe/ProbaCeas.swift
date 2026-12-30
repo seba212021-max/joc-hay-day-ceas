@@ -28,12 +28,13 @@ import XCTest
     func testTutorialul() {
         start("start")
         func sweep() { at(0, 9).press(forDuration: 0.1, thenDragTo: at(40, 34)); at(-20, 22).press(forDuration: 0.1, thenDragTo: at(20, 47)) }
-        at(0, 9).tap(); press("Seceră"); photo("tutorial 1"); sweep(); photo("tutorial 2"); XCTAssertTrue(seen("Alege grâul", "pământul gol"), "Recolta nu s-a încheiat"); sleep(2)   // tava cu semințe se deschide singură
+        at(0, 9).tap(); press("Seceră"); sleep(1); photo("tutorial 1"); sweep(); photo("tutorial 2"); XCTAssertTrue(seen("Alege grâul", "pământul gol"), "Recolta nu s-a încheiat"); sleep(2)   // tava cu semințe se deschide singură
         if !button("Grâu").exists { at(0, 9).tap() }; press("Grâu"); sweep(); photo("tutorial 3"); XCTAssertTrue(seen("cuptorul"), "Semănatul nu s-a încheiat"); sleep(2)
         at(0, 0).tap(); press("Produ Pâine de casă"); photo("tutorial 4"); if button("Închide").waitForExistence(timeout: 3) { button("Închide").tap() }; XCTAssertTrue(seen("găinile"), "Pâinea nu s-a pus la copt"); sleep(2)
         at(0, 9).tap(); let feed = a.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Grăun'")).firstMatch; XCTAssertTrue(feed.waitForExistence(timeout: 10)); feed.tap(); at(-6, 4).press(forDuration: 0.1, thenDragTo: at(10, 14))
         XCTAssertTrue(seen("Atinge găinile", t: 200), "Ouăle nu au apărut"); photo("tutorial 5"); sleep(2)
-        at(0, 9).tap(); press("Coș"); at(-6, 4).press(forDuration: 0.1, thenDragTo: at(10, 14)); XCTAssertTrue(button("Meniu").waitForExistence(timeout: 15), "Tutorialul nu s-a încheiat")
+        at(0, 9).tap(); press("Coș"); at(-6, 4).press(forDuration: 0.1, thenDragTo: at(10, 14))
+        if seen("Nivel nou") { photo("tutorial 6"); press("Închide") }; XCTAssertTrue(button("Meniu").waitForExistence(timeout: 15), "Tutorialul nu s-a încheiat")
     }
     func testTragePesteNouaCampuri() {
         start("culturi"); let was = harvested   // harta pornește de la celula (18, 18); un pas în x este (19,8; 12,7) puncte, un pas în y (-19,8; 12,7)
@@ -42,11 +43,18 @@ import XCTest
         photo("lan 2"); XCTAssertGreaterThanOrEqual(harvested - was, 9, "Prea puține câmpuri recoltate")
         if button("Închide").exists { button("Închide").tap() }; XCUIDevice.shared.rotateDigitalCrown(delta: -1.5, velocity: 1); sleep(1); photo("coroana"); XCTAssertTrue(button("Meniu").waitForExistence(timeout: 10))
     }
+    /// Derulează până când butonul stă în zona liberă: sus atingerile merg la ceasul sistemului, iar în stânga jos este „Închide”.
+    private func reveal(_ b: XCUIElement) {
+        for _ in 0..<14 { let f = b.exists ? b.frame : .zero, h = a.frame.height
+            if f.midY > 80, f.midY < h - 24, !(f.minX < 60 && f.midY > h - 68) { return }
+            let up = f == .zero || f.midY >= h - 68; at(35, up ? 40 : -10).press(forDuration: 0.05, thenDragTo: at(35, up ? -15 : 40), withVelocity: .slow, thenHoldForDuration: 0.2) }
+    }
     func testFiecareMeniu() {
         start("plina")
-        for n in ["Magazin", "Hambar", "Siloz", "Comenzi", "Tarabă", "Ziar", "Vizitatori", "Roată", "Realizări", "Prieteni", "Ajutor", "Barcă", "Întrecere", "Mină", "Pescuit", "Sat", "Setări"] {
-            press("Meniu"); XCTAssertTrue(button("Magazin").waitForExistence(timeout: 10), "Meniul nu s-a deschis"); sleep(1); let b = button(n); var k = 0; while !(b.exists && b.isHittable) && k < 6 { a.swipeUp(velocity: .slow); k += 1 }; XCTAssertTrue(b.exists, "Lipsește meniul „\(n)”"); b.tap()
-            let x = button("Închide"); XCTAssertTrue(x.waitForExistence(timeout: 10), "„\(n)” nu se poate închide"); sleep(1); photo("meniu " + n); x.tap(); XCTAssertTrue(button("Meniu").waitForExistence(timeout: 10), "„\(n)” nu s-a închis")
+        for (n, title) in [("Magazin", "Magazin"), ("Hambar", "Hambar"), ("Siloz", "Siloz"), ("Comenzi", "Comenzi"), ("Tarabă", "Taraba"), ("Ziar", "Foaia Satului"), ("Vizitatori", "Vizitatori"), ("Roată", "Roata"), ("Realizări", "Realizări"), ("Prieteni", "Prieteni"), ("Ajutor", "Miron ajută"), ("Barcă", "Barca"), ("Întrecere", "Întrecere"), ("Mină", "Mina veche"), ("Pescuit", "Pescuit"), ("Sat", "Satul"), ("Setări", "Setări")] {
+            press("Meniu"); XCTAssertTrue(seen("Ferma mea"), "Meniul nu s-a deschis"); sleep(1); let b = button(n); reveal(b); XCTAssertTrue(b.exists, "Lipsește meniul „\(n)”"); b.tap()
+            let open = NSPredicate(format: "exists == false"), gone = XCTNSPredicateExpectation(predicate: open, object: a.descendants(matching: .any).matching(NSPredicate(format: "label == 'Ferma mea'")).firstMatch); XCTAssertEqual(XCTWaiter.wait(for: [gone], timeout: 10), .completed, "„\(n)” nu s-a deschis"); XCTAssertTrue(seen(title), "„\(n)” a deschis alt meniu")
+            sleep(1); photo("meniu " + n); press("Închide"); XCTAssertTrue(button("Meniu").waitForExistence(timeout: 10), "„\(n)” nu s-a închis")
         }
     }
 }
