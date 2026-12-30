@@ -9,7 +9,7 @@ Totul de mai jos este **netestat pe ceas**: aici am avut doar simulatorul. Bifea
 - [ ] După 7 zile: jocul nu mai pornește, îl reînnoiești, ferma este la loc.
 
 ## Viteză
-- [ ] Meniu > Setări > apasă de 5 ori pe versiune > **Test de 3 minute**. Trimite-mi textul de la final. TRECUT înseamnă cel puțin 59 FPS în medie și sub 1% cadre peste 20 ms. Până atunci, 60 FPS este **nedovedit**.
+- [ ] Menu > Settings > apasă de 5 ori pe versiune > **3-minute test**. Trimite-mi textul de la final. PASS înseamnă cel puțin 59 FPS în medie și sub 1% cadre peste 20 ms. Până atunci, 60 FPS este **nedovedit**.
 - [ ] După 10 minute de joc, ceasul nu este fierbinte și jocul nu sacadează.
 
 ## Atingere
@@ -26,5 +26,5 @@ Totul de mai jos este **netestat pe ceas**: aici am avut doar simulatorul. Bifea
 - [ ] Închizi jocul cu o cultură în lucru: vine o singură notificare, în afara orelor de liniște.
 - [ ] Lași mâna jos 2 minute, apoi revii: jocul continuă, iar timpul a trecut corect.
 - [ ] Pescuitul cu coroana (nivelul 27) este greu, dar se poate.
-- [ ] Pe iPhone: „Ia o copie de pe ceas” primește ferma; „Pune o fermă pe ceas…” cere confirmare pe ceas.
+- [ ] Pe iPhone: „Back up from watch” primește ferma; „Send a farm to the watch…” cere confirmare pe ceas.
 - [ ] Bateria: câte procente consumă 15 minute de joc.

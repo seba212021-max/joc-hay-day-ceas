@@ -1,6 +1,6 @@
 # Ferma de Buzunar
 
-Un joc de fermă făcut pentru Apple Watch Series 10 (46 mm). Se joacă direct pe ceas, în limba română.
+Un joc de fermă făcut pentru Apple Watch Series 10 (46 mm). Se joacă direct pe ceas, cu textele în engleză (pe ceas apare ca „Farm”, pe iPhone ca „Pocket Farm”).
 
 - **Instalare și reînnoire:** [INSTALARE.md](INSTALARE.md)
 - **Ce este gata și ce nu:** [PROGRESS.md](PROGRESS.md)

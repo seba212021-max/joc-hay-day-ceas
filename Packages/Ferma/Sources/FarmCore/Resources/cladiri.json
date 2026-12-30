@@ -1,7 +1,7 @@
 [
  {
   "id": "cuptor",
-  "name": "Cuptor de lut",
+  "name": "Clay Oven",
   "level": 1,
   "cost": 25,
   "buildSeconds": 30,
@@ -12,7 +12,7 @@
  },
  {
   "id": "moara",
-  "name": "Moară de vânt",
+  "name": "Windmill",
   "level": 3,
   "cost": 40,
   "buildSeconds": 60,
@@ -23,7 +23,7 @@
  },
  {
   "id": "laptarie",
-  "name": "Lăptărie",
+  "name": "Creamery",
   "level": 6,
   "cost": 220,
   "buildSeconds": 900,
@@ -34,7 +34,7 @@
  },
  {
   "id": "zaharie",
-  "name": "Fierbătoare de zahăr",
+  "name": "Sugar Boiler",
   "level": 7,
   "cost": 480,
   "buildSeconds": 1800,
@@ -45,7 +45,7 @@
  },
  {
   "id": "floricele",
-  "name": "Căruță cu floricele",
+  "name": "Popcorn Cart",
   "level": 8,
   "cost": 800,
   "buildSeconds": 2700,
@@ -56,7 +56,7 @@
  },
  {
   "id": "gratar",
-  "name": "Vatră cu grătar",
+  "name": "Grill Hearth",
   "level": 9,
   "cost": 1200,
   "buildSeconds": 3600,
@@ -67,7 +67,7 @@
  },
  {
   "id": "placintarie",
-  "name": "Plăcintărie",
+  "name": "Pie House",
   "level": 12,
   "cost": 2600,
   "buildSeconds": 10800,
@@ -78,7 +78,7 @@
  },
  {
   "id": "presa",
-  "name": "Presă de suc",
+  "name": "Juice Press",
   "level": 13,
   "cost": 3400,
   "buildSeconds": 14400,
@@ -89,7 +89,7 @@
  },
  {
   "id": "razboi",
-  "name": "Război de țesut",
+  "name": "Weaving Loom",
   "level": 15,
   "cost": 3300,
   "buildSeconds": 18000,
@@ -100,7 +100,7 @@
  },
  {
   "id": "cazan",
-  "name": "Cazan de dulceață",
+  "name": "Jam Cauldron",
   "level": 17,
   "cost": 4200,
   "buildSeconds": 21600,
@@ -111,7 +111,7 @@
  },
  {
   "id": "cofetarie",
-  "name": "Cofetărie",
+  "name": "Pastry Shop",
   "level": 20,
   "cost": 6000,
   "buildSeconds": 28800,
@@ -122,7 +122,7 @@
  },
  {
   "id": "bucatarie",
-  "name": "Bucătărie de vară",
+  "name": "Summer Kitchen",
   "level": 22,
   "cost": 7400,
   "buildSeconds": 32400,
@@ -133,7 +133,7 @@
  },
  {
   "id": "topitorie",
-  "name": "Topitorie",
+  "name": "Smeltery",
   "level": 24,
   "cost": 9000,
   "buildSeconds": 36000,
@@ -144,7 +144,7 @@
  },
  {
   "id": "croitorie",
-  "name": "Atelier de port",
+  "name": "Folk Tailor",
   "level": 27,
   "cost": 11500,
   "buildSeconds": 43200,

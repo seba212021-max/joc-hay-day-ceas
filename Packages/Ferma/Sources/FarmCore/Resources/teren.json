@@ -9,7 +9,7 @@
    "level": 1,
    "need": 0,
    "coins": 0,
-   "name": "Curtea veche"
+   "name": "Old Yard"
   },
   {
    "id": "4_3",
@@ -20,7 +20,7 @@
    "level": 1,
    "need": 0,
    "coins": 0,
-   "name": "Ograda"
+   "name": "Farmyard"
   },
   {
    "id": "3_4",
@@ -31,7 +31,7 @@
    "level": 1,
    "need": 0,
    "coins": 0,
-   "name": "Lunca"
+   "name": "Meadow"
   },
   {
    "id": "4_4",
@@ -42,7 +42,7 @@
    "level": 1,
    "need": 0,
    "coins": 0,
-   "name": "La poartă"
+   "name": "By the Gate"
   },
   {
    "id": "3_2",
@@ -53,7 +53,7 @@
    "level": 6,
    "need": 1,
    "coins": 150,
-   "name": "Livada pustie"
+   "name": "Wild Orchard"
   },
   {
    "id": "2_3",
@@ -64,7 +64,7 @@
    "level": 8,
    "need": 1,
    "coins": 300,
-   "name": "Poiana cu ghinde"
+   "name": "Acorn Glade"
   },
   {
    "id": "4_2",
@@ -75,7 +75,7 @@
    "level": 11,
    "need": 2,
    "coins": 700,
-   "name": "Tăpșanul"
+   "name": "Grassy Slope"
   },
   {
    "id": "2_4",
@@ -86,7 +86,7 @@
    "level": 14,
    "need": 2,
    "coins": 1200,
-   "name": "Malul lacului"
+   "name": "Lakeshore"
   },
   {
    "id": "2_2",
@@ -97,7 +97,7 @@
    "level": 17,
    "need": 3,
    "coins": 2200,
-   "name": "Dâmbul"
+   "name": "The Knoll"
   },
   {
    "id": "3_5",
@@ -108,7 +108,7 @@
    "level": 20,
    "need": 3,
    "coins": 3500,
-   "name": "Fâneața"
+   "name": "Hayfield"
   },
   {
    "id": "4_5",
@@ -119,7 +119,7 @@
    "level": 23,
    "need": 4,
    "coins": 5200,
-   "name": "Zăvoiul"
+   "name": "Willow Grove"
   },
   {
    "id": "3_1",
@@ -130,7 +130,7 @@
    "level": 27,
    "need": 4,
    "coins": 7500,
-   "name": "Sub stâncă"
+   "name": "Under the Cliff"
   },
   {
    "id": "2_1",
@@ -141,7 +141,7 @@
    "level": 31,
    "need": 5,
    "coins": 10500,
-   "name": "Fântâna mică"
+   "name": "Little Well"
   },
   {
    "id": "1_2",
@@ -152,7 +152,7 @@
    "level": 35,
    "need": 6,
    "coins": 14500,
-   "name": "La gară"
+   "name": "By the Station"
   },
   {
    "id": "4_6",
@@ -163,7 +163,7 @@
    "level": 40,
    "need": 7,
    "coins": 20000,
-   "name": "Vadul"
+   "name": "The Ford"
   }
  ],
  "obstacles": [
@@ -764,22 +764,22 @@
  ],
  "obstacleKinds": {
   "copac": {
-   "name": "Copac",
+   "name": "Tree",
    "tool": "topor",
    "xp": 6
   },
   "tufis": {
-   "name": "Tufiș",
+   "name": "Bush",
    "tool": "topor",
    "xp": 4
   },
   "piatra": {
-   "name": "Bolovan",
+   "name": "Boulder",
    "tool": "tarnacop",
    "xp": 9
   },
   "balta": {
-   "name": "Baltă",
+   "name": "Puddle",
    "tool": "galeata",
    "xp": 9
   }

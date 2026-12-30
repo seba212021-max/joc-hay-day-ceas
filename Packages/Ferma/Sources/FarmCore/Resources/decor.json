@@ -2,7 +2,7 @@
  "decor": [
   {
    "id": "d_flori",
-   "name": "Strat de flori",
+   "name": "Flower Bed",
    "level": 8,
    "coins": 60,
    "coupons": 0,
@@ -11,7 +11,7 @@
   },
   {
    "id": "d_gard",
-   "name": "Gard de nuiele",
+   "name": "Wicker Fence",
    "level": 8,
    "coins": 25,
    "coupons": 0,
@@ -20,7 +20,7 @@
   },
   {
    "id": "d_felinar",
-   "name": "Felinar",
+   "name": "Lantern",
    "level": 9,
    "coins": 140,
    "coupons": 0,
@@ -29,7 +29,7 @@
   },
   {
    "id": "d_banca",
-   "name": "Bancă pictată",
+   "name": "Painted Bench",
    "level": 10,
    "coins": 180,
    "coupons": 0,
@@ -38,7 +38,7 @@
   },
   {
    "id": "d_fantana",
-   "name": "Fântână cu cumpănă",
+   "name": "Sweep Well",
    "level": 12,
    "coins": 600,
    "coupons": 0,
@@ -47,7 +47,7 @@
   },
   {
    "id": "d_sperietoare",
-   "name": "Sperietoare",
+   "name": "Scarecrow",
    "level": 11,
    "coins": 0,
    "coupons": 6,
@@ -56,7 +56,7 @@
   },
   {
    "id": "d_capita",
-   "name": "Căpiță de fân",
+   "name": "Haystack",
    "level": 13,
    "coins": 260,
    "coupons": 0,
@@ -65,7 +65,7 @@
   },
   {
    "id": "d_stupi",
-   "name": "Stupi vopsiți",
+   "name": "Painted Beehives",
    "level": 16,
    "coins": 0,
    "coupons": 12,
@@ -74,7 +74,7 @@
   },
   {
    "id": "d_troita",
-   "name": "Pridvor cu mușcate",
+   "name": "Geranium Porch",
    "level": 18,
    "coins": 900,
    "coupons": 0,
@@ -83,7 +83,7 @@
   },
   {
    "id": "d_morisca",
-   "name": "Morișcă",
+   "name": "Pinwheel",
    "level": 20,
    "coins": 0,
    "coupons": 18,
@@ -92,7 +92,7 @@
   },
   {
    "id": "d_iaz",
-   "name": "Iaz cu nuferi",
+   "name": "Lily Pond",
    "level": 24,
    "coins": 2400,
    "coupons": 0,
@@ -101,7 +101,7 @@
   },
   {
    "id": "d_foisor",
-   "name": "Foișor",
+   "name": "Gazebo",
    "level": 44,
    "coins": 9000,
    "coupons": 0,
@@ -110,7 +110,7 @@
   },
   {
    "id": "d_ceas",
-   "name": "Ceas de flori",
+   "name": "Flower Clock",
    "level": 46,
    "coins": 0,
    "coupons": 60,
@@ -119,7 +119,7 @@
   },
   {
    "id": "d_havuz",
-   "name": "Fântână arteziană",
+   "name": "Fountain",
    "level": 47,
    "coins": 16000,
    "coupons": 0,
@@ -128,7 +128,7 @@
   },
   {
    "id": "d_carusel",
-   "name": "Călușei",
+   "name": "Carousel",
    "level": 48,
    "coins": 0,
    "coupons": 80,
@@ -137,7 +137,7 @@
   },
   {
    "id": "d_balon",
-   "name": "Balon cu aer cald",
+   "name": "Hot Air Balloon",
    "level": 49,
    "coins": 30000,
    "coupons": 0,
@@ -146,7 +146,7 @@
   },
   {
    "id": "d_statuie",
-   "name": "Cocoșul de aur",
+   "name": "Golden Rooster",
    "level": 50,
    "coins": 0,
    "coupons": 90,
@@ -157,7 +157,7 @@
  "pets": [
   {
    "id": "p_arici",
-   "name": "Ariciul Țepi",
+   "name": "Prickles the Hedgehog",
    "level": 10,
    "coupons": 10,
    "seconds": 21600,
@@ -165,7 +165,7 @@
   },
   {
    "id": "p_motan",
-   "name": "Motanul Ghindă",
+   "name": "Acorn the Cat",
    "level": 15,
    "coupons": 22,
    "seconds": 28800,
@@ -173,7 +173,7 @@
   },
   {
    "id": "p_catel",
-   "name": "Cățelul Bujor",
+   "name": "Peony the Puppy",
    "level": 22,
    "coupons": 40,
    "seconds": 36000,
@@ -181,7 +181,7 @@
   },
   {
    "id": "p_magar",
-   "name": "Măgărușul Pufi",
+   "name": "Fluffy the Donkey",
    "level": 32,
    "coupons": 70,
    "seconds": 43200,

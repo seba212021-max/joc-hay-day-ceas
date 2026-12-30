@@ -41,7 +41,7 @@ extension Farm {
             var at = max(all[i].at, out.isEmpty ? all[i].at : from + 1800); var guardN = 0
             while quiet(hour(at)) && guardN < 60 { at += 1800; guardN += 1 }
             var names: [String] = []; while i < all.count && all[i].at <= at { names.append(all[i].what); i += 1 }
-            out.append((at, names.count == 1 ? "\(names[0]): gata!" : "\(names.count) lucruri sunt gata")); from = at
+            out.append((at, names.count == 1 ? "\(names[0]): ready!" : "\(names.count) things are ready")); from = at
         }
         return out
     }

@@ -1,7 +1,7 @@
 [
  {
   "id": "a_secer",
-  "name": "Mână iute",
+  "name": "Quick Hands",
   "counter": "recoltat",
   "goals": [
    50,
@@ -11,7 +11,7 @@
  },
  {
   "id": "a_hrana",
-  "name": "Prieten cu animalele",
+  "name": "Animal Friend",
   "counter": "colectat",
   "goals": [
    20,
@@ -21,7 +21,7 @@
  },
  {
   "id": "a_bucatar",
-  "name": "Hărnicie",
+  "name": "Hard Worker",
   "counter": "produs",
   "goals": [
    15,
@@ -31,7 +31,7 @@
  },
  {
   "id": "a_camion",
-  "name": "La drum",
+  "name": "On the Road",
   "counter": "livrat",
   "goals": [
    5,
@@ -41,7 +41,7 @@
  },
  {
   "id": "a_taraba",
-  "name": "Negustor",
+  "name": "Trader",
   "counter": "vandut",
   "goals": [
    5,
@@ -51,7 +51,7 @@
  },
  {
   "id": "a_vecin",
-  "name": "Vorbă bună",
+  "name": "Kind Word",
   "counter": "servit",
   "goals": [
    5,
@@ -61,7 +61,7 @@
  },
  {
   "id": "a_barca",
-  "name": "Pânze sus",
+  "name": "Sails Up",
   "counter": "barci",
   "goals": [
    1,
@@ -71,7 +71,7 @@
  },
  {
   "id": "a_teren",
-  "name": "Hotar larg",
+  "name": "Wide Borders",
   "counter": "zone",
   "goals": [
    1,
@@ -91,7 +91,7 @@
  },
  {
   "id": "a_peste",
-  "name": "Undiță",
+  "name": "Angler",
   "counter": "pescuit",
   "goals": [
    3,
@@ -101,7 +101,7 @@
  },
  {
   "id": "a_sat",
-  "name": "Gazdă",
+  "name": "Good Host",
   "counter": "oaspeti",
   "goals": [
    3,
@@ -111,7 +111,7 @@
  },
  {
   "id": "a_curat",
-  "name": "Curățenie",
+  "name": "Tidy Up",
   "counter": "curatat",
   "goals": [
    3,
@@ -121,7 +121,7 @@
  },
  {
   "id": "a_bani",
-  "name": "Pungă plină",
+  "name": "Full Purse",
   "counter": "castigat",
   "goals": [
    500,
@@ -131,7 +131,7 @@
  },
  {
   "id": "a_stele",
-  "name": "Meșter",
+  "name": "Craft Master",
   "counter": "stele",
   "goals": [
    1,

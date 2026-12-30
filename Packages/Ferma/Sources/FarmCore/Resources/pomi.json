@@ -1,7 +1,7 @@
 [
  {
   "id": "pom_mar",
-  "name": "Măr bătrânesc",
+  "name": "Old Apple Tree",
   "item": "mar",
   "level": 13,
   "seconds": 32400,
@@ -12,7 +12,7 @@
  },
  {
   "id": "tufa_zmeura",
-  "name": "Tufă de zmeură",
+  "name": "Raspberry Bush",
   "item": "zmeura",
   "level": 17,
   "seconds": 25200,
@@ -23,7 +23,7 @@
  },
  {
   "id": "pom_cires",
-  "name": "Cireș",
+  "name": "Cherry Tree",
   "item": "cireasa",
   "level": 24,
   "seconds": 50400,

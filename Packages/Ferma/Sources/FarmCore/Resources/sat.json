@@ -2,7 +2,7 @@
  "services": [
   {
    "id": "bacanie",
-   "name": "Băcănie",
+   "name": "Grocery",
    "level": 34,
    "coins": 9000,
    "seconds": 2400,
@@ -18,7 +18,7 @@
   },
   {
    "id": "ceainarie",
-   "name": "Ceainărie",
+   "name": "Tea House",
    "level": 35,
    "coins": 14000,
    "seconds": 3600,
@@ -34,7 +34,7 @@
   },
   {
    "id": "pensiune",
-   "name": "Pensiune",
+   "name": "Guesthouse",
    "level": 37,
    "coins": 21000,
    "seconds": 10800,
@@ -50,7 +50,7 @@
   },
   {
    "id": "teatru",
-   "name": "Teatru de păpuși",
+   "name": "Puppet Theater",
    "level": 41,
    "coins": 30000,
    "seconds": 7200,
@@ -68,33 +68,33 @@
  "people": [
   {
    "id": "ruja",
-   "name": "Mătușa Ruja"
+   "name": "Aunt Ruja"
   },
   {
    "id": "toader",
-   "name": "Badea Toader"
+   "name": "Old Toader"
   },
   {
    "id": "lica",
-   "name": "Lică pescarul"
+   "name": "Lică the Fisherman"
   },
   {
    "id": "anca",
-   "name": "Anca de la gară"
+   "name": "Station Anca"
   },
   {
    "id": "miron",
-   "name": "Nea Miron"
+   "name": "Uncle Miron"
   },
   {
    "id": "sora",
-   "name": "Sora Ilinca"
+   "name": "Sister Ilinca"
   }
  ],
  "villages": [
-  "Valea Ghindei",
-  "Dealu Mare",
-  "Izvoru Rece",
-  "Poiana Lungă"
+  "Acorn Valley",
+  "Big Hill",
+  "Cold Spring",
+  "Long Meadow"
  ]
 }

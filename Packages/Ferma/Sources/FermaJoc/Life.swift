@@ -11,7 +11,7 @@ struct Meter {
         func at(_ q: Double) -> Int { var n = 0; for (k, b) in bins.enumerated() { n += b; if Double(n) >= Double(frames) * q { return k + 1 } }; return 101 }
         var fps: Double { time > 0 ? Double(frames) / time : 0 }; var slow: Int { bins[20...].reduce(0, +) }; var share: Double { frames > 0 ? Double(slow) / Double(frames) * 100 : 0 }
         var pass: Bool { frames > 100 && fps >= 59 && share < 1 }
-        var text: String { String(format: "%@\n%.1f FPS în medie\n%.2f%% cadre peste 20 ms\np95 %d ms, p99 %d ms\ncel mai lung %.0f ms\nprocesor %.1f ms pe cadru\nnoduri %d", pass ? "TRECUT" : "PICAT", fps, share, at(0.95), at(0.99), worst * 1000, frames > 0 ? cpu / Double(frames) * 1000 : 0, nodes) } }
+        var text: String { String(format: "%@\n%.1f FPS on average\n%.2f%% frames over 20 ms\np95 %d ms, p99 %d ms\nlongest %.0f ms\nCPU %.1f ms per frame\nnodes %d", pass ? "PASS" : "FAIL", fps, share, at(0.95), at(0.99), worst * 1000, frames > 0 ? cpu / Double(frames) * 1000 : 0, nodes) } }
     var run: Run?, recent = Run()
     /// `real` este timpul dintre două cadre. O pauză mai lungă de o secundă înseamnă că jocul a fost ascuns, nu că a sacadat.
     mutating func frame(_ real: Double, _ now: Double) {

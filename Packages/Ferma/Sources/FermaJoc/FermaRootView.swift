@@ -46,22 +46,22 @@ private struct GameView: View {
         s.route = { t in let a = t * 0.11, c = Iso.point(19 + 5.5 * cos(a * 2.1), 19 + 6 * sin(a * 1.7)); return (c.x, c.y) }
         Task { @MainActor [weak scene] in
             for k in 0..<Int(seconds / 5) { try? await Task.sleep(for: .seconds(5)); guard scene != nil else { return }; _ = scene?.zoom(k % 4 < 2 ? 1 : -1) }
-            if let r = scene?.meter.run { finish(r.text + String(format: "\nmemorie %.0f MB", memory()) + (ProcessInfo.processInfo.isLowPowerModeEnabled ? "\nmod economic: pornit" : "") + (ProcessInfo.processInfo.thermalState.rawValue > 1 ? "\nceas supraîncălzit" : "")) }
+            if let r = scene?.meter.run { finish(r.text + String(format: "\nmemory %.0f MB", memory()) + (ProcessInfo.processInfo.isLowPowerModeEnabled ? "\nlow power mode: on" : "") + (ProcessInfo.processInfo.thermalState.rawValue > 1 ? "\nwatch overheated" : "")) }
         }
     }
     @ViewBuilder private func content(_ session: Session, _ scene: FarmScene) -> some View {
         SpriteView(scene: scene, isPaused: phase != .active || (session.panel != nil && seconds == nil), preferredFramesPerSecond: 60).gesture(finger(session, scene))
             .focusable(session.panel == nil).focused($focused).digitalCrownRotation($crown, from: -1000, through: 1000, by: 1, sensitivity: .low, isContinuous: true, isHapticFeedbackEnabled: false)
             .onChange(of: crown) { _, v in let n = Int((v / 6).rounded()); if n != notch { if scene.zoom(n > notch ? 1 : -1) { session.buzz(.click) }; notch = n } }
-            .accessibilityElement().accessibilityLabel("Ferma").accessibilityValue("\(session.farm.counters["recoltat"] ?? 0)").accessibilityIdentifier("harta")
+            .accessibilityElement().accessibilityLabel("Farm").accessibilityValue("\(session.farm.counters["recoltat"] ?? 0)").accessibilityIdentifier("harta")
         if session.panel == nil { Hud(session: session, onExit: onExit) }
         if let p = session.panel {
             Color.clear.frame(width: 0, height: 0).onChange(of: p, initial: true) { _, v in if v == .diagnostics { scene.figures() } }
             PanelView(session: session, panel: p, onExit: onExit) { finish("") }.transition(.scale(scale: 0.85).combined(with: .opacity)).onDisappear { focused = true }
             if let t = session.toast { VStack { Spacer(); Ink(t, 13).multilineTextAlignment(.center).padding(.horizontal, 12).padding(.vertical, 6).background(Capsule().fill(Paint.bark)).overlay(Capsule().strokeBorder(Paint.cream, lineWidth: 1.5)).padding(.bottom, 22).padding(.horizontal, 12) }.allowsHitTesting(false).transition(.move(edge: .bottom)) }
         }
-        if let f = session.incoming { Board(title: "Fermă primită", close: { session.incoming = nil }) { _ in Card { VStack(spacing: 6) { Note("Nivelul \(f.level), \(f.coins) monede", 14); Note("Înlocuiește ferma de pe ceas?", 13).multilineTextAlignment(.center); Plank("Înlocuiește", .rosu) { session.accept() }; Plank("Păstreaz-o pe a mea", .verde) { session.incoming = nil } } } } }
-        if let seconds { TimelineView(.periodic(from: .now, by: 1)) { t in VStack { Spacer(); Ink("Test: \(span(max(0, seconds - t.date.timeIntervalSince(begun))))", 13); Plank("Oprește", .rosu) { finish("Test oprit") } }.padding(.bottom, 12) } }
+        if let f = session.incoming { Board(title: "Farm received", close: { session.incoming = nil }) { _ in Card { VStack(spacing: 6) { Note("Level \(f.level), \(f.coins) coins", 14); Note("Replace the farm on this watch?", 13).multilineTextAlignment(.center); Plank("Replace", .rosu) { session.accept() }; Plank("Keep mine", .verde) { session.incoming = nil } } } } }
+        if let seconds { TimelineView(.periodic(from: .now, by: 1)) { t in VStack { Spacer(); Ink("Test: \(span(max(0, seconds - t.date.timeIntervalSince(begun))))", 13); Plank("Stop", .rosu) { finish("Test stopped") } }.padding(.bottom, 12) } }
     }
     private func finger(_ session: Session, _ scene: FarmScene) -> some Gesture {
         DragGesture(minimumDistance: 0)

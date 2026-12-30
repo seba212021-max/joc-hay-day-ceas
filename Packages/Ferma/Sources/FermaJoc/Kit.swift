@@ -60,7 +60,7 @@ struct Plank: View {
 /// Ce lipsește se vede cu roșu.
 struct Need: View {
     let id: String, have, want: Int
-    var body: some View { HStack(spacing: 1) { Pic(id, 22); Note("\(have)/\(want)", 12, have >= want ? Color(red: 0.25, green: 0.5, blue: 0.1) : Color(red: 0.8, green: 0.16, blue: 0.08)) }.accessibilityElement(children: .ignore).accessibilityLabel("\(Content.shared.name(id)) \(have) din \(want)") }
+    var body: some View { HStack(spacing: 1) { Pic(id, 22); Note("\(have)/\(want)", 12, have >= want ? Color(red: 0.25, green: 0.5, blue: 0.1) : Color(red: 0.8, green: 0.16, blue: 0.08)) }.accessibilityElement(children: .ignore).accessibilityLabel("\(Content.shared.name(id)) \(have) of \(want)") }
 }
 struct Needs: View {
     let farm: Farm, needs: [String: Int]
@@ -94,7 +94,7 @@ struct Headline: View {
 /// Butonul de închidere, mereu în stânga jos. Desenul este mic, ca să nu acopere rândurile; ținta are 50 de puncte.
 struct Shut: View {
     let action: () -> Void
-    var body: some View { Button(action: action) { ZStack { Pic("b_rosu", 36); Pic("ui_x", 24) }.frame(width: 50, height: 50).contentShape(Rectangle()) }.buttonStyle(Squash()).accessibilityLabel("Închide").padding(.leading, 5).padding(.bottom, 2) }
+    var body: some View { Button(action: action) { ZStack { Pic("b_rosu", 36); Pic("ui_x", 24) }.frame(width: 50, height: 50).contentShape(Rectangle()) }.buttonStyle(Squash()).accessibilityLabel("Close").padding(.leading, 5).padding(.bottom, 2) }
 }
 /// Meniu pe tot ecranul: scânduri, titlu, buton de închidere. Coroana derulează. Conținutul primește ora curentă, reîmprospătată în fiecare secundă.
 struct Board<C: View>: View {
@@ -119,5 +119,5 @@ struct Timber: View {
     }
 }
 /// Timp rămas, scurt.
-func span(_ s: Double) -> String { let n = max(0, Int(s.rounded(.up))); return n < 60 ? "\(n) s" : n < 3600 ? "\(n / 60) min" + (n < 600 && n % 60 > 0 ? " \(n % 60) s" : "") : n < 86400 ? "\(n / 3600) h" + (n % 3600 >= 60 ? " \(n % 3600 / 60) min" : "") : "\(n / 86400) z \(n % 86400 / 3600) h" }
-func short(_ n: Int) -> String { n < 10000 ? "\(n)" : n < 1_000_000 ? String(format: n < 100_000 ? "%.1fk" : "%.0fk", Double(n) / 1000).replacingOccurrences(of: ".", with: ",") : String(format: "%.1fM", Double(n) / 1_000_000).replacingOccurrences(of: ".", with: ",") }
+func span(_ s: Double) -> String { let n = max(0, Int(s.rounded(.up))); return n < 60 ? "\(n) s" : n < 3600 ? "\(n / 60) min" + (n < 600 && n % 60 > 0 ? " \(n % 60) s" : "") : n < 86400 ? "\(n / 3600) h" + (n % 3600 >= 60 ? " \(n % 3600 / 60) min" : "") : "\(n / 86400) d \(n % 86400 / 3600) h" }
+func short(_ n: Int) -> String { n < 10000 ? "\(n)" : n < 1_000_000 ? String(format: n < 100_000 ? "%.1fk" : "%.0fk", Double(n) / 1000) : String(format: "%.1fM", Double(n) / 1_000_000) }

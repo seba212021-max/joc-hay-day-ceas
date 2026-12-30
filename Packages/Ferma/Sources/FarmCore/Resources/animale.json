@@ -1,7 +1,7 @@
 [
  {
   "id": "gaina",
-  "name": "Găină",
+  "name": "Chicken",
   "level": 1,
   "product": "ou",
   "seconds": 1200,
@@ -14,7 +14,7 @@
  },
  {
   "id": "vaca",
-  "name": "Vacă",
+  "name": "Cow",
   "level": 6,
   "product": "lapte",
   "seconds": 3300,
@@ -27,7 +27,7 @@
  },
  {
   "id": "porc",
-  "name": "Porc",
+  "name": "Pig",
   "level": 10,
   "product": "sunca",
   "seconds": 12600,
@@ -40,7 +40,7 @@
  },
  {
   "id": "oaie",
-  "name": "Oaie",
+  "name": "Sheep",
   "level": 15,
   "product": "lana",
   "seconds": 18000,
@@ -53,7 +53,7 @@
  },
  {
   "id": "capra",
-  "name": "Capră",
+  "name": "Goat",
   "level": 28,
   "product": "lapte_capra",
   "seconds": 25200,

@@ -97,7 +97,7 @@ extension Engine {
         }
     }
     // Întrecerea satelor: o săptămână, 5 sarcini, trei sate simulate.
-    static let taskKinds: [(String, Int, String)] = [("recoltat", 40, "Recoltează"), ("colectat", 12, "Strânge de la animale"), ("produs", 8, "Produ bunuri"), ("livrat", 6, "Livrează comenzi"), ("servit", 5, "Servește vizitatori"), ("vandut", 15, "Vinde la tarabă")]
+    static let taskKinds: [(String, Int, String)] = [("recoltat", 40, "Harvest crops"), ("colectat", 12, "Collect from animals"), ("produs", 8, "Make goods"), ("livrat", 6, "Deliver orders"), ("servit", 5, "Serve visitors"), ("vandut", 15, "Sell at the stall")]
     public static func taskName(_ k: String) -> String { taskKinds.first { $0.0 == k }?.2 ?? k }
     public func taskProgress(_ n: Int) -> Int { let t = farm.contest.tasks[n]; return max(0, (farm.counters[t.counter] ?? 0) - t.base) }
     public func rivals(_ now: Double) -> [(String, Int)] {

@@ -107,20 +107,20 @@ public enum Refusal: Error, Equatable {
     case siloFull, barnFull, missing([String: Int]), level(Int), coins(Int), gems(Int), coupons(Int), busy, notReady, noRoom, queueFull, collectFirst, limit, invalid
     public var text: String {
         switch self {
-        case .siloFull: return "Silozul este plin"
-        case .barnFull: return "Hambarul este plin"
-        case .missing(let m): return "Lipsesc: " + m.sorted { $0.key < $1.key }.map { "\($0.value) \(Content.shared.name($0.key))" }.joined(separator: ", ")
-        case .level(let n): return "Se deschide la nivelul \(n)"
-        case .coins(let n): return "Mai ai nevoie de \(n) monede"
-        case .gems(let n): return "Mai ai nevoie de \(n) diamante"
-        case .coupons(let n): return "Mai ai nevoie de \(n) cupoane"
-        case .busy: return "Este ocupat acum"
-        case .notReady: return "Nu este gata încă"
-        case .noRoom: return "Nu este loc liber pe teren"
-        case .queueFull: return "Coada este plină"
-        case .collectFirst: return "Strânge întâi produsele gata"
-        case .limit: return "Ai atins limita nivelului"
-        case .invalid: return "Nu se poate acum"
+        case .siloFull: return "The silo is full"
+        case .barnFull: return "The barn is full"
+        case .missing(let m): return "Missing: " + m.sorted { $0.key < $1.key }.map { "\($0.value) \(Content.shared.name($0.key))" }.joined(separator: ", ")
+        case .level(let n): return "Unlocks at level \(n)"
+        case .coins(let n): return "Coins still needed: \(n)"
+        case .gems(let n): return "Diamonds still needed: \(n)"
+        case .coupons(let n): return "Coupons still needed: \(n)"
+        case .busy: return "Busy right now"
+        case .notReady: return "Not ready yet"
+        case .noRoom: return "No free space on the land"
+        case .queueFull: return "The queue is full"
+        case .collectFirst: return "Collect the finished goods first"
+        case .limit: return "You reached this level's limit"
+        case .invalid: return "Not possible right now"
         }
     }
 }

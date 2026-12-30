@@ -34,3 +34,8 @@
 - Prima versiune publicată este `0.9.0`. Devine `1.0.0` abia după ce trec testele din `TESTE-ACASA.md` pe ceasul real.
 - O versiune se publică numai dacă trec toate verificările, inclusiv jocul automat de 30 de minute.
 - Scriptul pentru Mac compilează codul ultimei versiuni publicate, nu o ramură în lucru.
+
+## Limba
+- La cererea din 30 decembrie 2026, tot textul jocului este în engleză, pe ceas și pe iPhone. Cererea are prioritate față de `SPEC.md`, care cerea română.
+- S-au schimbat doar textele. Identificatoarele, regulile, desenele și dosarul salvării sunt aceleași, deci o fermă începută în română continuă.
+- Copiile de pe iPhone se ordonează după dată, fiindcă prefixul numelui de fișier s-a schimbat din „Ferma” în „Farm”.

@@ -88,7 +88,7 @@ final class RuleTests: XCTestCase {
     }
     func testNoticesAreGroupedAndQuietAtNight() {
         let e = Engine.fresh(); for f in e.fields { e.ok(.harvest(f.id), t0); e.ok(.plant(f.id, "grau"), t0) }; e.ok(.feed(e.first("tarc").id, 0), t0)
-        let day = e.farm.notices(after: t0) { _ in 12 }; XCTAssertEqual(day.count, 2); XCTAssertGreaterThanOrEqual(day[1].at - day[0].at, 1800); XCTAssertEqual(day[0].text, "6 lucruri sunt gata")
+        let day = e.farm.notices(after: t0) { _ in 12 }; XCTAssertEqual(day.count, 2); XCTAssertGreaterThanOrEqual(day[1].at - day[0].at, 1800); XCTAssertEqual(day[0].text, "6 things are ready")
         let night = e.farm.notices(after: t0) { $0 < t0 + 8 * 3600 ? 23 : 9 }; XCTAssertEqual(night.count, 1); XCTAssertGreaterThanOrEqual(night[0].at, t0 + 8 * 3600)
     }
 }

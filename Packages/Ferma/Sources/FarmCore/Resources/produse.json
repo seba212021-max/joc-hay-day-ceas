@@ -1,7 +1,7 @@
 [
  {
   "id": "grau",
-  "name": "Grâu",
+  "name": "Wheat",
   "kind": "cultura",
   "level": 1,
   "price": 1,
@@ -9,7 +9,7 @@
  },
  {
   "id": "porumb",
-  "name": "Porumb",
+  "name": "Corn",
   "kind": "cultura",
   "level": 2,
   "price": 2,
@@ -17,7 +17,7 @@
  },
  {
   "id": "morcov",
-  "name": "Morcov",
+  "name": "Carrot",
   "kind": "cultura",
   "level": 4,
   "price": 2,
@@ -25,7 +25,7 @@
  },
  {
   "id": "floarea",
-  "name": "Floarea-soarelui",
+  "name": "Sunflower",
   "kind": "cultura",
   "level": 5,
   "price": 3,
@@ -33,7 +33,7 @@
  },
  {
   "id": "sfecla",
-  "name": "Sfeclă de zahăr",
+  "name": "Sugar Beet",
   "kind": "cultura",
   "level": 7,
   "price": 4,
@@ -41,7 +41,7 @@
  },
  {
   "id": "levantica",
-  "name": "Levănțică",
+  "name": "Lavender",
   "kind": "cultura",
   "level": 12,
   "price": 6,
@@ -49,7 +49,7 @@
  },
  {
   "id": "dovleac",
-  "name": "Dovleac",
+  "name": "Pumpkin",
   "kind": "cultura",
   "level": 15,
   "price": 8,
@@ -57,7 +57,7 @@
  },
  {
   "id": "cartof",
-  "name": "Cartof",
+  "name": "Potato",
   "kind": "cultura",
   "level": 18,
   "price": 9,
@@ -65,7 +65,7 @@
  },
  {
   "id": "ardei",
-  "name": "Ardei iute",
+  "name": "Hot Pepper",
   "kind": "cultura",
   "level": 22,
   "price": 11,
@@ -73,7 +73,7 @@
  },
  {
   "id": "rosie",
-  "name": "Roșie",
+  "name": "Tomato",
   "kind": "cultura",
   "level": 26,
   "price": 13,
@@ -81,7 +81,7 @@
  },
  {
   "id": "capsuna",
-  "name": "Căpșună",
+  "name": "Strawberry",
   "kind": "cultura",
   "level": 31,
   "price": 15,
@@ -89,7 +89,7 @@
  },
  {
   "id": "mar",
-  "name": "Măr",
+  "name": "Apple",
   "kind": "fruct",
   "level": 13,
   "price": 16,
@@ -97,7 +97,7 @@
  },
  {
   "id": "zmeura",
-  "name": "Zmeură",
+  "name": "Raspberry",
   "kind": "fruct",
   "level": 17,
   "price": 14,
@@ -105,7 +105,7 @@
  },
  {
   "id": "cireasa",
-  "name": "Cireașă",
+  "name": "Cherry",
   "kind": "fruct",
   "level": 24,
   "price": 19,
@@ -113,7 +113,7 @@
  },
  {
   "id": "hrana_gaini",
-  "name": "Grăunțe",
+  "name": "Grain Mix",
   "kind": "hrana",
   "level": 2,
   "price": 2,
@@ -121,7 +121,7 @@
  },
  {
   "id": "ou",
-  "name": "Ou",
+  "name": "Egg",
   "kind": "animal",
   "level": 1,
   "price": 7,
@@ -129,7 +129,7 @@
  },
  {
   "id": "hrana_vaci",
-  "name": "Fân cu semințe",
+  "name": "Seeded Hay",
   "kind": "hrana",
   "level": 6,
   "price": 4,
@@ -137,7 +137,7 @@
  },
  {
   "id": "lapte",
-  "name": "Lapte",
+  "name": "Milk",
   "kind": "animal",
   "level": 6,
   "price": 12,
@@ -145,7 +145,7 @@
  },
  {
   "id": "hrana_porci",
-  "name": "Lături",
+  "name": "Pig Mash",
   "kind": "hrana",
   "level": 10,
   "price": 4,
@@ -153,7 +153,7 @@
  },
  {
   "id": "sunca",
-  "name": "Șuncă",
+  "name": "Ham",
   "kind": "animal",
   "level": 10,
   "price": 21,
@@ -161,7 +161,7 @@
  },
  {
   "id": "hrana_oi",
-  "name": "Otavă",
+  "name": "Meadow Hay",
   "kind": "hrana",
   "level": 15,
   "price": 4,
@@ -169,7 +169,7 @@
  },
  {
   "id": "lana",
-  "name": "Lână",
+  "name": "Wool",
   "kind": "animal",
   "level": 15,
   "price": 25,
@@ -177,7 +177,7 @@
  },
  {
   "id": "hrana_capre",
-  "name": "Frunzar",
+  "name": "Leafy Hay",
   "kind": "hrana",
   "level": 28,
   "price": 7,
@@ -185,7 +185,7 @@
  },
  {
   "id": "lapte_capra",
-  "name": "Lapte de capră",
+  "name": "Goat Milk",
   "kind": "animal",
   "level": 28,
   "price": 32,
@@ -193,7 +193,7 @@
  },
  {
   "id": "peste",
-  "name": "Păstrăv",
+  "name": "Trout",
   "kind": "animal",
   "level": 27,
   "price": 34,
@@ -201,7 +201,7 @@
  },
  {
   "id": "min_argint",
-  "name": "Minereu de argint",
+  "name": "Silver Ore",
   "kind": "minereu",
   "level": 24,
   "price": 26,
@@ -209,7 +209,7 @@
  },
  {
   "id": "min_aur",
-  "name": "Minereu de aur",
+  "name": "Gold Ore",
   "kind": "minereu",
   "level": 24,
   "price": 38,
@@ -217,7 +217,7 @@
  },
  {
   "id": "min_platina",
-  "name": "Minereu de platină",
+  "name": "Platinum Ore",
   "kind": "minereu",
   "level": 24,
   "price": 52,
@@ -225,7 +225,7 @@
  },
  {
   "id": "paine",
-  "name": "Pâine de casă",
+  "name": "Homemade Bread",
   "kind": "produs",
   "level": 1,
   "price": 6,
@@ -233,7 +233,7 @@
  },
  {
   "id": "turta",
-  "name": "Turtă de mălai",
+  "name": "Cornmeal Loaf",
   "kind": "produs",
   "level": 5,
   "price": 18,
@@ -241,7 +241,7 @@
  },
  {
   "id": "covrigi",
-  "name": "Covrigi cu semințe",
+  "name": "Seeded Pretzels",
   "kind": "produs",
   "level": 8,
   "price": 11,
@@ -249,7 +249,7 @@
  },
  {
   "id": "paine_cartofi",
-  "name": "Pâine cu cartofi",
+  "name": "Potato Loaf",
   "kind": "produs",
   "level": 18,
   "price": 32,
@@ -257,7 +257,7 @@
  },
  {
   "id": "smantana",
-  "name": "Smântână",
+  "name": "Sour Cream",
   "kind": "produs",
   "level": 6,
   "price": 18,
@@ -265,7 +265,7 @@
  },
  {
   "id": "unt",
-  "name": "Unt",
+  "name": "Butter",
   "kind": "produs",
   "level": 9,
   "price": 34,
@@ -273,7 +273,7 @@
  },
  {
   "id": "branza",
-  "name": "Brânză",
+  "name": "Cheese",
   "kind": "produs",
   "level": 11,
   "price": 51,
@@ -281,7 +281,7 @@
  },
  {
   "id": "telemea",
-  "name": "Telemea de capră",
+  "name": "Goat Cheese",
   "kind": "produs",
   "level": 28,
   "price": 126,
@@ -289,7 +289,7 @@
  },
  {
   "id": "branza_iute",
-  "name": "Brânză cu ardei",
+  "name": "Pepper Cheese",
   "kind": "produs",
   "level": 29,
   "price": 103,
@@ -297,7 +297,7 @@
  },
  {
   "id": "iaurt",
-  "name": "Iaurt cu căpșuni",
+  "name": "Strawberry Yogurt",
   "kind": "produs",
   "level": 31,
   "price": 75,
@@ -305,7 +305,7 @@
  },
  {
   "id": "zahar_brun",
-  "name": "Zahăr brun",
+  "name": "Brown Sugar",
   "kind": "produs",
   "level": 7,
   "price": 9,
@@ -313,7 +313,7 @@
  },
  {
   "id": "zahar_alb",
-  "name": "Zahăr alb",
+  "name": "White Sugar",
   "kind": "produs",
   "level": 13,
   "price": 17,
@@ -321,7 +321,7 @@
  },
  {
   "id": "sirop",
-  "name": "Sirop de levănțică",
+  "name": "Lavender Syrup",
   "kind": "produs",
   "level": 14,
   "price": 34,
@@ -329,7 +329,7 @@
  },
  {
   "id": "pop_simplu",
-  "name": "Floricele",
+  "name": "Popcorn",
   "kind": "produs",
   "level": 8,
   "price": 10,
@@ -337,7 +337,7 @@
  },
  {
   "id": "seminte",
-  "name": "Semințe prăjite",
+  "name": "Roasted Seeds",
   "kind": "produs",
   "level": 9,
   "price": 16,
@@ -345,7 +345,7 @@
  },
  {
   "id": "pop_unt",
-  "name": "Floricele cu unt",
+  "name": "Butter Popcorn",
   "kind": "produs",
   "level": 11,
   "price": 52,
@@ -353,7 +353,7 @@
  },
  {
   "id": "pop_caramel",
-  "name": "Floricele cu caramel",
+  "name": "Caramel Popcorn",
   "kind": "produs",
   "level": 14,
   "price": 24,
@@ -361,7 +361,7 @@
  },
  {
   "id": "pop_iute",
-  "name": "Floricele iuți",
+  "name": "Spicy Popcorn",
   "kind": "produs",
   "level": 23,
   "price": 27,
@@ -369,7 +369,7 @@
  },
  {
   "id": "clatite",
-  "name": "Clătite",
+  "name": "Crepes",
   "kind": "produs",
   "level": 9,
   "price": 38,
@@ -377,7 +377,7 @@
  },
  {
   "id": "jumari",
-  "name": "Ouă cu șuncă",
+  "name": "Ham and Eggs",
   "kind": "produs",
   "level": 10,
   "price": 57,
@@ -385,7 +385,7 @@
  },
  {
   "id": "cartofi_copti",
-  "name": "Cartofi copți",
+  "name": "Baked Potatoes",
   "kind": "produs",
   "level": 19,
   "price": 80,
@@ -393,7 +393,7 @@
  },
  {
   "id": "frigarui",
-  "name": "Frigărui",
+  "name": "Meat Skewers",
   "kind": "produs",
   "level": 26,
   "price": 89,
@@ -401,7 +401,7 @@
  },
  {
   "id": "pastrav",
-  "name": "Păstrăv pe vatră",
+  "name": "Hearth Trout",
   "kind": "produs",
   "level": 27,
   "price": 130,
@@ -409,7 +409,7 @@
  },
  {
   "id": "pl_morcov",
-  "name": "Plăcintă cu morcovi",
+  "name": "Carrot Pie",
   "kind": "produs",
   "level": 12,
   "price": 27,
@@ -417,7 +417,7 @@
  },
  {
   "id": "pl_dovleac",
-  "name": "Plăcintă cu dovleac",
+  "name": "Pumpkin Pie",
   "kind": "produs",
   "level": 15,
   "price": 44,
@@ -425,7 +425,7 @@
  },
  {
   "id": "pl_mere",
-  "name": "Plăcintă cu mere",
+  "name": "Apple Pie",
   "kind": "produs",
   "level": 16,
   "price": 112,
@@ -433,7 +433,7 @@
  },
  {
   "id": "pl_branza",
-  "name": "Poale-n brâu",
+  "name": "Folded Cheese Pie",
   "kind": "produs",
   "level": 17,
   "price": 142,
@@ -441,7 +441,7 @@
  },
  {
   "id": "pl_sunca",
-  "name": "Merdenea cu șuncă",
+  "name": "Ham Puff",
   "kind": "produs",
   "level": 19,
   "price": 86,
@@ -449,7 +449,7 @@
  },
  {
   "id": "tarta",
-  "name": "Tartă cu zmeură",
+  "name": "Raspberry Tart",
   "kind": "produs",
   "level": 21,
   "price": 86,
@@ -457,7 +457,7 @@
  },
  {
   "id": "pl_cirese",
-  "name": "Plăcintă cu cireșe",
+  "name": "Cherry Pie",
   "kind": "produs",
   "level": 25,
   "price": 104,
@@ -465,7 +465,7 @@
  },
  {
   "id": "ulei",
-  "name": "Ulei presat",
+  "name": "Pressed Oil",
   "kind": "produs",
   "level": 13,
   "price": 17,
@@ -473,7 +473,7 @@
  },
  {
   "id": "suc_mere",
-  "name": "Suc de mere",
+  "name": "Apple Juice",
   "kind": "produs",
   "level": 13,
   "price": 64,
@@ -481,7 +481,7 @@
  },
  {
   "id": "suc_morcov",
-  "name": "Suc de morcovi",
+  "name": "Carrot Juice",
   "kind": "produs",
   "level": 14,
   "price": 33,
@@ -489,7 +489,7 @@
  },
  {
   "id": "suc_cirese",
-  "name": "Suc de cireșe",
+  "name": "Cherry Juice",
   "kind": "produs",
   "level": 25,
   "price": 76,
@@ -497,7 +497,7 @@
  },
  {
   "id": "suc_rosii",
-  "name": "Suc de roșii",
+  "name": "Tomato Juice",
   "kind": "produs",
   "level": 27,
   "price": 55,
@@ -505,7 +505,7 @@
  },
  {
   "id": "fular",
-  "name": "Fular de lână",
+  "name": "Wool Scarf",
   "kind": "produs",
   "level": 15,
   "price": 70,
@@ -513,7 +513,7 @@
  },
  {
   "id": "pulover",
-  "name": "Pulover cu romburi",
+  "name": "Diamond Sweater",
   "kind": "produs",
   "level": 16,
   "price": 110,
@@ -521,7 +521,7 @@
  },
  {
   "id": "caciula",
-  "name": "Căciulă mov",
+  "name": "Purple Hat",
   "kind": "produs",
   "level": 18,
   "price": 78,
@@ -529,7 +529,7 @@
  },
  {
   "id": "covor",
-  "name": "Covor vărgat",
+  "name": "Striped Rug",
   "kind": "produs",
   "level": 24,
   "price": 147,
@@ -537,7 +537,7 @@
  },
  {
   "id": "gem_zmeura",
-  "name": "Gem de zmeură",
+  "name": "Raspberry Jam",
   "kind": "produs",
   "level": 17,
   "price": 81,
@@ -545,7 +545,7 @@
  },
  {
   "id": "dulc_dovleac",
-  "name": "Dulceață de dovleac",
+  "name": "Pumpkin Preserve",
   "kind": "produs",
   "level": 19,
   "price": 51,
@@ -553,7 +553,7 @@
  },
  {
   "id": "dulc_cirese",
-  "name": "Dulceață de cireșe",
+  "name": "Cherry Preserve",
   "kind": "produs",
   "level": 24,
   "price": 100,
@@ -561,7 +561,7 @@
  },
  {
   "id": "gem_capsuni",
-  "name": "Gem de căpșuni",
+  "name": "Strawberry Jam",
   "kind": "produs",
   "level": 32,
   "price": 86,
@@ -569,7 +569,7 @@
  },
  {
   "id": "tort_morcov",
-  "name": "Tort de morcovi",
+  "name": "Carrot Cake",
   "kind": "produs",
   "level": 20,
   "price": 78,
@@ -577,7 +577,7 @@
  },
  {
   "id": "papanasi",
-  "name": "Papanași",
+  "name": "Cheese Doughnuts",
   "kind": "produs",
   "level": 21,
   "price": 250,
@@ -585,7 +585,7 @@
  },
  {
   "id": "cozonac",
-  "name": "Cozonac",
+  "name": "Sweet Walnut Loaf",
   "kind": "produs",
   "level": 23,
   "price": 71,
@@ -593,7 +593,7 @@
  },
  {
   "id": "tort_levantica",
-  "name": "Tort cu levănțică",
+  "name": "Lavender Cake",
   "kind": "produs",
   "level": 25,
   "price": 86,
@@ -601,7 +601,7 @@
  },
  {
   "id": "inghetata",
-  "name": "Înghețată de capră",
+  "name": "Goat Ice Cream",
   "kind": "produs",
   "level": 30,
   "price": 142,
@@ -609,7 +609,7 @@
  },
  {
   "id": "tort_capsuni",
-  "name": "Tort cu căpșuni",
+  "name": "Strawberry Cake",
   "kind": "produs",
   "level": 33,
   "price": 132,
@@ -617,7 +617,7 @@
  },
  {
   "id": "tort_nunta",
-  "name": "Tort de nuntă",
+  "name": "Wedding Cake",
   "kind": "produs",
   "level": 43,
   "price": 210,
@@ -625,7 +625,7 @@
  },
  {
   "id": "supa_dovleac",
-  "name": "Supă de dovleac",
+  "name": "Pumpkin Soup",
   "kind": "produs",
   "level": 22,
   "price": 49,
@@ -633,7 +633,7 @@
  },
  {
   "id": "ciorba",
-  "name": "Ciorbă de cartofi",
+  "name": "Potato Soup",
   "kind": "produs",
   "level": 22,
   "price": 54,
@@ -641,7 +641,7 @@
  },
  {
   "id": "bulz",
-  "name": "Bulz",
+  "name": "Cheesy Polenta",
   "kind": "produs",
   "level": 23,
   "price": 116,
@@ -649,7 +649,7 @@
  },
  {
   "id": "bors",
-  "name": "Borș de sfeclă",
+  "name": "Beet Soup",
   "kind": "produs",
   "level": 24,
   "price": 56,
@@ -657,7 +657,7 @@
  },
  {
   "id": "tocanita",
-  "name": "Tocăniță",
+  "name": "Country Stew",
   "kind": "produs",
   "level": 25,
   "price": 72,
@@ -665,7 +665,7 @@
  },
  {
   "id": "zacusca",
-  "name": "Zacuscă",
+  "name": "Pepper Spread",
   "kind": "produs",
   "level": 28,
   "price": 93,
@@ -673,7 +673,7 @@
  },
  {
   "id": "ciorba_peste",
-  "name": "Ciorbă de pește",
+  "name": "Fish Soup",
   "kind": "produs",
   "level": 30,
   "price": 120,
@@ -681,7 +681,7 @@
  },
  {
   "id": "saramura",
-  "name": "Saramură de păstrăv",
+  "name": "Brined Trout",
   "kind": "produs",
   "level": 39,
   "price": 177,
@@ -689,7 +689,7 @@
  },
  {
   "id": "ling_argint",
-  "name": "Lingou de argint",
+  "name": "Silver Ingot",
   "kind": "produs",
   "level": 24,
   "price": 117,
@@ -697,7 +697,7 @@
  },
  {
   "id": "ling_aur",
-  "name": "Lingou de aur",
+  "name": "Gold Ingot",
   "kind": "produs",
   "level": 26,
   "price": 166,
@@ -705,7 +705,7 @@
  },
  {
   "id": "ling_platina",
-  "name": "Lingou de platină",
+  "name": "Platinum Ingot",
   "kind": "produs",
   "level": 29,
   "price": 222,
@@ -713,7 +713,7 @@
  },
  {
   "id": "talanga",
-  "name": "Talangă",
+  "name": "Cowbell",
   "kind": "produs",
   "level": 25,
   "price": 181,
@@ -721,7 +721,7 @@
  },
  {
   "id": "saculet",
-  "name": "Săculeț parfumat",
+  "name": "Scented Pouch",
   "kind": "produs",
   "level": 27,
   "price": 62,
@@ -729,7 +729,7 @@
  },
  {
   "id": "papusa",
-  "name": "Păpușă de paie",
+  "name": "Straw Doll",
   "kind": "produs",
   "level": 28,
   "price": 43,
@@ -737,7 +737,7 @@
  },
  {
   "id": "ie",
-  "name": "Ie brodată",
+  "name": "Embroidered Blouse",
   "kind": "produs",
   "level": 30,
   "price": 318,
@@ -745,7 +745,7 @@
  },
  {
   "id": "sapun",
-  "name": "Săpun de capră",
+  "name": "Goat Soap",
   "kind": "produs",
   "level": 31,
   "price": 94,
@@ -753,7 +753,7 @@
  },
  {
   "id": "coronita",
-  "name": "Cunună de sărbătoare",
+  "name": "Festive Wreath",
   "kind": "produs",
   "level": 34,
   "price": 169,
@@ -761,7 +761,7 @@
  },
  {
   "id": "costum",
-  "name": "Costum de horă",
+  "name": "Dance Costume",
   "kind": "produs",
   "level": 45,
   "price": 627,
@@ -769,7 +769,7 @@
  },
  {
   "id": "colac",
-  "name": "Colac împletit",
+  "name": "Braided Loaf",
   "kind": "produs",
   "level": 10,
   "price": 39,
@@ -777,7 +777,7 @@
  },
  {
   "id": "lipie",
-  "name": "Lipie cu roșii",
+  "name": "Tomato Flatbread",
   "kind": "produs",
   "level": 26,
   "price": 88,
@@ -785,7 +785,7 @@
  },
  {
   "id": "tigla",
-  "name": "Țiglă",
+  "name": "Roof Tile",
   "kind": "material",
   "level": 1,
   "price": 60,
@@ -793,7 +793,7 @@
  },
  {
   "id": "caramida",
-  "name": "Cărămidă",
+  "name": "Brick",
   "kind": "material",
   "level": 1,
   "price": 60,
@@ -801,7 +801,7 @@
  },
  {
   "id": "sfoara",
-  "name": "Sfoară",
+  "name": "Twine",
   "kind": "material",
   "level": 1,
   "price": 60,
@@ -809,7 +809,7 @@
  },
  {
   "id": "scandura",
-  "name": "Scândură",
+  "name": "Plank",
   "kind": "material",
   "level": 1,
   "price": 60,
@@ -817,7 +817,7 @@
  },
  {
   "id": "balama",
-  "name": "Balama",
+  "name": "Hinge",
   "kind": "material",
   "level": 1,
   "price": 60,
@@ -825,7 +825,7 @@
  },
  {
   "id": "vopsea",
-  "name": "Vopsea",
+  "name": "Paint",
   "kind": "material",
   "level": 1,
   "price": 60,
@@ -833,7 +833,7 @@
  },
  {
   "id": "hrisov",
-  "name": "Hrisov",
+  "name": "Land Charter",
   "kind": "material",
   "level": 1,
   "price": 80,
@@ -841,7 +841,7 @@
  },
  {
   "id": "tarus",
-  "name": "Țăruș",
+  "name": "Stake",
   "kind": "material",
   "level": 1,
   "price": 80,
@@ -849,7 +849,7 @@
  },
  {
   "id": "franghie",
-  "name": "Frânghie",
+  "name": "Rope",
   "kind": "material",
   "level": 1,
   "price": 80,
@@ -857,7 +857,7 @@
  },
  {
   "id": "topor",
-  "name": "Topor",
+  "name": "Axe",
   "kind": "unealta",
   "level": 1,
   "price": 30,
@@ -865,7 +865,7 @@
  },
  {
   "id": "ferastrau",
-  "name": "Ferăstrău",
+  "name": "Saw",
   "kind": "unealta",
   "level": 1,
   "price": 30,
@@ -873,7 +873,7 @@
  },
  {
   "id": "tarnacop",
-  "name": "Târnăcop",
+  "name": "Pickaxe",
   "kind": "unealta",
   "level": 1,
   "price": 40,
@@ -881,7 +881,7 @@
  },
  {
   "id": "galeata",
-  "name": "Găleată",
+  "name": "Bucket",
   "kind": "unealta",
   "level": 1,
   "price": 45,
@@ -889,7 +889,7 @@
  },
  {
   "id": "lopata",
-  "name": "Lopată",
+  "name": "Shovel",
   "kind": "unealta",
   "level": 1,
   "price": 30,
@@ -897,7 +897,7 @@
  },
  {
   "id": "dinamita",
-  "name": "Dinamită",
+  "name": "Dynamite",
   "kind": "unealta",
   "level": 1,
   "price": 60,
@@ -905,7 +905,7 @@
  },
  {
   "id": "butoi",
-  "name": "Butoi cu praf",
+  "name": "Powder Barrel",
   "kind": "unealta",
   "level": 1,
   "price": 110,
@@ -913,7 +913,7 @@
  },
  {
   "id": "momeala",
-  "name": "Momeală",
+  "name": "Bait",
   "kind": "unealta",
   "level": 1,
   "price": 12,

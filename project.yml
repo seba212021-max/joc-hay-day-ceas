@@ -33,15 +33,15 @@ targets:
     info:
       path: Apps/PhoneHost/Info.plist
       properties:
-        CFBundleDisplayName: Ferma de Buzunar
+        CFBundleDisplayName: Pocket Farm
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        CFBundleDevelopmentRegion: ro
+        CFBundleDevelopmentRegion: en
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UTExportedTypeDeclarations:
           - UTTypeIdentifier: ro.fermadebuzunar.salvare
-            UTTypeDescription: Salvare Ferma de Buzunar
+            UTTypeDescription: Pocket Farm save
             UTTypeConformsTo: [public.data]
             UTTypeTagSpecification: { public.filename-extension: [fermasave] }
   WatchApp:
@@ -61,10 +61,10 @@ targets:
     info:
       path: Apps/WatchApp/Info.plist
       properties:
-        CFBundleDisplayName: Ferma
+        CFBundleDisplayName: Farm
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        CFBundleDevelopmentRegion: ro
+        CFBundleDevelopmentRegion: en
         WKApplication: true
         WKCompanionAppBundleIdentifier: $(FERMA_ID)
   ProbaCeas:
