@@ -36,6 +36,11 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -project FermaDeBuzunar.xcodeproj -scheme ProbaCeas -configuration Release -destination 'platform=watchOS Simulator,name=Apple Watch Series 10 (46mm)' -derivedDataPath build/sim -resultBundlePath build/proba.xcresult CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee proba.log | grep -E "error:|Test Case|\*\*" || { tail -40 proba.log; exit 1; }
+      - name: Capturile din teste
+        if: always()
+        run: |
+          [ -d build/proba.xcresult ] || exit 0
+          xcrun xcresulttool export attachments --path build/proba.xcresult --output-path build/atasate && python3 scripts/capturi-teste.py build/atasate capturi || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: capturi, path: capturi }
