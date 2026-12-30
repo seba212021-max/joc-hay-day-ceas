@@ -196,7 +196,7 @@ import SpriteKit
     }
     /// Se cheamă la deschiderea diagnosticului; scena stă cât este deschis un meniu.
     /// Nodurile din cadru și grupurile de desenare: un grup nou începe când, în ordinea Z, se schimbă pagina de atlas sau felul de amestec.
-    func tally() -> (nodes: Int, groups: Int) {
+    func tally() -> (nodes: Int, groups: Int, bands: String) {
         var rows: [(z: CGFloat, key: Int)] = []; let all = CGRect(origin: .zero, size: size)
         func walk(_ n: SKNode, _ z: CGFloat) {
             guard !n.isHidden, n.alpha > 0 else { return }; let z = z + n.zPosition
@@ -205,7 +205,8 @@ import SpriteKit
             for c in n.children { walk(c, z) }
         }
         for n in children { walk(n, 0) }; rows.sort { $0.z < $1.z }
-        var g = 0, last = Int.min; for r in rows where r.key != last || r.key < 0 { g += 1; last = r.key }; return (rows.count, g)
+        var g = 0, last = Int.min, cuts = [Int](repeating: 0, count: 7); let edge: [CGFloat] = [1, 2, 3, 10, 150, 900]   // teren, baze, sol, umbre, obiecte, efecte, lumină și unelte
+        for r in rows where r.key != last || r.key < 0 { g += 1; last = r.key; cuts[edge.firstIndex { r.z < $0 } ?? 6] += 1 }; return (rows.count, g, cuts.map(String.init).joined(separator: "+"))
     }
     func figures() { let r = meter.recent; session.fps = meter.fps; session.figures = "p95 \(r.at(0.95)) ms, p99 \(r.at(0.99)) ms\ncadre peste 20 ms: \(r.slow) din \(r.frames)\nprocesor \(String(format: "%.1f", r.frames > 0 ? r.cpu / Double(r.frames) * 1000 : 0)) ms pe cadru\nîn cadru: \(tally().nodes) noduri, \(tally().groups) desenări\ncalitate \(meter.quality) din 2" }
     func zoom(_ d: Int) -> Bool { lens.turn(d) }

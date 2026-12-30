@@ -5,6 +5,7 @@ public enum Demo {
     public static let names = ["start", "culturi", "ferma", "plina"]
     public static func farm(_ name: String, now: Double) -> Farm {
         var f = Engine.newFarm(now: now, seed: 7); let c = Content.shared
+        let name = name == "auto" ? "plina" : name   // jocul automat rulează pe ferma cea mai încărcată
         guard name != "start", names.contains(name) else { return f }
         f.tutorial = Engine.tutorialEnd; f.coins = 4280; f.gems = 36; f.coupons = 12
         func add(_ kind: String, _ ref: String, _ x: Int, _ y: Int, _ edit: (inout Thing) -> Void = { _ in }) { var t = Thing(id: f.nextID, kind: kind, ref: ref, x: x, y: y); f.nextID += 1; edit(&t); f.things.append(t) }
@@ -32,7 +33,7 @@ public enum Demo {
         f.things.removeAll { $0.kind == "camp" || $0.kind == "cladire" }
         for (k, b) in c.buildingList.enumerated() { working(b.id, (17 + k % 4 * 3, 12 - k / 4 * 3)) }
         for a in c.animalList { for k in 0..<2 { pen(a.id, (13 - k * 4, 21)) } }
-        for k in 0..<60 { if let p = f.spot(w: 1, h: 1, near: (20, 25)) { field(p.0, p.1, c.cropList[(p.0 / 2 + p.1 / 3 * 4) % c.cropList.count].item, k % 11 == 3 ? 1 : k % 13 == 5 ? 2 : 3) } }
+        for k in 0..<c.levels.plots[49] { if let p = f.spot(w: 1, h: 1, near: (20, 25)) { field(p.0, p.1, c.cropList[(p.0 / 2 + p.1 / 3 * 4) % c.cropList.count].item, k % 11 == 3 ? 1 : k % 13 == 5 ? 2 : 3) } }
         for k in 0..<12 { near("pom", c.treeList[k % 3].id, (14, 15 + k)) { $0.left = 3; $0.end = k % 4 == 0 ? now + 9000 : now - 1 } }
         for (k, d) in c.decorList.enumerated() { near("decor", d.id, (16 + k % 9, 19 + k / 9)) }
         for p in c.petList { f.pets.append(Pet(ref: p.id, hungryAt: now + 3000)) }

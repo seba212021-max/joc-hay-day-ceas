@@ -83,7 +83,7 @@ struct Board<C: View>: View {
     let title: String, close: () -> Void; @ViewBuilder let content: (Double) -> C
     var body: some View {
         VStack(spacing: 0) {
-            HStack { Knob("ui_x", "Închide", .rosu, side: 36, action: close); Ink(title, 15).lineLimit(1).minimumScaleFactor(0.6); Spacer(minLength: 46) }.padding(.leading, 14).padding(.top, 8).padding(.bottom, 1)
+            HStack { Knob("ui_x", "Închide", .rosu, side: 36, action: close); Ink(title, 15).lineLimit(1).minimumScaleFactor(0.6); Spacer(minLength: 52) }.padding(.leading, 14).padding(.top, 8).padding(.bottom, 1)
             TimelineView(.periodic(from: .now, by: 1)) { t in ScrollView { VStack(spacing: 6) { content(t.date.timeIntervalSince1970) }.padding(.horizontal, 10).padding(.top, 3).padding(.bottom, 34) }.scrollIndicators(.hidden) }
         }.background(Timber()).accessibilityIdentifier("meniu")
     }

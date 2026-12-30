@@ -15,6 +15,16 @@ import XCTest
     private var harvested: Int { Int(map.value as? String ?? "") ?? 0 }
 
     /// La fiecare pas camera aduce lucrul arătat în mijloc, iar un câmp vecin este la (±20, 13) puncte.
+    /// La o cădere rămâne imaginea ecranului și lista elementelor de pe el.
+    private var caught = false
+    override func record(_ issue: XCTIssue) { if caught { super.record(issue); return }; caught = true; photo("la cădere " + name.filter { $0.isLetter }.suffix(14)); tree("arbore la cădere"); super.record(issue) }
+    private func tree(_ n: String) { let t = XCTAttachment(string: a.debugDescription); t.name = n; t.lifetime = .keepAlways; add(t) }
+    /// Prima atingere de după închiderea unui meniu trebuie să meargă.
+    func testDupaInchidere() {
+        start("plina"); press("Meniu"); press("Hambar"); sleep(1); press("Închide"); sleep(2); photo("inchis 1"); tree("arbore după închidere")
+        button("Meniu").tap(); sleep(2); photo("inchis 2"); let first = button("Magazin").exists
+        if !first { button("Meniu").tap(); sleep(2); photo("inchis 3") }; XCTAssertTrue(first, "Prima atingere s-a pierdut; a doua: \(button("Magazin").exists)")
+    }
     func testTutorialul() {
         start("start")
         func sweep() { at(0, 9).press(forDuration: 0.1, thenDragTo: at(40, 34)); at(-20, 22).press(forDuration: 0.1, thenDragTo: at(20, 47)) }
