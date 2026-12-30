@@ -1,7 +1,14 @@
 """Icoane 3D pentru produse, unelte și interfață. Fiecare funcție modelează obiectul în jurul originii; cadrul se potrivește singur."""
 from kit import *
-from plants import pumpkin_obj, G as CROP
-from village import rhomb, sack, barrel, crate, wrap, fire
+from lanuri import CULTURI as CROP
+from gospodarie import rhombi, butoi, sac, ladita, flacara
+barrel = lambda x, y, z=0, r=.12, h=.26, c=None: butoi(x, y, z, r, h)
+sack = lambda x, y, z=0, r=.1, c='#e2c999', fill=None: sac(x, y, z, r, c, fill or '#fff6e2')
+crate = lambda x, y, z=0, s=.24, fruit=None, r=0: ladita(x, y, z, s)
+fire = flacara
+def wrap(f):
+    with Rec() as q: f()
+    return q
 r0 = lambda s=1: random.Random(s)
 def loaf(c='paine', n=3, L=1.35): ball(c, .3, (0, 0, .24), (.85, L, .8)); [tube('crem', [(-.14, y - .06, .44), (.02, y, .485), (.16, y + .06, .42)], .022) for y in ([-.2, 0, .2] if n == 3 else [0])]
 def plate(c='alb', R=.42): lathe(c, [(0, 0), (R * .6, 0), (R, .07), (R * .97, .085), (R * .6, .03), (0, .03)], seg=40)

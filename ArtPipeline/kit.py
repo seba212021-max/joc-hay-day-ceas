@@ -128,7 +128,7 @@ def leaf(c, L, w, loc=(0, 0, 0), rot=(0, 0, 0), bend=.3, seg=8):
         if prev:
             for k in (0, 1): bm.faces.new((prev[k], prev[k + 1], row[k + 1], row[k]))
         prev = row
-    o = _add(bm, 'leaf', c, loc, rot); s = o.modifiers.new('sol', 'SOLIDIFY'); s.thickness = w * .22; return o
+    o = _add(bm, 'leaf', c, loc, rot); s = o.modifiers.new('sol', 'SOLIDIFY'); s.thickness = min(w * .22, .011); return o
 
 def blob(c, parts, voxel=.03, smooth=8, scale=1.0):
     """Contopește elipsoizi [(x,y,z,rx,ry,rz)] într-un corp moale, de vinil."""
@@ -275,16 +275,11 @@ def plane(sz, c, loc=(0, 0, 0)):
     bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=sz); return _add(bm, 'floor', c, loc)
 
 def bounds(sc):
-    """Dreptunghiul din ecran ocupat de obiecte, în pixeli față de origine (x dreapta, y jos)."""
-    dg = bpy.context.evaluated_depsgraph_get(); r = sc.camera.rotation_euler.to_matrix().transposed(); lo = np.array([1e9, 1e9]); hi = -lo
-    for o in objs():
-        e = o.evaluated_get(dg)
-        try: me = e.to_mesh()
-        except RuntimeError: continue
-        n = len(me.vertices)
-        if n:
-            v = np.empty(n * 3, np.float32); me.vertices.foreach_get('co', v); v = v.reshape(-1, 3)
-            mw = np.array(e.matrix_world); v = v @ mw[:3, :3].T + mw[:3, 3]; s = v @ np.array(r).T
-            p = np.stack([s[:, 0], -s[:, 1]], 1) * PPU; lo = np.minimum(lo, p.min(0)); hi = np.maximum(hi, p.max(0))
-        e.to_mesh_clear()
+    """Dreptunghiul din ecran ocupat de obiecte și de instanțele lor, în pixeli față de origine (x dreapta, y jos)."""
+    dg = bpy.context.evaluated_depsgraph_get(); r = np.array(sc.camera.rotation_euler.to_matrix().transposed()); lo = np.array([1e9, 1e9]); hi = -lo; box_ = {}
+    for q in dg.object_instances:
+        o = q.object
+        if o.type not in ('MESH', 'CURVE') or (o.hide_render and not q.is_instance): continue
+        if o.name not in box_: box_[o.name] = np.array([tuple(c) for c in o.bound_box])
+        mw = np.array(q.matrix_world); v = (box_[o.name] @ mw[:3, :3].T + mw[:3, 3]) @ r.T; p = np.stack([v[:, 0], -v[:, 1]], 1) * PPU; lo = np.minimum(lo, p.min(0)); hi = np.maximum(hi, p.max(0))
     return lo, hi

@@ -30,6 +30,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: capturi, path: capturi }
+      - name: Pune capturile pe ramură, ca să poată fi privite
+        if: always() && github.ref_type == 'branch'
+        run: |
+          rm -rf capturi/ci && mkdir -p capturi/ci
+          for f in capturi/*.png; do [ -f "$f" ] && sips -s format jpeg -s formatOptions 92 "$f" --out "capturi/ci/$(basename "${f%.png}").jpg" >/dev/null; done
+          cp capturi/*.txt capturi/ci/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A capturi/ci; git diff --cached --quiet && exit 0
+          git commit -qm "Capturi din simulator pentru ${GITHUB_SHA:0:7} [skip ci]"
+          for k in 1 2 3; do git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git pull -q --rebase origin "$GITHUB_REF_NAME"; done; exit 1
   ipa:
     runs-on: macos-26
     timeout-minutes: 40
