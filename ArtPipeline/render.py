@@ -134,11 +134,13 @@ def fx():
 
 def atlas():
     items = []   # (pagină, nume, imagine, ax, ay, scară)
+    # Ce se desenează unul după altul stă pe aceeași pagină: fiecare schimbare de pagină costă o desenare.
+    def pag(p, n): return p if p == 'oras' else 'animale' if n.startswith(('gard_', 'troaca')) else 'camp' if p in ('verde', 'decor') else p
     for n in J:
         if not os.path.exists(f'{CACHE}/{n}.json'): print('lipsește', n); continue
         m = json.load(open(f'{CACHE}/{n}.json'))
-        for i in range(0 if n.startswith('umbra_') else m['frames']): items.append((m['page'], n if m['frames'] == 1 else f'{n}.{i}', Image.open(f'{CACHE}/{n}.{i}.png'), m['ax'], m['ay'], 1))
-        if 'u' in m: w, h, ax, ay = m['u']; items.append((m['page'], 'u_' + n.removeprefix('umbra_').split('v0')[0], Image.open(f'{CACHE}/{n}.u.png'), ax / 2, ay / 2, 2))
+        for i in range(0 if n.startswith('umbra_') else m['frames']): items.append((pag(m['page'], n), n if m['frames'] == 1 else f'{n}.{i}', Image.open(f'{CACHE}/{n}.{i}.png'), m['ax'], m['ay'], 1))
+        if 'u' in m: w, h, ax, ay = m['u']; items.append(('oras' if m['page'] == 'oras' else 'camp', 'u_' + n.removeprefix('umbra_').split('v0')[0], Image.open(f'{CACHE}/{n}.u.png'), ax / 2, ay / 2, 2))
     for n, im in fx().items(): items.append(('icoane' if n[0] == 'b' else 'camp', n, im, im.width / 2, im.height * (1 if n == 'fx_balon' else .5), 1))
     os.makedirs(OUT, exist_ok=True); [os.remove(f'{OUT}/{f}') for f in os.listdir(OUT) if f.startswith(('atlas', 'proba'))]
     J2 = {}; pages = []; G = 4
