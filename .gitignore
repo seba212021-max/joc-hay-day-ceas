@@ -10,5 +10,7 @@ DerivedData/
 *.xcresult
 __pycache__/
 ArtPipeline/out/
-capturi/
+capturi/*
+!capturi/stil/
 .unelte/
+ArtPipeline/cache/

@@ -1,8 +1,8 @@
 """Trusa comună: o cameră, o lumină, o paletă și forme rotunjite de jucărie. Rulează cu modulul `bpy`, fără interfață."""
-import math, os, random, sys
+import colorsys, math, os, random, sys
 import bpy, bmesh
 import numpy as np
-from mathutils import Vector, Matrix
+from mathutils import Euler, Matrix, Quaternion, Vector
 from PIL import Image
 
 TILE_W, TILE_H = 128, 82                      # rombul unei celule la zoom maxim, în pixeli
@@ -23,26 +23,45 @@ PAL = dict(
     crem='#f8dca8', paine='#d99243', paine2='#b06a2a', metal='#c3ccd3', metal2='#7f8b96', paie='#e8c25a', paie2='#c79a3a',
     lapte='#fffdf6', unt='#ffe07a', bordo='#8c2540', turcoaz='#3fb3a2', gri='#d9d6cf')
 
+def shift(c, dh=0, ks=1, kv=1):
+    """Schimbă nuanța, saturația și luminozitatea unei culori liniare."""
+    r, g, b = [(1.055 * x ** (1 / 2.4) - .055 if x > .0031308 else 12.92 * x) for x in c[:3]]; h, s, v = colorsys.rgb_to_hsv(r, g, b)
+    return tuple(((x + .055) / 1.055) ** 2.4 if x > .04045 else x / 12.92 for x in colorsys.hsv_to_rgb((h + dh) % 1, min(1, s * ks), min(1, v * kv))) + (1,)
+
 _m = {}
-def mat(c, rough=.42, metal=0.0, glow=0.0, coat=.25, sss=0.0, noise=0.0, alpha=1.0):
-    """Material lucios de jucărie. `c` este un nume din paletă sau un #hex."""
-    k = (c, rough, metal, glow, coat, sss, noise, alpha)
+class Nodes:
+    """Scurtături pentru construirea unui material din noduri."""
+    def __init__(s, name): s.m = bpy.data.materials.new(name[:60]); s.m.use_nodes = True; s.nt = s.m.node_tree; s.b = s.nt.nodes['Principled BSDF']; s.geo = s.new('NewGeometry')
+    def new(s, t, **k): n = s.nt.nodes.new('ShaderNode' + t); [setattr(n, a, v) for a, v in k.items()]; return n
+    def put(s, inp, v): s.nt.links.new(v, inp) if isinstance(v, bpy.types.NodeSocket) else setattr(inp, 'default_value', v)
+    def mix(s, f, a, b, mode='MIX'): n = s.new('Mix', data_type='RGBA', blend_type=mode); s.put(n.inputs[0], f); s.put(n.inputs[6], a); s.put(n.inputs[7], b); return n.outputs[2]
+    def rng(s, v, a, b, c, d): n = s.new('MapRange'); s.put(n.inputs[0], v); [setattr(n.inputs[i + 1], 'default_value', x) for i, x in enumerate((a, b, c, d))]; return n.outputs[0]
+    def noise(s, scale, detail=4, stretch=None):
+        n = s.new('TexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = detail; v = s.geo.outputs['Position']
+        if stretch: q = s.new('VectorMath', operation='MULTIPLY'); s.put(q.inputs[0], v); q.inputs[1].default_value = stretch; v = q.outputs[0]
+        s.put(n.inputs['Vector'], v); return n.outputs[0]
+    def ao(s, dist=.22): n = s.new('AmbientOcclusion'); n.inputs['Distance'].default_value = dist; n.samples = 6; return n.outputs['AO']
+    def edge(s, r=.028): n = s.new('Bevel'); n.samples = 4; n.inputs['Radius'].default_value = r; d = s.new('VectorMath', operation='DOT_PRODUCT'); s.put(d.inputs[0], n.outputs[0]); s.put(d.inputs[1], s.geo.outputs['Normal']); return d.outputs['Value']
+VEG = dict(edge=0, ao=0, brush=0, rough=.8)   # vegetație: fără umbrire proprie, altfel desișul se înnegrește
+def mat(c, rough=.55, metal=0.0, glow=0.0, coat=0, sss=0.0, noise=0.0, alpha=1.0, edge=.5, ao=.6, brush=.022, grain=None, col=None):
+    """Material pictat: umbră caldă în adâncituri, muchii deschise, urme de pensulă. `grain` ('x', 'y', 'z') trage fibra lemnului pe axa dată.
+    `col` este numele unui atribut de culoare pus pe vârfuri. `coat` rămâne doar pentru apelurile vechi."""
+    k = (c, rough, metal, glow, sss, noise, alpha, edge, ao, brush, grain, col)
     if k in _m: return _m[k]
-    m = bpy.data.materials.new(str(k)); m.use_nodes = True; nt = m.node_tree
-    b = nt.nodes['Principled BSDF']; col = hexc(PAL.get(c, c))
-    b.inputs['Base Color'].default_value = col; b.inputs['Roughness'].default_value = rough
-    b.inputs['Metallic'].default_value = metal; b.inputs['Coat Weight'].default_value = coat
-    b.inputs['Coat Roughness'].default_value = .25
+    q = Nodes(str(k)); b = q.b; base = hexc(PAL.get(c, c)); h = colorsys.rgb_to_hsv(*base[:3])[0]; warm = -.045 if .12 < h < .5 else (.03 if h > .9 else -.02)
+    dark, light = shift(base, warm, 1.25, .52), shift(base, .012, .64, 1.3); cur = base
+    if col: a = q.new('VertexColor', layer_name=col); cur = a.outputs[0]; dark = q.mix(1, cur, (.42, .27, .2, 1), 'MULTIPLY'); light = q.mix(.35, cur, (1, .97, .88, 1))
+    if ao: cur = q.mix(q.rng(q.ao(), .25, .95, ao, 0), cur, dark)
+    n = max(brush, noise * .3)
+    if n: t = q.noise(7); cur = q.mix(q.rng(t, .42, .62, 0, n * 3), cur, light); cur = q.mix(q.rng(t, .5, .35, 0, n * 3), cur, dark)
+    if grain: v = {'x': (1.2, 15, 15), 'y': (15, 1.2, 15), 'z': (15, 15, 1.2)}[grain]; t = q.noise(1.6, 5, v); cur = q.mix(q.rng(t, .5, .34, 0, .5), cur, dark); cur = q.mix(q.rng(t, .52, .7, 0, .4), cur, light)
+    if edge: cur = q.mix(q.rng(q.edge(), .985, .86, 0, edge), cur, light)
+    q.put(b.inputs['Base Color'], cur); b.inputs['Roughness'].default_value = rough if metal or rough < .16 else max(rough, .42); b.inputs['Metallic'].default_value = metal * .6
+    b.inputs['Specular IOR Level'].default_value = .5 if metal or rough < .16 else .22
     if alpha < 1: b.inputs['Alpha'].default_value = alpha
     if sss: b.inputs['Subsurface Weight'].default_value = sss; b.inputs['Subsurface Radius'].default_value = (.12, .06, .04)
-    if glow: b.inputs['Emission Color'].default_value = col; b.inputs['Emission Strength'].default_value = glow
-    if noise:
-        n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 5; n.inputs['Detail'].default_value = 3
-        g = nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(g.outputs['Object'], n.inputs['Vector'])
-        h = nt.nodes.new('ShaderNodeHueSaturation'); h.inputs['Color'].default_value = col
-        r = nt.nodes.new('ShaderNodeMapRange'); r.inputs['To Min'].default_value = 1 - noise; r.inputs['To Max'].default_value = 1 + noise
-        nt.links.new(n.outputs[0], r.inputs['Value']); nt.links.new(r.outputs[0], h.inputs['Value']); nt.links.new(h.outputs[0], b.inputs['Base Color'])
-    _m[k] = m; return m
+    if glow: q.put(b.inputs['Emission Color'], cur if col else base); b.inputs['Emission Strength'].default_value = glow
+    _m[k] = q.m; return q.m
 
 def M(c): return c if isinstance(c, bpy.types.Material) else mat(c)
 
@@ -135,6 +154,71 @@ class Rec:
     def __exit__(s, *_): s.o = [o for o in bpy.data.objects if o not in s.a]
     def group(s, **k): return group([o for o in s.o if o.parent is None], **k)
 
+# ---------- desiș și forme strâmbe ----------
+def tone(c, dv=0, dh=0, ds=0):
+    """Variantă apropiată a unei culori #hex."""
+    c = PAL.get(c, c).lstrip('#'); h, s, v = colorsys.rgb_to_hsv(*[int(c[i:i + 2], 16) / 255 for i in (0, 2, 4)]); return '#%02x%02x%02x' % tuple(int(x * 255 + .5) for x in colorsys.hsv_to_rgb((h + dh) % 1, min(1, max(0, s + ds)), min(1, max(0, v + dv))))
+def bake(objects, name='j'):
+    """Unește obiectele, cu modificatorii aplicați, într-un singur mesh care păstrează materialele."""
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); bm = bmesh.new(); mats = []
+    for o in objects:
+        if o.type not in ('MESH', 'CURVE'): continue
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); me.transform(o.matrix_world); src = [m for m in me.materials] or [M('alb')]
+        [mats.append(m) for m in src if m not in mats]; n = len(bm.faces); idx = [mats.index(m) for m in src]; bm.from_mesh(me); bm.faces.ensure_lookup_table()
+        for f in bm.faces[n:]: f.material_index = idx[min(f.material_index, len(idx) - 1)]; f.smooth = True
+        bpy.data.meshes.remove(me)
+    for o in objects: bpy.data.objects.remove(o, do_unlink=True)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); [me.materials.append(m) for m in mats]; o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
+def proto(f):
+    """Prototip ascuns, pentru instanțe."""
+    with Rec() as r: f()
+    o = bake(r.o, 'proto'); o.hide_render = True; return o
+def _scatter(o):
+    """Grup de noduri: câte o instanță a obiectului `o` pe fiecare punct, cu rotația și scara din atribute."""
+    g = bpy.data.node_groups.new('inst', 'GeometryNodeTree'); g.interface.new_socket('G', in_out='INPUT', socket_type='NodeSocketGeometry'); g.interface.new_socket('G', in_out='OUTPUT', socket_type='NodeSocketGeometry'); N = g.nodes.new; L = g.links.new
+    i, u, p, q = N('NodeGroupInput'), N('NodeGroupOutput'), N('GeometryNodeInstanceOnPoints'), N('GeometryNodeObjectInfo'); q.inputs['Object'].default_value = o; q.inputs['As Instance'].default_value = True; e = N('FunctionNodeEulerToRotation'); at = []
+    for n in ('rot', 'scl'): a = N('GeometryNodeInputNamedAttribute'); a.data_type = 'FLOAT_VECTOR'; a.inputs['Name'].default_value = n; at.append(next(x for x in a.outputs if x.enabled and x.name == 'Attribute'))
+    L(i.outputs[0], p.inputs['Points']); L(q.outputs['Geometry'], p.inputs['Instance']); L(at[0], e.inputs[0]); L(e.outputs[0], p.inputs['Rotation']); L(at[1], p.inputs['Scale']); L(p.outputs[0], u.inputs[0]); return g
+def inst(p, items, shadow=True):
+    """Așază copii ale prototipurilor: (poziție, scară, rotație Euler sau matrice 3×3). Un singur obiect pe prototip, deci merge și cu zeci de mii de fire."""
+    p = p if isinstance(p, (list, tuple)) else [p]
+    for k, o in enumerate(p):
+        part = items[k::len(p)]
+        if not part: continue
+        me = bpy.data.meshes.new('puncte'); me.vertices.add(len(part)); me.vertices.foreach_set('co', np.array([tuple(t[0]) for t in part], np.float32).ravel())
+        for n, v in (('rot', [tuple(t[2].to_euler()) if isinstance(t[2], Matrix) else tuple(t[2]) for t in part]), ('scl', [tuple(t[1]) if hasattr(t[1], '__len__') else (t[1],) * 3 for t in part])): me.attributes.new(n, 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', np.array(v, np.float32).ravel())
+        q = bpy.data.objects.new('inst', me); bpy.context.scene.collection.objects.link(q); q.modifiers.new('g', 'NODES').node_group = _scatter(o); q.visible_shadow = o.visible_shadow = q.visible_diffuse = o.visible_diffuse = shadow
+def vcol(o, fn):
+    """Culoare pe vârfuri: `fn(poziții Nx3) -> culori #hex sau Nx3 liniar`; aplică modificatorii."""
+    bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); me.transform(o.matrix_world); n = len(me.vertices); v = np.empty(n * 3, np.float32); me.vertices.foreach_get('co', v); c = np.ones((n, 4), np.float32); c[:, :3] = fn(v.reshape(-1, 3))
+    a = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', c.ravel()); q = bpy.data.objects.new('v', me); bpy.context.scene.collection.objects.link(q); bpy.data.objects.remove(o, do_unlink=True); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); return q
+def fur(o, protos, n, flow, size=1.0, lift=.35, seed=1, keep=None, pick=None):
+    """Smocuri pe suprafața unui obiect, culcate după direcția `flow(p)`. `keep(p, n)` alege locurile, `pick(p)` alege prototipul."""
+    r = random.Random(seed); bpy.context.view_layer.update(); me = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); mw = o.matrix_world; F = [(mw @ f.center, (mw.to_3x3() @ f.normal).normalized(), f.area) for f in me.polygons]; sets = [[] for _ in protos]
+    for p, nm, _ in r.choices(F, [f[2] for f in F], k=n):
+        if keep and not keep(p, nm): continue
+        d = Vector(flow(p)); d = d - nm * d.dot(nm)
+        if d.length < .05: continue
+        z = (d.normalized() + nm * lift + Vector((r.uniform(-.2, .2), r.uniform(-.2, .2), r.uniform(-.2, .2)))).normalized(); x = nm.cross(z).normalized(); y = z.cross(x); k = pick(p) if pick else r.randrange(len(protos)); sets[k].append((p - nm * .006, size * r.uniform(.75, 1.25), Matrix((x, y, z)).transposed()))
+    for p, s in zip(protos, sets): inst(p, s)
+def warp(objects, fn, cut=.22, amp=.012, seed=0):
+    """Strâmbă o construcție întreagă: taie muchiile lungi, apoi mută vârfurile cu `fn` și un tremur lent, ca nicio linie să nu fie perfect dreaptă."""
+    from mathutils import noise as N
+    o = bake(objects, 'strâmb'); bm = bmesh.new(); bm.from_mesh(o.data)
+    for _ in range(3):
+        L = [e for e in bm.edges if e.calc_length() > cut * 1.6]
+        if not L: break
+        bmesh.ops.subdivide_edges(bm, edges=L, cuts=1, use_grid_fill=True)
+    for v in bm.verts: v.co = Vector(fn(v.co)) + N.noise_vector(v.co * 1.7 + Vector((seed, 0, 0))) * amp * min(1, max(0, v.co.z * 4))
+    bm.to_mesh(o.data); bm.free(); w = o.modifiers.new('w', 'WEIGHTED_NORMAL'); w.keep_sharp = False; return o
+def paintover(im, r=2, k=.6):
+    """Filtru Kuwahara: adună pixelii în pete mici, ca urmele unei pensule. Lucrează pe imaginea mărită, cu alfa premultiplicat."""
+    a = np.asarray(im.convert('RGBA'), np.float32) / 255; a[..., :3] *= a[..., 3:]; h, w = a.shape[:2]; P = np.pad(a, ((r, r), (r, r), (0, 0)), 'edge'); lum = P[..., :3] @ np.array([.3, .59, .11], np.float32); D = np.dstack([P, lum * lum, lum]); C = np.pad(D.astype(np.float64).cumsum(0).cumsum(1), ((1, 0), (1, 0), (0, 0))); n = r + 1; best = np.full((h, w), 9e9); out = np.zeros_like(a)
+    for y0 in (0, r):
+        for x0 in (0, r):
+            B = (C[y0 + n:y0 + n + h, x0 + n:x0 + n + w] - C[y0:y0 + h, x0 + n:x0 + n + w] - C[y0 + n:y0 + n + h, x0:x0 + w] + C[y0:y0 + h, x0:x0 + w]) / (n * n); var = B[..., 4] - B[..., 5] ** 2; m = var < best; best[m] = var[m]; out[m] = B[..., :4][m]
+    out = a * (1 - k) + out * k; out[..., :3] /= np.maximum(out[..., 3:], 1e-4); return Image.fromarray((np.clip(out, 0, 1) * 255 + .5).astype(np.uint8), 'RGBA')
+
 # ---------- scena ----------
 def setup(spp=48):
     bpy.ops.wm.read_factory_settings(use_empty=True); _m.clear()
@@ -145,13 +229,13 @@ def setup(spp=48):
     sc.render.film_transparent = True; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
     sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'; sc.render.use_persistent_data = False
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']
-    bg.inputs[0].default_value = (.80, .86, 1, 1); bg.inputs[1].default_value = .6
+    bg.inputs[0].default_value = (1, .95, .86, 1); bg.inputs[1].default_value = .72
     def sun(e, col, ang, rot):
         l = bpy.data.lights.new('s', 'SUN'); l.energy = e; l.color = col; l.angle = ang
         o = bpy.data.objects.new('s', l); o.rotation_euler = rot; sc.collection.objects.link(o); return o
-    # soare cald din stânga-sus a ecranului, umplere rece din dreapta
-    sun(4.0, (1, .86, .64), .16, (math.radians(46), 0, math.radians(-8)))
-    sun(.55, (.95, .9, 1), 1.2, (math.radians(55), 0, math.radians(100)))
+    # soare cald din stânga-sus a ecranului, umplere caldă din dreapta
+    sun(2.75, (1, .93, .78), .35, (math.radians(38), 0, math.radians(-8)))
+    sun(.85, (1, .92, .82), 1.2, (math.radians(55), 0, math.radians(100)))
     cd = bpy.data.cameras.new('c'); cd.type = 'ORTHO'; c = bpy.data.objects.new('c', cd); sc.collection.objects.link(c); sc.camera = c
     # camera privește de pe diagonala (+x,+y): x crește spre dreapta-jos, y spre stânga-jos
     c.rotation_euler = (math.pi / 2 - ELEV, 0, math.radians(135)); cd.clip_end = 400
@@ -167,13 +251,13 @@ def frame(sc, w, h, ax, ay, ss=4, at=(0, 0, 0)):
 def shoot(sc, path):
     sc.render.filepath = path; bpy.ops.render.render(write_still=True); return Image.open(path).convert('RGBA')
 
-def down(im, w, h):
+def down(im, w, h, sat=1.04):
     """Reducere cu alfa premultiplicat, ca marginile să nu capete halou."""
     a = np.asarray(im, np.float32) / 255; a[..., :3] = np.where(a[..., :3] <= .04045, a[..., :3] / 12.92, ((a[..., :3] + .055) / 1.055) ** 2.4); a[..., :3] *= a[..., 3:]
     ch = [np.asarray(Image.fromarray(a[..., i], 'F').resize((w, h), Image.LANCZOS)) for i in range(4)]
     al = np.clip(ch[3], 0, 1); out = np.zeros((h, w, 4), np.float32); out[..., 3] = al
     for i in range(3): out[..., i] = np.clip(ch[i], 0, None) / np.maximum(al, 1e-4)
-    lum = out[..., :3] @ np.array([.21, .72, .07], np.float32); out[..., :3] = lum[..., None] + (out[..., :3] - lum[..., None]) * 1.12
+    lum = out[..., :3] @ np.array([.21, .72, .07], np.float32); out[..., :3] = lum[..., None] + (out[..., :3] - lum[..., None]) * sat
     rgb = np.clip(out[..., :3], 0, 1); out[..., :3] = np.where(rgb <= .0031308, rgb * 12.92, 1.055 * rgb ** (1 / 2.4) - .055)
     out[al < .012] = 0
     return Image.fromarray((np.clip(out, 0, 1) * 255 + .5).astype(np.uint8), 'RGBA')
@@ -183,7 +267,7 @@ def objs(): return [o for o in bpy.data.objects if o.type in ('MESH', 'CURVE')]
 def clear():
     for o in list(bpy.data.objects):
         if o.type in ('MESH', 'CURVE', 'EMPTY'): bpy.data.objects.remove(o, do_unlink=True)
-    for coll in (bpy.data.meshes, bpy.data.curves):
+    for coll in (bpy.data.meshes, bpy.data.curves):   # prototipurile rămân doar cât au instanțe
         for d in list(coll):
             if d.users == 0: coll.remove(d)
 
