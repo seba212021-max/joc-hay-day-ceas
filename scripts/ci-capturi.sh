@@ -23,6 +23,8 @@ for s in $SCENE; do
   case "$viu" in *"$ID"*) true;; *) false;; esac || { say "$s: aplicația nu mai rulează"; ok=0; }
   [ $ok = 1 ] && say "$s" || { say "EROARE $s"; BAD=1; }
 done
+# câteva zeci de secunde de joc automat, pentru noduri, desenări și memorie
+[ "$SCENE" = auto ] || { lim 120 xcrun simctl launch --terminate-running-process "$W" $ID -scena auto >/dev/null; sleep 45; }
 D=$(xcrun simctl get_app_container "$W" $ID data 2>/dev/null) && find "$D/Library/Application Support" "$D/tmp" -name '*.txt' -exec cp {} "$OUT/" \; 2>/dev/null
 cp ~/Library/Logs/DiagnosticReports/WatchApp* "$OUT/" 2>/dev/null && { echo "Există rapoarte de închidere"; BAD=1; }
 exit $BAD

@@ -195,7 +195,19 @@ import SpriteKit
         hand?.position = CGPoint(x: p.x, y: size.height - p.y + 42)
     }
     /// Se cheamă la deschiderea diagnosticului; scena stă cât este deschis un meniu.
-    func figures() { let r = meter.recent; session.fps = meter.fps; session.figures = "p95 \(r.at(0.95)) ms, p99 \(r.at(0.99)) ms\ncadre peste 20 ms: \(r.slow) din \(r.frames)\nprocesor \(String(format: "%.1f", r.frames > 0 ? r.cpu / Double(r.frames) * 1000 : 0)) ms pe cadru\nnoduri \(world.children.count + over.children.count), calitate \(meter.quality) din 2" }
+    /// Nodurile din cadru și grupurile de desenare: un grup nou începe când, în ordinea Z, se schimbă pagina de atlas sau felul de amestec.
+    func tally() -> (nodes: Int, groups: Int) {
+        var rows: [(z: CGFloat, key: Int)] = []; let all = CGRect(origin: .zero, size: size)
+        func walk(_ n: SKNode, _ z: CGFloat) {
+            guard !n.isHidden, n.alpha > 0 else { return }; let z = z + n.zPosition
+            if let s = n as? SKSpriteNode { let a = s.convert(CGPoint(x: -s.size.width * s.anchorPoint.x, y: -s.size.height * s.anchorPoint.y), to: self), b = s.convert(CGPoint(x: s.size.width * (1 - s.anchorPoint.x), y: s.size.height * (1 - s.anchorPoint.y)), to: self); if CGRect(x: min(a.x, b.x), y: min(a.y, b.y), width: abs(a.x - b.x), height: abs(a.y - b.y)).intersects(all) { rows.append((z, atlas.sheet(s.texture) * 10 + s.blendMode.rawValue)) } }
+            else if n is SKLabelNode { rows.append((z, -100)) }
+            for c in n.children { walk(c, z) }
+        }
+        for n in children { walk(n, 0) }; rows.sort { $0.z < $1.z }
+        var g = 0, last = Int.min; for r in rows where r.key != last || r.key < 0 { g += 1; last = r.key }; return (rows.count, g)
+    }
+    func figures() { let r = meter.recent; session.fps = meter.fps; session.figures = "p95 \(r.at(0.95)) ms, p99 \(r.at(0.99)) ms\ncadre peste 20 ms: \(r.slow) din \(r.frames)\nprocesor \(String(format: "%.1f", r.frames > 0 ? r.cpu / Double(r.frames) * 1000 : 0)) ms pe cadru\nîn cadru: \(tally().nodes) noduri, \(tally().groups) desenări\ncalitate \(meter.quality) din 2" }
     func zoom(_ d: Int) -> Bool { lens.turn(d) }
     func look(at s: Spot) {
         switch s {

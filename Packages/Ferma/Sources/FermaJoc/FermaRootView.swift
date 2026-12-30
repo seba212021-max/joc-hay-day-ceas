@@ -40,7 +40,7 @@ private struct GameView: View {
         let s = g.session, scene = g.scene; s.onEvents = { [weak scene] in scene?.react($0) }; s.onFocus = { [weak scene] in scene?.look(at: $0) }; s.start(); focused = true
         if demo == "auto" {
             s.autoplay(); let start = Date(), log = FileManager.default.temporaryDirectory.appendingPathComponent("auto.txt")
-            Task { @MainActor [weak scene, weak s] in var t = ""; while let scene, let s { t += String(format: "%.0f s  %.0f MB  %.0f FPS  nivel %d  noduri %d\n", Date().timeIntervalSince(start), memory(), scene.meter.fps, s.farm.level, scene.world.children.count); try? t.write(to: log, atomically: true, encoding: .utf8); try? await Task.sleep(for: .seconds(20)) } }
+            Task { @MainActor [weak scene, weak s] in var t = ""; while let scene, let s { t += String(format: "%.0f s  %.0f MB  %.0f FPS  nivel %d  noduri %d  desenări %d\n", Date().timeIntervalSince(start), memory(), scene.meter.fps, s.farm.level, scene.tally().nodes, scene.tally().groups); try? t.write(to: log, atomically: true, encoding: .utf8); try? await Task.sleep(for: .seconds(20)) } }
         }
         guard let seconds else { return }; begun = Date(); s.autoplay(); scene.meter.run = Meter.Run()
         s.route = { t in let a = t * 0.11, c = Iso.point(19 + 5.5 * cos(a * 2.1), 19 + 6 * sin(a * 1.7)); return (c.x, c.y) }

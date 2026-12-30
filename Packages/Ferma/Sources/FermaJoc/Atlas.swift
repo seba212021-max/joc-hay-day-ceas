@@ -18,8 +18,10 @@ struct AtlasTable {
 
 /// Paginile de atlas ale modulului. Fiecare pagină se încarcă la prima folosire și se eliberează odată cu scena.
 @MainActor final class Atlas {
-    private let table: AtlasTable; private var pages: [Int: SKTexture] = [:], cache: [String: Art] = [:], runs: [String: [Art]] = [:]
+    private let table: AtlasTable; private var pages: [Int: SKTexture] = [:], cache: [String: Art] = [:], runs: [String: [Art]] = [:], owner: [ObjectIdentifier: Int] = [:]
     init(_ t: AtlasTable) { table = t }
+    /// Pagina din care este decupată textura; -1 pentru terenul mare și texte.
+    func sheet(_ t: SKTexture?) -> Int { t.flatMap { owner[ObjectIdentifier($0)] } ?? -1 }
     func has(_ n: String) -> Bool { table.sprites[n] != nil }
     var pageCount: Int { pages.count }
     /// Rândul din atlas: [pagina, x, y, lățime, înălțime, sprijin x, sprijin y, scară], cu originea stânga-sus.
@@ -27,7 +29,7 @@ struct AtlasTable {
         if let a = cache[n] { return a }
         guard let r = table.sprites[n], r.count == 8, let p = page(Int(r[0])) else { return nil }
         let s = p.size(); guard s.width > 0 else { return nil }
-        let t = SKTexture(rect: CGRect(x: r[1] / s.width, y: 1 - (r[2] + r[4]) / s.height, width: r[3] / s.width, height: r[4] / s.height), in: p); t.filteringMode = .linear
+        let t = SKTexture(rect: CGRect(x: r[1] / s.width, y: 1 - (r[2] + r[4]) / s.height, width: r[3] / s.width, height: r[4] / s.height), in: p); t.filteringMode = .linear; owner[ObjectIdentifier(t)] = Int(r[0])
         let a = Art(texture: t, anchor: CGPoint(x: r[5] / r[3], y: 1 - r[6] / r[4]), size: CGSize(width: r[3] * r[7], height: r[4] * r[7])); cache[n] = a; return a
     }
     private func page(_ k: Int) -> SKTexture? {
