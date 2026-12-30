@@ -50,7 +50,7 @@ private struct GameView: View {
         }
     }
     @ViewBuilder private func content(_ session: Session, _ scene: FarmScene) -> some View {
-        SpriteView(scene: scene, isPaused: phase != .active || (session.panel != nil && seconds == nil), preferredFramesPerSecond: 60, options: [.ignoresSiblingOrder]).gesture(finger(session, scene))
+        SpriteView(scene: scene, isPaused: phase != .active || (session.panel != nil && seconds == nil), preferredFramesPerSecond: 60).gesture(finger(session, scene))
             .focusable(session.panel == nil).focused($focused).digitalCrownRotation($crown, from: -1000, through: 1000, by: 1, sensitivity: .low, isContinuous: true, isHapticFeedbackEnabled: false)
             .onChange(of: crown) { _, v in let n = Int((v / 6).rounded()); if n != notch { if scene.zoom(n > notch ? 1 : -1) { session.buzz(.click) }; notch = n } }
             .accessibilityElement().accessibilityLabel("Ferma").accessibilityValue("\(session.farm.counters["recoltat"] ?? 0)").accessibilityIdentifier("harta")

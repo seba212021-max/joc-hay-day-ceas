@@ -5,7 +5,22 @@
 - `kit.py`: material pictat unic (variație de nuanță, muchii deschise, umbră caldă în îmbinări, fibră de lemn), lumină caldă de după-amiază, instanțe prin noduri geometrice, ca un lan să aibă mii de fire fără să coste timp.
 - `teren.py`: iarba, drumul și pământul se pictează într-o singură textură, fără repetiție. Firele iau culoarea și lumina solului de sub ele și nu fac umbră unul altuia; altfel iarba „furnică” la mărimea de pe ceas.
 - `lanuri.py`, `fapturi.py`, `gospodarie.py`: culturi, animale și clădiri în stilul nou. `proba.py`: scena de probă. `masoara.py`: cifrele din `STIL.md`, secțiunea 2.
-- Sprite-urile vechi rămân oprite până la acordul pe scena de probă.
+- `sat.py`, `cladiri.py`, `icons.py`, `semne.py`: obiectele de lângă drum, clădirile, icoanele. `harta.py` compune terenul din piese randate o singură dată. `iconita.py` face iconița aplicației.
+- Umbra fiecărui obiect este un sprite separat, la jumătate de rezoluție. Fumul, aburul și scânteile nu sunt desenate în clădiri: apar în joc doar cât clădirea lucrează.
+- Animalele au 40 de cadre: câte 8 pentru repaus, gata, mănâncă, merge și fericit.
+
+## Jocul de pe ceas
+- `FermaRootView(onExit:demo:link:)` este singurul punct de intrare. La ieșire se opresc scena, sunetul, temporizatoarele și se scrie salvarea. Fermele demonstrative stau într-un dosar temporar și nu ating salvarea.
+- Scena SpriteKit doar desenează. Regulile sunt în `FarmCore`, care nu știe nimic despre ecran și rulează și pe Linux.
+- Paginile de atlas se încarcă la prima folosire. Icoanele din meniuri se decupează în imagini mici, ca să nu țină în memorie o pagină întreagă în plus.
+- Ce iese din cadru este scos din scenă, nu doar ascuns. Cât este deschis un meniu, scena stă pe loc.
+- Calitatea scade singură dacă jocul stă 2 secunde sub 58 FPS: mai puține particule, fără fluturi, nori și vânt. Revine după 45 de secunde bune, de cel mult trei ori.
+- Meniurile au cel mult două niveluri: harta, meniul, foaia lui.
+- Testul de 3 minute rulează pe cea mai încărcată fermă demonstrativă, cu jocul automat pornit și camera în mișcare.
+- `WCSession` este folosit doar de aplicațiile gazdă (`Apps/Shared/Bridge.swift`), prin protocoalele `FermaLink` și `FermaWatchLink`. Așa, mai multe jocuri pot împărți aceeași sesiune. Mesajele au cheia `ferma`.
+- La ieșirea din joc, ceasul trimite o copie a fermei la telefon; telefonul păstrează ultimele 3. Importul se confirmă pe ceas.
+- Notificările se cer abia după tutorial. Cel mult una la 30 de minute, grupate, în afara orelor de liniște. Se șterg doar cele cu prefixul `ferma.`.
+- Satele din întrecere și fermierii din ziar sunt simulați local. Jocul nu folosește internetul.
 
 ## Reguli de joc
 - O clădire ține cel mult 9 produse gata; apoi cere să fie golită. Fără limită, simularea de 60 de zile strângea mii de produse nefolosite.

@@ -225,12 +225,12 @@ import SpriteKit
     // MARK: cadru cu cadru
 
     override func update(_ now: TimeInterval) {
-        let dt = last == 0 ? 1.0 / 60 : min(0.05, now - last), real = last == 0 ? 1.0 / 60 : now - last; last = now; meter.frame(real, now); let began = CACurrentMediaTime()
+        let dt = last == 0 ? 1.0 / 60 : min(0.05, now - last), real = last == 0 ? 1.0 / 60 : now - last; last = now; meter.frame(real, now); let began = ProcessInfo.processInfo.systemUptime
         if grabbed, let f = finger, lens.edge(f.x, f.y, dt: dt) { if session.ghost != nil { ghost(CGPoint(x: f.x / 2, y: f.y / 2)) } else { sweep(f) } }
         if let r = session.route { let p = r(now); target = nil; lens.drag(dx: -(p.0 - lens.x) * min(1, dt * 3) * lens.zoom, dy: -(p.1 - lens.y) * min(1, dt * 3) * lens.zoom) }
         if let t = target { let k = 1 - exp(-dt * 7); lens.drag(dx: -(t.x - lens.x) * k * lens.zoom, dy: -(t.y - lens.y) * k * lens.zoom); if hypot(t.x - lens.x, t.y - lens.y) < 2 { target = nil } }
         lens.advance(dt); place(); cull(); live.update(dt, now); slow += dt; if slow > 0.05 { slow = 0; drawGhost(); lead() }; gauge += dt; if gauge > 0.5 { gauge = 0; if session.farm.settings.showFPS || session.panel == .diagnostics { session.fps = meter.fps } }; if meter.run != nil { meter.run!.nodes = max(meter.run!.nodes, world.children.count + over.children.count) }
-        meter.cpu = CACurrentMediaTime() - began
+        meter.cpu = ProcessInfo.processInfo.systemUptime - began
     }
     /// Tutorialul: săgeata stă peste următorul lucru, iar la pas nou harta alunecă până la el.
     private func lead() {
