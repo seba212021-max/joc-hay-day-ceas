@@ -1,5 +1,0 @@
-Query chain:
- →Find: Target Application 'ro.fermadebuzunar.joc.watchkitapp'
-  ↪︎Find: Descendants matching type Button
-    ↪︎Find: Elements matching predicate 'label BEGINSWITH "Grăun"'
-      ↪︎Find: First Match
