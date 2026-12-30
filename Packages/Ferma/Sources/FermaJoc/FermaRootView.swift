@@ -38,7 +38,10 @@ private struct GameView: View {
     }
     private func begin(_ g: Game) {
         let s = g.session, scene = g.scene; s.onEvents = { [weak scene] in scene?.react($0) }; s.onFocus = { [weak scene] in scene?.look(at: $0) }; s.start(); focused = true
-        if demo == "auto" { s.autoplay() }
+        if demo == "auto" {
+            s.autoplay(); let start = Date(), log = FileManager.default.temporaryDirectory.appendingPathComponent("auto.txt")
+            Task { @MainActor [weak scene, weak s] in var t = ""; while let scene, let s { t += String(format: "%.0f s  %.0f MB  %.0f FPS  nivel %d  noduri %d\n", Date().timeIntervalSince(start), memory(), scene.meter.fps, s.farm.level, scene.world.children.count); try? t.write(to: log, atomically: true, encoding: .utf8); try? await Task.sleep(for: .seconds(20)) } }
+        }
         guard let seconds else { return }; begun = Date(); s.autoplay(); scene.meter.run = Meter.Run()
         s.route = { t in let a = t * 0.11, c = Iso.point(19 + 5.5 * cos(a * 2.1), 19 + 6 * sin(a * 1.7)); return (c.x, c.y) }
         Task { @MainActor [weak scene] in
@@ -50,9 +53,10 @@ private struct GameView: View {
         SpriteView(scene: scene, isPaused: phase != .active || (session.panel != nil && seconds == nil), preferredFramesPerSecond: 60, options: [.ignoresSiblingOrder]).gesture(finger(session, scene))
             .focusable(session.panel == nil).focused($focused).digitalCrownRotation($crown, from: -1000, through: 1000, by: 1, sensitivity: .low, isContinuous: true, isHapticFeedbackEnabled: false)
             .onChange(of: crown) { _, v in let n = Int((v / 6).rounded()); if n != notch { if scene.zoom(n > notch ? 1 : -1) { session.buzz(.click) }; notch = n } }
-            .accessibilityElement().accessibilityLabel("Ferma").accessibilityIdentifier("harta")
+            .accessibilityElement().accessibilityLabel("Ferma").accessibilityValue("\(session.farm.counters["recoltat"] ?? 0)").accessibilityIdentifier("harta")
         Hud(session: session, onExit: onExit).opacity(session.panel == nil ? 1 : 0).allowsHitTesting(session.panel == nil).accessibilityHidden(session.panel != nil)
         if let p = session.panel {
+            Color.clear.frame(width: 0, height: 0).onChange(of: p, initial: true) { _, v in if v == .diagnostics { scene.figures() } }
             PanelView(session: session, panel: p, onExit: onExit) { finish("") }.transition(.scale(scale: 0.85).combined(with: .opacity)).onDisappear { focused = true }
             if let t = session.toast { VStack { Spacer(); Ink(t, 13).multilineTextAlignment(.center).padding(.horizontal, 12).padding(.vertical, 6).background(Capsule().fill(Paint.bark)).overlay(Capsule().strokeBorder(Paint.cream, lineWidth: 1.5)).padding(.bottom, 22).padding(.horizontal, 12) }.allowsHitTesting(false).transition(.move(edge: .bottom)) }
         }

@@ -188,6 +188,8 @@ import SpriteKit
         if id != handID { hand?.removeFromParent(); hand = atlas.icon(id, 44); handID = id; if let hand { hand.zPosition = 50; over.addChild(hand); hand.run(.repeatForever(.sequence([.rotate(toAngle: 0.25, duration: 0.12), .rotate(toAngle: -0.15, duration: 0.12)]))) } }
         hand?.position = CGPoint(x: p.x, y: size.height - p.y + 42)
     }
+    /// Se cheamă la deschiderea diagnosticului; scena stă cât este deschis un meniu.
+    func figures() { let r = meter.recent; session.fps = meter.fps; session.figures = "p95 \(r.at(0.95)) ms, p99 \(r.at(0.99)) ms\ncadre peste 20 ms: \(r.slow) din \(r.frames)\nprocesor \(String(format: "%.1f", r.frames > 0 ? r.cpu / Double(r.frames) * 1000 : 0)) ms pe cadru\nnoduri \(world.children.count + over.children.count), calitate \(meter.quality) din 2" }
     func zoom(_ d: Int) -> Bool { lens.turn(d) }
     func look(at s: Spot) {
         switch s {
@@ -227,7 +229,7 @@ import SpriteKit
         if grabbed, let f = finger, lens.edge(f.x, f.y, dt: dt) { if session.ghost != nil { ghost(CGPoint(x: f.x / 2, y: f.y / 2)) } else { sweep(f) } }
         if let r = session.route { let p = r(now); target = nil; lens.drag(dx: -(p.0 - lens.x) * min(1, dt * 3) * lens.zoom, dy: -(p.1 - lens.y) * min(1, dt * 3) * lens.zoom) }
         if let t = target { let k = 1 - exp(-dt * 7); lens.drag(dx: -(t.x - lens.x) * k * lens.zoom, dy: -(t.y - lens.y) * k * lens.zoom); if hypot(t.x - lens.x, t.y - lens.y) < 2 { target = nil } }
-        lens.advance(dt); place(); cull(); live.update(dt, now); slow += dt; if slow > 0.05 { slow = 0; drawGhost(); lead() }; gauge += dt; if gauge > 0.5 { gauge = 0; if session.farm.settings.showFPS || session.panel == .diagnostics { session.fps = meter.fps } }
+        lens.advance(dt); place(); cull(); live.update(dt, now); slow += dt; if slow > 0.05 { slow = 0; drawGhost(); lead() }; gauge += dt; if gauge > 0.5 { gauge = 0; if session.farm.settings.showFPS || session.panel == .diagnostics { session.fps = meter.fps } }; if meter.run != nil { meter.run!.nodes = max(meter.run!.nodes, world.children.count + over.children.count) }
         meter.cpu = CACurrentMediaTime() - began
     }
     /// Tutorialul: săgeata stă peste următorul lucru, iar la pas nou harta alunecă până la el.

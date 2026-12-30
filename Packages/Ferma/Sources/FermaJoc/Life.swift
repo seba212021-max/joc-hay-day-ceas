@@ -5,15 +5,18 @@ import SpriteKit
 struct Meter {
     private var ring = [Double](repeating: 1.0 / 60, count: 120), at = 0, sum = 2.0, low = 0.0, good = 0.0
     private(set) var fps = 60.0, quality = 2, drops = 0; var cpu = 0.0
-    struct Run { var frames = 0, slow = 0, time = 0.0, worst = 0.0, cpu = 0.0, low = 0
-        var fps: Double { time > 0 ? Double(frames) / time : 0 }; var share: Double { frames > 0 ? Double(slow) / Double(frames) * 100 : 0 }
+    struct Run { var frames = 0, time = 0.0, worst = 0.0, cpu = 0.0, nodes = 0; private var bins = [Int](repeating: 0, count: 101)
+        mutating func add(_ real: Double, _ c: Double) { frames += 1; time += real; cpu += c; worst = max(worst, real); bins[min(100, Int(real * 1000))] += 1 }
+        /// Timpul sub care stau `q` din cadre, în milisecunde.
+        func at(_ q: Double) -> Int { var n = 0; for (k, b) in bins.enumerated() { n += b; if Double(n) >= Double(frames) * q { return k + 1 } }; return 101 }
+        var fps: Double { time > 0 ? Double(frames) / time : 0 }; var slow: Int { bins[20...].reduce(0, +) }; var share: Double { frames > 0 ? Double(slow) / Double(frames) * 100 : 0 }
         var pass: Bool { frames > 100 && fps >= 59 && share < 1 }
-        var text: String { String(format: "%@\n%.1f FPS în medie\n%.2f%% cadre peste 20 ms\ncel mai lung %.0f ms\nprocesor %.1f ms pe cadru", pass ? "TRECUT" : "PICAT", fps, share, worst * 1000, frames > 0 ? cpu / Double(frames) * 1000 : 0) } }
-    var run: Run?
+        var text: String { String(format: "%@\n%.1f FPS în medie\n%.2f%% cadre peste 20 ms\np95 %d ms, p99 %d ms\ncel mai lung %.0f ms\nprocesor %.1f ms pe cadru\nnoduri %d", pass ? "TRECUT" : "PICAT", fps, share, at(0.95), at(0.99), worst * 1000, frames > 0 ? cpu / Double(frames) * 1000 : 0, nodes) } }
+    var run: Run?, recent = Run()
     /// `real` este timpul dintre două cadre. O pauză mai lungă de o secundă înseamnă că jocul a fost ascuns, nu că a sacadat.
     mutating func frame(_ real: Double, _ now: Double) {
         guard real < 1, real > 0 else { return }; sum += real - ring[at]; ring[at] = real; at = (at + 1) % ring.count; fps = min(60, Double(ring.count) / max(0.1, sum))
-        if run != nil { run!.frames += 1; run!.time += real; run!.cpu += cpu; run!.worst = max(run!.worst, real); if real > 0.020 { run!.slow += 1 } }
+        recent.add(real, cpu); if recent.frames > 1800 { recent = Run() }; run?.add(real, cpu)
         low = fps < 58 ? low + real : 0; good = fps > 59.3 ? good + real : 0
         if low > 2, quality > 0 { quality -= 1; drops += 1; low = 0 }; if good > 45, quality < 2, drops < 3 { quality += 1; good = 0 }
     }

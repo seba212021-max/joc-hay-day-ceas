@@ -27,6 +27,8 @@ struct Ghost: Equatable { var kind, ref: String; var x, y: Int; var id: Int?; va
     var panel: Panel?
     private(set) var ghost: Ghost?
     var fps = 60.0
+    /// Cifrele pentru ecranul de diagnostic.
+    var figures = ""
     /// Fermă primită de pe telefon, care așteaptă confirmarea jucătorului.
     var incoming: Farm?
     @ObservationIgnored let table = AtlasTable()

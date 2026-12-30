@@ -27,6 +27,10 @@ jobs:
           xcodebuild -project FermaDeBuzunar.xcodeproj -scheme ProbaCeas -configuration Release -destination 'generic/platform=watchOS Simulator' -derivedDataPath build/sim ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build-for-testing 2>&1 | tee sim.log | grep -E 'error:|BUILD|\*\*' || { tail -60 sim.log; exit 1; }
       - name: Capturi
         run: bash scripts/ci-capturi.sh build/sim capturi "$(cat scripts/scene.txt)"
+      - name: Teste de interfață
+        run: |
+          set -o pipefail
+          xcodebuild -project FermaDeBuzunar.xcodeproj -scheme ProbaCeas -configuration Release -destination 'platform=watchOS Simulator,name=Apple Watch Series 10 (46mm)' -derivedDataPath build/sim -resultBundlePath build/proba.xcresult CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee proba.log | grep -E "error:|Test Case|\*\*" || { tail -40 proba.log; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: capturi, path: capturi }
@@ -40,6 +44,20 @@ jobs:
           git add -A capturi/ci; git diff --cached --quiet && exit 0
           git commit -qm "Capturi din simulator pentru ${GITHUB_SHA:0:7} [skip ci]"
           for k in 1 2 3; do git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git pull -q --rebase origin "$GITHUB_REF_NAME"; done; exit 1
+  # Jocul se joacă singur 30 de minute; doar la versiuni și la pornire manuală.
+  proba-lunga:
+    if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-26
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - run: (which xcodegen || brew install xcodegen) && xcodegen generate
+      - run: xcodebuild -quiet -project FermaDeBuzunar.xcodeproj -scheme WatchApp -configuration Release -destination 'generic/platform=watchOS Simulator' -derivedDataPath build/sim ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
+      - run: ASTEAPTA=1800 bash scripts/ci-capturi.sh build/sim capturi auto
+      - run: cat capturi/auto.txt && python3 scripts/verifica-proba.py capturi/auto.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: proba-lunga, path: capturi }
   ipa:
     runs-on: macos-26
     timeout-minutes: 40
@@ -81,7 +99,7 @@ jobs:
           exit 0
   publicare:
     if: github.ref_type == 'tag'
-    needs: [reguli, ceas, ipa, windows]
+    needs: [reguli, ceas, ipa, windows, proba-lunga]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
