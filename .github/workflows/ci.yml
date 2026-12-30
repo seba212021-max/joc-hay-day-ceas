@@ -52,7 +52,8 @@ jobs:
           cp capturi/*.txt capturi/ci/ 2>/dev/null || true
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A capturi/ci; git diff --cached --quiet && exit 0
-          git commit -qm "Capturi din simulator pentru ${GITHUB_SHA:0:7} [skip ci]"
+          # Fără marcajul de sărit CI: ar opri și publicarea unei etichete puse pe acest commit. Trimiterile cu cheia CI nu pornesc oricum alte rulări.
+          git commit -qm "Capturi din simulator pentru ${GITHUB_SHA:0:7}"
           for k in 1 2 3; do git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git pull -q --rebase origin "$GITHUB_REF_NAME"; done; exit 1
   # Jocul se joacă singur 30 de minute; doar la versiuni și la pornire manuală.
   proba-lunga:
@@ -118,4 +119,8 @@ jobs:
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           sha256sum -c FermaDeBuzunar.ipa.sha256
-          gh release create "$GITHUB_REF_NAME" FermaDeBuzunar.ipa FermaDeBuzunar.ipa.sha256 instalare/REINNOIESTE.bat instalare/reinnoieste.ps1 instalare/reinnoieste.command --latest --title "Ferma de Buzunar $GITHUB_REF_NAME" --notes "IPA nesemnat (iPhone + Apple Watch). Pe Windows descarcă REINNOIESTE.bat și dă dublu-click. Pașii: INSTALARE.md din repo."
+          F="FermaDeBuzunar.ipa FermaDeBuzunar.ipa.sha256 instalare/REINNOIESTE.bat instalare/reinnoieste.ps1 instalare/reinnoieste.command"
+          N="IPA nesemnat (iPhone + Apple Watch), trecut prin toate verificările. Pe Windows descarcă REINNOIESTE.bat și dă dublu-click. Pașii: INSTALARE.md din repo."
+          # Dacă versiunea a fost creată din pagina GitHub, fișierele se adaugă la ea.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then gh release upload "$GITHUB_REF_NAME" $F --clobber; gh release edit "$GITHUB_REF_NAME" --prerelease=false --latest --title "Ferma de Buzunar $GITHUB_REF_NAME" --notes "$N"
+          else gh release create "$GITHUB_REF_NAME" $F --latest --title "Ferma de Buzunar $GITHUB_REF_NAME" --notes "$N"; fi
