@@ -16,7 +16,9 @@ Actualizat: 30 decembrie 2026. „Simulator” înseamnă Apple Watch Series 10 
 |---|---|---|
 | Noduri pe ecran | 240–254 | 400 |
 | Desenări pe cadru (estimare din scenă) | 25–27 | 40 |
-| Memorie | 114 MB la pornire, apoi 41–45 MB | 200 MB |
+| Memorie | 114 MB la pornire, apoi 41–55 MB | 200 MB |
+
+Jocul automat a rulat 30 de minute fără cădere; memoria medie a mers de la 51 la 52 MB.
 
 ## Ce nu este dovedit
 - **60 FPS pe ceas.** Simulatorul nu spune nimic despre viteza ceasului. Decide testul de 3 minute.
