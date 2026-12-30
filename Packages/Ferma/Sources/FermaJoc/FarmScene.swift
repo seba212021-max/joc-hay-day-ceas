@@ -6,7 +6,7 @@ import SpriteKit
     unowned let session: Session
     let atlas: Atlas, world = SKNode(), over = SKNode()
     var lens: Lens, pieces: [Int: Piece] = [:], live: Life!, meter = Meter()
-    private var last = 0.0, slow = 0.0, gauge = 0.0, leadStep = -1, statics: [Int: Piece] = [:], shown = CGRect.null, halo: [SKSpriteNode] = [], ghostKey = ""
+    private var fresh = false, turn = 0, calm = 0.0, last = 0.0, slow = 0.0, gauge = 0.0, leadStep = -1, statics: [Int: Piece] = [:], shown = CGRect.null, halo: [SKSpriteNode] = [], ghostKey = ""
     private var finger: (x: Double, y: Double)?, grabbed = false, path: (x: Double, y: Double)?, target: (x: Double, y: Double)?, hand: SKSpriteNode?, handID = ""
 
     /// Tot ce se vede dintr-un lucru. Când iese din cadru, nodurile lui părăsesc scena.
@@ -38,18 +38,24 @@ import SpriteKit
     /// Aduce nodurile la starea fermei; reface doar ce și-a schimbat înfățișarea.
     func sync() {
         let f = session.farm, now = session.now; var alive = Set<Int>()
-        for t in f.things where t.id != session.ghost?.id {
-            alive.insert(t.id); let l = looks(t, now), key = l.map { "\($0.name)/\($0.x)" }.joined(separator: "|") + "@\(t.x),\(t.y)"; let p = pieces[t.id] ?? Piece(); pieces[t.id] = p
-            if p.key != key { let s = t.size; raise(p, l, x: Double(t.x) + Double(s.0) / 2, y: Double(t.y) + Double(s.1) / 2, seed: t.id); p.key = key; if t.kind == "casa" || t.kind == "cladire" && t.end <= now || t.ref == "d_felinar" { live.lamps(p, t) } }
-            if t.kind == "tarc" { for (k, b) in p.beasts.enumerated() where t.animals.indices.contains(k) { b.base = t.animals[k].ready(now) ? 1 : 0; if b.state < 0 || (b.state < 2 && b.state != b.base) { live.play(b, b.base) } } }
-            p.busy = t.kind == "cladire" && t.end <= now && !t.queue.isEmpty ? t.ref : nil
-        }
+        for t in f.things where t.id != session.ghost?.id { alive.insert(t.id); refresh(t, now) }
         for (id, p) in pieces where !alive.contains(id) { p.all.forEach { $0.removeFromParent() }; pieces[id] = nil }
-        scenery(now); shown = .null
+        scenery(now); if fresh { fresh = false; shown = .null }
+    }
+    private func refresh(_ t: Thing, _ now: Double) {
+        let l = looks(t, now), key = l.map { "\($0.name)/\($0.x)" }.joined(separator: "|") + "@\(t.x),\(t.y)", p = pieces[t.id] ?? Piece(); pieces[t.id] = p
+        if p.key != key { let s = t.size; raise(p, l, x: Double(t.x) + Double(s.0) / 2, y: Double(t.y) + Double(s.1) / 2, seed: t.id); p.key = key; if t.kind == "casa" || t.kind == "cladire" && t.end <= now || t.ref == "d_felinar" { live?.lamps(p, t) } }
+        if t.kind == "tarc" { for (k, b) in p.beasts.enumerated() where t.animals.indices.contains(k) { b.base = t.animals[k].ready(now) ? 1 : 0; if b.state < 0 || (b.state < 2 && b.state != b.base) { live?.play(b, b.base) } } }
+        p.busy = t.kind == "cladire" && t.end <= now && !t.queue.isEmpty ? t.ref : nil
+    }
+    /// Plantele cresc și produsele se fac și când nu atingi nimic: câteva lucruri sunt verificate la fiecare cadru, pe rând.
+    private func trickle(_ dt: Double) {
+        let n = session.farm.things.count, now = session.now; for _ in 0..<min(3, n) { turn = (turn + 1) % n; let t = session.farm.things[turn]; if t.id != session.ghost?.id { refresh(t, now) } }
+        calm += dt; if calm > 2 { calm = 0; scenery(now) }; if fresh { fresh = false; shown = .null }
     }
     /// Ridică nodurile unui lucru din lista lui de imagini.
     func raise(_ p: Piece, _ l: [Look], x: Double, y: Double, seed: Int) {
-        p.all.forEach { $0.removeFromParent() }; p.body = []; p.flat = []; p.night = []; p.beasts = []; p.away = false; p.sways = l.contains { $0.layer == .soil } || l.first?.name.hasPrefix("pom_") == true || l.first?.name.hasPrefix("tufa_") == true; let c = Iso.point(x, y); p.x = c.x; p.y = c.y
+        fresh = true; p.all.forEach { $0.removeFromParent() }; p.body = []; p.flat = []; p.night = []; p.beasts = []; p.away = false; p.sways = l.contains { $0.layer == .soil } || l.first?.name.hasPrefix("pom_") == true || l.first?.name.hasPrefix("tufa_") == true; let c = Iso.point(x, y); p.x = c.x; p.y = c.y
         for (k, n) in l.enumerated() {
             var q = at(x + n.x, y + n.y); let depth = x + y + n.x + n.y + n.deep
             func flat(_ name: String, _ level: Double) { if let u = atlas.sprite(name) { u.position = q; u.zPosition = level + depth * 0.01 + Double(k) * 0.0001; world.addChild(u); p.flat.append(u) } }
@@ -61,7 +67,7 @@ import SpriteKit
             if fr.count == 40 || n.name.hasPrefix("p_") { let w = Beast(b, fr, q); w.shade = p.flat.last; p.beasts.append(w) } else if fr.count > 1 { b.run(.sequence([.wait(forDuration: Double((seed * 7 + k * 5) % 10) / 10), .repeatForever(.animate(with: fr.map(\.texture), timePerFrame: 0.12))])) }
             world.addChild(b); p.body.append(b)
         }
-        for b in p.beasts where b.runs.count < 40 { live.play(b, 0) }
+        for b in p.beasts where b.runs.count < 40 { live?.play(b, 0) }
     }
     /// Variantele unui sprite se aleg după poziție, ca lanurile să nu arate ca o tapetă.
     private func pick(_ n: String, _ t: Thing) -> String { let v = "\(n)v\((t.x * 7 + t.y * 5 + t.x * t.y) % 3)"; return atlas.has(v) ? v : n }
@@ -229,7 +235,7 @@ import SpriteKit
         if grabbed, let f = finger, lens.edge(f.x, f.y, dt: dt) { if session.ghost != nil { ghost(CGPoint(x: f.x / 2, y: f.y / 2)) } else { sweep(f) } }
         if let r = session.route { let p = r(now); target = nil; lens.drag(dx: -(p.0 - lens.x) * min(1, dt * 3) * lens.zoom, dy: -(p.1 - lens.y) * min(1, dt * 3) * lens.zoom) }
         if let t = target { let k = 1 - exp(-dt * 7); lens.drag(dx: -(t.x - lens.x) * k * lens.zoom, dy: -(t.y - lens.y) * k * lens.zoom); if hypot(t.x - lens.x, t.y - lens.y) < 2 { target = nil } }
-        lens.advance(dt); place(); cull(); live.update(dt, now); slow += dt; if slow > 0.05 { slow = 0; drawGhost(); lead() }; gauge += dt; if gauge > 0.5 { gauge = 0; if session.farm.settings.showFPS || session.panel == .diagnostics { session.fps = meter.fps } }; if meter.run != nil { meter.run!.nodes = max(meter.run!.nodes, world.children.count + over.children.count) }
+        lens.advance(dt); place(); cull(); live.update(dt, now); trickle(dt); slow += dt; if slow > 0.05 { slow = 0; drawGhost(); lead() }; gauge += dt; if gauge > 0.5 { gauge = 0; if session.farm.settings.showFPS || session.panel == .diagnostics { session.fps = meter.fps } }; if meter.run != nil { meter.run!.nodes = max(meter.run!.nodes, world.children.count + over.children.count) }
         meter.cpu = ProcessInfo.processInfo.systemUptime - began
     }
     /// Tutorialul: săgeata stă peste următorul lucru, iar la pas nou harta alunecă până la el.

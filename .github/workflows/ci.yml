@@ -14,6 +14,7 @@ jobs:
     container: swift:6.2-noble
     steps:
       - uses: actions/checkout@v4
+      - run: python3 scripts/verifica-arta.py
       - run: swift test --package-path Packages/Ferma -c release -Xswiftc -enable-testing --parallel
   ceas:
     runs-on: macos-26
