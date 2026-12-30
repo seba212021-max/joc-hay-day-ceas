@@ -9,7 +9,7 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "0.9.0"
     CURRENT_PROJECT_VERSION: "1"
     # Cele două identificatoare sunt stabilite definitiv: schimbarea lor ar însemna o aplicație nouă și progres pierdut.
     FERMA_ID: ro.fermadebuzunar.joc

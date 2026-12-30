@@ -1,6 +1,6 @@
 import Foundation
 
-public enum FarmInfo { public static let version = "0.1.0", schema = 1 }
+public enum FarmInfo { public static let version = "0.9.0", schema = 1 }
 
 public struct Item: Codable, Identifiable { public let id, name, kind: String; public let level, price, xp: Int
     /// Culturile și fructele stau în siloz, restul în hambar.
