@@ -21,7 +21,7 @@ Actualizat: 30 decembrie 2026. „Simulator” înseamnă Apple Watch Series 10 
 Jocul automat a rulat 30 de minute fără cădere; memoria medie a mers de la 51 la 52 MB.
 
 ## Versiunea 0.9.0
-Toate verificările automate au trecut pe codul final: reguli, desene, 4 teste de interfață, 30 de minute de joc automat, IPA și scriptul de Windows. Versiunea trebuie creată din pagina de versiuni GitHub, cu eticheta `v0.9.0` pe ramura `claude/nice-carson-yxj4jf`; verificările se refac și fișierele se adaugă singure.
+Toate verificările automate au trecut pe codul final: reguli, desene, 4 teste de interfață, 30 de minute de joc automat, IPA și scriptul de Windows. Versiunea trebuie creată din pagina de versiuni GitHub, cu eticheta `v0.9.0` pe ramura `claude/nice-carson-yxj4jf`; verificările se refac și fișierele se adaugă singure. Verificările au fost refăcute și au trecut și după traducerea textelor în engleză.
 
 ## Ce nu este dovedit
 - **60 FPS pe ceas.** Simulatorul nu spune nimic despre viteza ceasului. Decide testul de 3 minute.
