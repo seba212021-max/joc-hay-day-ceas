@@ -104,7 +104,7 @@ public enum FarmEvent: Equatable {
 }
 
 public enum Refusal: Error, Equatable {
-    case siloFull, barnFull, missing([String: Int]), level(Int), coins(Int), gems(Int), coupons(Int), busy, notReady, noRoom, queueFull, limit, invalid
+    case siloFull, barnFull, missing([String: Int]), level(Int), coins(Int), gems(Int), coupons(Int), busy, notReady, noRoom, queueFull, collectFirst, limit, invalid
     public var text: String {
         switch self {
         case .siloFull: return "Silozul este plin"
@@ -118,6 +118,7 @@ public enum Refusal: Error, Equatable {
         case .notReady: return "Nu este gata încă"
         case .noRoom: return "Nu este loc liber pe teren"
         case .queueFull: return "Coada este plină"
+        case .collectFirst: return "Strânge întâi produsele gata"
         case .limit: return "Ai atins limita nivelului"
         case .invalid: return "Nu se poate acum"
         }

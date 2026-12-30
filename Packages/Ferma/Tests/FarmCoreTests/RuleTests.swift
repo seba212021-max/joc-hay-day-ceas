@@ -75,6 +75,11 @@ final class RuleTests: XCTestCase {
         e.no(.move(m.id, 15, 15), t0, .noRoom); let s = e.farm.spot(w: 2, h: 2, near: (24, 24))!; e.ok(.move(m.id, s.0, s.1), t0)
     }
     func testMasteryShortensWork() { let e = Engine.fresh(); let r = Content.shared.recipes["paine"]!; XCTAssertEqual(e.duration(r), 300); e.farm.mastery["cuptor"] = 500; XCTAssertEqual(e.duration(r), 255) }
+    func testFinishedGoodsWaitOnlyUpToALimit() {
+        let e = Engine.fresh(); let b = e.first("cladire", "cuptor"); let i = e.farm.things.firstIndex { $0.id == b.id }!; e.farm.items["grau"] = 20
+        e.farm.things[i].ready = Array(repeating: "paine", count: Engine.readyLimit); e.no(.enqueue(b.id, "paine"), t0, .collectFirst); XCTAssertEqual(e.farm.items["grau"], 20)
+        e.ok(.take(b.id), t0); e.ok(.enqueue(b.id, "paine"), t0)
+    }
     func testTutorialCanBeFinished() {
         let e = Engine(Engine.newFarm(now: t0, seed: 3)); var now = t0; for f in e.fields { e.ok(.harvest(f.id), now) }; XCTAssertEqual(e.farm.tutorial, 1)
         for f in e.fields where e.farm.tutorial == 1 { e.ok(.plant(f.id, "grau"), now) }; XCTAssertEqual(e.farm.tutorial, 2); let b = e.first("cladire", "cuptor")

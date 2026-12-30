@@ -52,7 +52,7 @@ def hen(t, st):
 
 def legs(c, hoof, xs, ys, h, step, r=.05, j=0):
     for k, (x, y) in enumerate([(a, b * q) for a in xs for q in (1, -1) for b in (ys,)]):
-        d = .09 * step * (1 if k in (0, 3) else -1); tube(c, [(x, y, h + j), (x + d * .4, y, h * .5 + j), (x + d, y, .05 + j)], r, r * .85); cyl(hoof, r * 1.02, .055, (x + d, y, j), bevel=.015)
+        d = .09 * step * (1 if k in (0, 3) else -1); tube(c, [(x, y, h + .12 + j * 1.05), (x + d * .4, y, h * .5 + j), (x + d, y, .05 + j)], r, r * .85); cyl(hoof, r * 1.02, .055, (x + d, y, j), bevel=.015)
 
 def snout_face(x, y, z, r, st): eyes(x, y, z, r, st == 'happy')
 
@@ -154,11 +154,11 @@ def person(top, skirt, hair, hat=None, hatc='paie', skin='#f2c39b', apron=None, 
     if apron:
         for k in range(3): box('rosu', (.034, .15, .014), (.142 - .012 * k, 0, .08 + .055 * k), (0, -.18, 0), .004)
     for q in (1, -1): tube(top, [(0, q * .1, .44), (.05, q * .17, .36), (.1, q * .13, .3)], .04, .034); ball(s, .036, (.115, q * .12, .29))
-    ball(s, .15, (.01, 0, .63), (1, 1, .97)); eyes(.142, .055, .645, .02); ball('#eda184', .024, (.162, 0, .605)); 
-    for q in (1, -1): ball('#f09a8c', .026, (.125, q * .092, .595), (.5, 1, .7))
+    ball(s, .15, (.01, 0, .63), (1, 1, .97)); eyes(.172, .055, .64, .021); ball('#eda184', .026, (.182, 0, .6)); 
+    for q in (1, -1): ball('#f09a8c', .026, (.15, q * .095, .59), (.5, 1, .7))
     ball(hair, .158, (-.022, 0, .665), (1, 1.02, .93)); ball(s, .147, (.028, 0, .62), (1, 1, .95))
     if stache:
-        for q in (1, -1): ball(hair, .04, (.155, q * .036, .57), (.5, 1.2, .5), (q * .3, 0, 0))
+        for q in (1, -1): ball(hair, .042, (.176, q * .036, .568), (.5, 1.2, .5), (q * .3, 0, 0))
     if scarf: ball(scarf, .168, (-.03, 0, .665), (1, 1.03, .98)); ball(s, .15, (.04, 0, .62), (1, .98, .95)); ball(scarf, .04, (.08, .02, .475), (1, 1.6, .7))
     if hat == 'paie': cyl(hatc, .23, .02, (-.01, 0, .73), (0, -.1, 0), bevel=.008); lathe(hatc, [(.13, 0), (.12, .09), (.06, .13), (0, .135)], (-.02, 0, .735), (0, -.1, 0)); cyl('rosu', .133, .03, (-.02, 0, .745), (0, -.1, 0), bevel=.005)
     if hat == 'clop': lathe(hatc, [(.0, 0), (.14, 0), (.13, .12), (.09, .2), (0, .21)], (-.02, 0, .73), (0, -.12, 0))

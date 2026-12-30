@@ -143,15 +143,15 @@ def setup(spp=48):
     sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .03; sc.cycles.pixel_filter_type = 'BLACKMAN_HARRIS'
     sc.cycles.sample_clamp_indirect = 3
     sc.render.film_transparent = True; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
-    sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'; sc.render.use_persistent_data = True
+    sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'; sc.render.use_persistent_data = False
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']
-    bg.inputs[0].default_value = (.62, .74, 1, 1); bg.inputs[1].default_value = .62
+    bg.inputs[0].default_value = (.80, .86, 1, 1); bg.inputs[1].default_value = .6
     def sun(e, col, ang, rot):
         l = bpy.data.lights.new('s', 'SUN'); l.energy = e; l.color = col; l.angle = ang
         o = bpy.data.objects.new('s', l); o.rotation_euler = rot; sc.collection.objects.link(o); return o
     # soare cald din stânga-sus a ecranului, umplere rece din dreapta
-    sun(3.9, (1, .87, .68), .16, (math.radians(46), 0, math.radians(-8)))
-    sun(.5, (.7, .8, 1), 1.2, (math.radians(55), 0, math.radians(100)))
+    sun(4.0, (1, .86, .64), .16, (math.radians(46), 0, math.radians(-8)))
+    sun(.55, (.95, .9, 1), 1.2, (math.radians(55), 0, math.radians(100)))
     cd = bpy.data.cameras.new('c'); cd.type = 'ORTHO'; c = bpy.data.objects.new('c', cd); sc.collection.objects.link(c); sc.camera = c
     # camera privește de pe diagonala (+x,+y): x crește spre dreapta-jos, y spre stânga-jos
     c.rotation_euler = (math.pi / 2 - ELEV, 0, math.radians(135)); cd.clip_end = 400
@@ -173,6 +173,7 @@ def down(im, w, h):
     ch = [np.asarray(Image.fromarray(a[..., i], 'F').resize((w, h), Image.LANCZOS)) for i in range(4)]
     al = np.clip(ch[3], 0, 1); out = np.zeros((h, w, 4), np.float32); out[..., 3] = al
     for i in range(3): out[..., i] = np.clip(ch[i], 0, None) / np.maximum(al, 1e-4)
+    lum = out[..., :3] @ np.array([.21, .72, .07], np.float32); out[..., :3] = lum[..., None] + (out[..., :3] - lum[..., None]) * 1.12
     rgb = np.clip(out[..., :3], 0, 1); out[..., :3] = np.where(rgb <= .0031308, rgb * 12.92, 1.055 * rgb ** (1 / 2.4) - .055)
     out[al < .012] = 0
     return Image.fromarray((np.clip(out, 0, 1) * 255 + .5).astype(np.uint8), 'RGBA')

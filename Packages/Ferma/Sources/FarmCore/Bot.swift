@@ -13,8 +13,8 @@ public struct Bot {
             for t in e.farm.things {
                 switch t.kind {
                 case "camp": if t.crop != nil && t.end <= now { if !go(e, .harvest(t.id), now) { sellSurplus(e, now, silo: true); go(e, .harvest(t.id), now) } }
-                case "tarc": for i in t.animals.indices where t.animals[i].ready(now) { if !go(e, .collect(t.id, i), now) { sellSurplus(e, now, silo: false); go(e, .collect(t.id, i), now) } }
-                case "cladire": for _ in t.ready { if !go(e, .take(t.id), now) { sellSurplus(e, now, silo: false); go(e, .take(t.id), now) } }
+                case "tarc": for i in t.animals.indices where t.animals[i].ready(now) { if !go(e, .collect(t.id, i), now) { sellSurplus(e, now, silo: false); if !go(e, .collect(t.id, i), now) { break } } }
+                case "cladire": for _ in t.ready { if !go(e, .take(t.id), now) { sellSurplus(e, now, silo: false); if !go(e, .take(t.id), now) { break } } }
                 case "pom": if t.left > 0 { go(e, .harvestTree(t.id), now) } else { if e.farm.count("ferastrau") == 0 { go(e, .buyTool("ferastrau"), now) }; go(e, .cutTree(t.id), now) }
                 default: break }
             }
@@ -70,7 +70,9 @@ public struct Bot {
         for o in e.farm.orders.sorted(by: { $0.xp > $1.xp }) where o.readyAt <= now { if go(e, .deliver(o.id), now) { return } }
     }
     mutating func sellSurplus(_ e: Engine, _ now: Double, silo: Bool) {
-        for (k, n) in e.farm.items.sorted(by: { $0.key < $1.key }) where n > (silo ? 12 : 5) { guard let i = e.c.items[k], i.inSilo == silo, i.kind != "material", i.kind != "unealta" || n > 8 else { continue }; go(e, .quickSell(k, n - (silo ? 12 : 5)), now) }
+        // Păstrează din fiecare atât cât încape: cu cât sunt mai multe feluri, cu atât mai puțin din fiecare.
+        let kinds = max(1, e.farm.items.keys.filter { e.c.items[$0]?.inSilo == silo }.count), keep = silo ? min(12, max(4, e.farm.siloCap / kinds * 2 / 3)) : min(5, max(1, e.farm.barnCap / kinds / 2))
+        for (k, n) in e.farm.items.sorted(by: { $0.key < $1.key }) where n > keep { guard let i = e.c.items[k], i.inSilo == silo, i.kind != "material", i.kind != "unealta" || n > 8 else { continue }; go(e, .quickSell(k, n - keep), now) }
     }
     mutating func sellStall(_ e: Engine, _ now: Double) {
         for s in e.farm.stall.indices where e.farm.stall[s] == nil {

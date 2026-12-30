@@ -94,6 +94,8 @@ public final class Engine {
     func payGems(_ n: Int) throws { if farm.gems < n { throw Refusal.gems(n - farm.gems) }; farm.gems -= n }
     func need(_ l: Int) throws { if farm.level < l { throw Refusal.level(l) } }
     func index(_ id: Int, _ kind: String) throws -> Int { guard let i = farm.things.firstIndex(where: { $0.id == id && $0.kind == kind }) else { throw Refusal.invalid }; return i }
+    /// Câte produse gata pot aștepta în fața unei clădiri înainte să nu mai primească de lucru.
+    public static let readyLimit = 9
     var pace: Double { farm.tutorial < Engine.tutorialEnd ? c.rules.tutorialSpeed : 1 }
     public static let tutorialEnd = 5
     public func gemCost(_ left: Double) -> Int { left <= 0 ? 0 : max(1, Int((left / c.rules.gemSeconds).squareRoot().rounded(.up))) }
@@ -144,7 +146,7 @@ public final class Engine {
             let i = try index(id, "tarc"); let k = c.animals[farm.things[i].ref]!; guard farm.things[i].animals.count < k.capacity else { throw Refusal.limit }; try pay(k.cost); farm.things[i].animals.append(Animal())
         case .enqueue(let id, let item):
             let i = try index(id, "cladire"); guard farm.things[i].end <= now else { throw Refusal.busy }; guard let k = c.recipes[item], k.building == farm.things[i].ref else { throw Refusal.invalid }
-            try need(k.level); guard farm.things[i].queue.count < farm.things[i].slots else { throw Refusal.queueFull }; try use(k.needs)
+            try need(k.level); guard farm.things[i].queue.count < farm.things[i].slots else { throw Refusal.queueFull }; guard farm.things[i].ready.count < Engine.readyLimit else { throw Refusal.collectFirst }; try use(k.needs)
             let s = max(now, farm.things[i].queue.last?.end ?? now); farm.things[i].queue.append(Job(item: item, start: s, end: s + duration(k))); advanceTutorial(2)
         case .take(let id):
             let i = try index(id, "cladire"); guard let item = farm.things[i].ready.first else { throw Refusal.notReady }; try room(item, 1); farm.things[i].ready.removeFirst(); give(item, 1, id); bump("produs", 1); gainXP(c.recipes[item]?.xp ?? 1, id)

@@ -13,10 +13,16 @@ def gable(w, d, h, z, c1='#cf5a3c', c2='#b9472f', over=.12, wall=None, step=.13)
             for k in range(m): box(c1 if (i + k) % 3 else c2, (L / n * 1.3, W * .97, .045), (x, -(d + 2 * over) / 2 + (k + .5) * W, zz), (0, s * a - s * .1, 0), .018, 2)
     cyl(c2, .042, d + 2 * over + .04, (0, -(d + 2 * over) / 2 - .02, z + h + .055), (-math.pi / 2, 0, 0), bevel=.012)
 def hip(w, d, h, z, c1='#8d6242', c2='#7a5236', over=.14, rows=6):
-    """Acoperiș în patru ape, din șindrilă."""
+    """Acoperiș în patru ape, din rânduri dese de șindrilă."""
+    rows = int(rows * 2); W, D = w + 2 * over, d + 2 * over
     for i in range(rows):
-        t = i / rows; k = 1 - t; o = 2 * over * k; box(c1 if i % 2 else c2, (w * k + o + .05, d * k + o + .05, h / rows * 1.35), (0, 0, z + h * t), bevel=.03, seg=2)
-    ball('auriu', .035, (0, 0, z + h * 1.09))
+        k = 1 - i / rows; q = 1 - (i + 1) / rows * .96; e = .035
+        bm = bmesh.new(); lo = [bm.verts.new((x * (W * k + e) / 2, y * (D * k + e) / 2, 0)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; hi = [bm.verts.new((x * (W * q) / 2, y * (D * q) / 2, h / rows * 1.05)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        bm.faces.new(lo[::-1]); bm.faces.new(hi); [bm.faces.new((lo[a], lo[(a + 1) % 4], hi[(a + 1) % 4], hi[a])) for a in range(4)]
+        import kit; kit._add(bm, 'roof', c1 if i % 2 else c2, (0, 0, z + h * i / rows), bevel=.012, seg=2)
+    for x in (1, -1):
+        for y in (1, -1): tube(c2, [(x * W / 2, y * D / 2, z + .03), (x * W / 4, y * D / 4, z + h / 2 + .035), (0, 0, z + h + .03)], .035)
+    ball('auriu', .05, (0, 0, z + h * 1.03 + .04))
 def window(face, u, z, w=.17, h=.2, d=1.0, lit=False, frame='albastru', flowers=True):
     """`face` 'x' sau 'y': pe ce perete stă; u = poziția pe perete; d = distanța peretelui."""
     r = 0 if face == 'x' else math.pi / 2
@@ -83,8 +89,8 @@ def hambar():
     cyl('alb', .24, .05, (0, 1.0, 1.42), (-math.pi / 2, 0, 0), bevel=.01); cyl('#5b3823', .19, .06, (0, 1.0, 1.42), (-math.pi / 2, 0, 0), bevel=.005); sack(.25, 1.3); sack(-.75, 1.22, 0, .12); barrel(1.28, .75); crate(1.26, .3, 0, .28, 'rosu'); window('x', -.4, .5, d=1.06, flowers=False, frame='alb'); window('x', .4, .5, d=1.06, flowers=False, frame='alb')
 def siloz():
     """Pătul rotund de nuiele, cu porumb în el și căciulă de stuf."""
-    for a in range(6): post(.52 * math.cos(a * 1.047), .52 * math.sin(a * 1.047), .3, 0, .05, 'lemn2')
-    cyl('lemn3', .7, .07, (0, 0, .26), bevel=.02); cyl('galben', .57, .95, (0, 0, .33), bevel=.02); r = random.Random(1)
+    base(1.75, 1.75, '#c9b48e', .05); [cyl('piatra', .11, .22, (.5 * math.cos(a * 1.047), .5 * math.sin(a * 1.047), .03), bevel=.03) for a in range(6)]
+    cyl('lemn3', .7, .08, (0, 0, .24), bevel=.02); cyl('galben', .57, .95, (0, 0, .33), bevel=.02); r = random.Random(1)
     for i in range(90): a = r.random() * 6.28; ball('#ffd23e' if i % 3 else '#eaa92e', .07, (.55 * math.cos(a), .55 * math.sin(a), .38 + r.random() * .85), (.7, .7, 1.2))
     for z in range(7): o = cyl('lemn', .625, .05, (0, 0, .33 + z * .15), bevel=.02); 
     for a in range(16): cyl('lemn2', .03, 1.02, (.635 * math.cos(a * .3927), .635 * math.sin(a * .3927), .3), bevel=.008)
@@ -121,7 +127,7 @@ def laptarie():
     for k, c in enumerate(('galben', 'auriu', 'galben')): cyl(c, .17 - .01 * k, .1, (-.05, .86, .05 + k * .1), bevel=.03)
     ball('#fff6e9', .14, (.0, 0, 1.6), (1, 1.2, .95)); [ball('#b8683a', .06, (.07, q * .08, 1.66), (1, 1, .8)) for q in (1, -1)]; ball('roz', .08, (.1, 0, 1.56), (.8, 1.2, .8)); [tube('crem', [(0, q * .1, 1.7), (0, q * .15, 1.8)], .025, .01) for q in (1, -1)]
 def zaharie():
-    base(1.75, 1.75, 'caramida'); [post(x, y, 1.0) for x in (-.7, .7) for y in (-.7, .7)]; hip(1.45, 1.45, .45, 1.0, '#b87642', '#9d6237', rows=5); cyl('caramida', .42, .3, (0, 0, .06)); fire(.42, 0, .07, .9)
+    base(1.75, 1.75, 'caramida'); [post(-.72, y, 1.25) for y in (-.7, .7)]; [box('#b87642' if k % 2 else '#9d6237', (.62, .24, .05), (-.55, -.72 + .24 * k, 1.2), (0, .3, 0), .015) for k in range(7)]; chimney(-.62, -.45, .05, 1.5); cyl('caramida', .42, .3, (0, 0, .06)); fire(.42, 0, .07, .9)
     cu = mat('#d98146', .22, .75); lathe(cu, [(0, .0), (.3, .02), (.43, .2), (.42, .36), (.47, .4), (.44, .42), (.38, .37), (0, .35)], (0, 0, .33), seg=32); cyl(mat('#f7e6c2', .2), .38, .02, (0, 0, .69), bevel=0); tube('lemn', [(.1, .1, .66), (.38, .32, 1.05)], .025)
     for k, (x, y) in enumerate(((.78, .5), (.62, .75), (.88, .78))): ball('#f4ead8', .11, (x, y, .1), (1, 1, 1.15)); [leaf('verde', .17, .045, (x, y, .18), (0, .5, a * 1.5), .4) for a in range(4)]
     for k in range(3): lathe('alb', [(0, 0), (.09, 0), (.05, .2), (0, .24)], (-.05 + .22 * k, .84, .06), seg=16)
@@ -162,7 +168,7 @@ def presa():
     tube('metal2', [(.4, -.05, .2), (.55, -.05, .2), (.6, -.05, .14)], .028); lathe('#5fa8a0', [(0, 0), (.13, 0), (.17, .13), (0, .13)], (.66, -.05, .04)); ball('#e39a2d', .14, (.66, -.05, .15), (1, 1, .2)); crate(.7, .55, .02, .3, 'rosu'); barrel(.2, .78, .02, .14, .3)
     for k in range(3): lathe(('#e39a2d', '#d8483a', '#e39a2d')[k], [(0, 0), (.05, 0), (.055, .13), (.02, .18), (.02, .23), (0, .23)], (-.35 + .13 * k, .82, .05), seg=14)
 def razboi():
-    base(1.8, 1.8, 'lemn3', .08); [post(x, y, 1.05, .06, .05, 'lemn2') for x in (-.75, .75) for y in (-.75, .75)]; gable(1.6, 1.6, .5, 1.1, '#c9a24a', '#b48c38', wall='lemn')
+    base(1.8, 1.8, 'lemn3', .08); [post(x, y, 1.05, .06, .05, 'lemn2') for x in (-.75, .75) for y in (-.75, .75)]; wrap(lambda: gable(.95, 1.65, .4, 1.12, '#c9a24a', '#b48c38', wall='lemn')).group(loc=(-.5, 0, 0))
     [box('lemn', (.07, .07, .85), (-.1 + a * .32, s * .48, .1), bevel=.015) for a in (1, -1) for s in (1, -1)]; [box('lemn', (.06, 1.05, .07), (x, 0, z), bevel=.015) for x, z in ((.22, .32), (-.42, .32), (-.1, .92))]
     cs = ('rosu', 'alb', 'albastru', 'galben', 'rosu', 'negru', 'alb', 'mov', 'galben', 'rosu')
     for k, c in enumerate(cs): box(c, (.07, .84, .02), (.24 - .066 * k, 0, .4 + .016 * k), (0, .22, 0), .004); box(c, (.025, .8, .066), (.27, 0, .37 - .03 * k), bevel=.003) if k < 4 else None
@@ -195,7 +201,7 @@ def bucatarie():
     [lathe('rosu', [(0, 0), (.02, .02), (.024, .07), (0, .14)], (.78, .72, .95 - .06 * k), (math.pi, .4 * (-1) ** k, 0), seg=8) for k in range(6)]
 def topitorie():
     st = mat('#8f8b86', .85, coat=0, noise=.12); base(1.8, 1.8, 'piatra2'); r = random.Random(8); lathe(st, [(0, 0), (.62, 0), (.58, .5), (.4, .95), (.26, 1.25), (.3, 1.5), (.32, 1.56), (0, 1.56)], (-.12, -.12, .06), seg=18, sub=0)
-    for i in range(46): a = r.random() * 6.28; z = r.random() * 1.1; R = .63 - .32 * z; box(mat('#a5a19b' if i % 2 else '#7b7772', .85, coat=0), (.06, .16, .1), (-.12 + R * math.cos(a), -.12 + R * math.sin(a), .08 + z), (0, -.3, a), .025)
+    for i in range(46): a = r.random() * 6.28; z = r.random() * 1.1; R = .655 - .3 * z; box(mat('#b5b0a8' if i % 2 else '#77736e', .85, coat=0), (.07, .17, .11), (-.12 + R * math.cos(a), -.12 + R * math.sin(a), .08 + z), (0, -.3, a), .025)
     cyl('#6f6b66', .24, .14, (.36, -.12, .36), (0, math.pi / 2, 0), bevel=.03); cyl(mat('#ff8a2a', .5, glow=2.2), .17, .15, (.37, -.12, .36), (0, math.pi / 2, 0), bevel=.005); box(mat('#ffb02e', .4, glow=1.6), (.5, .09, .03), (.72, -.12, .1), (0, .12, 0), .01)
     cyl('lemn2', .15, .2, (.3, .72, .04)); lathe('#4d5058', [(0, 0), (.1, 0), (.06, .08), (.1, .13), (0, .13)], (.3, .72, .24)); box('#4d5058', (.36, .15, .09), (.32, .72, .35), bevel=.03); tube('lemn3', [(.32, .55, .47), (.3, .95, .47)], .018); box('metal2', (.1, .09, .09), (.32, .6, .44), bevel=.02)
     for k, c in enumerate(('#d9dde2', '#f5c13c', '#bfe0e8')): box(mat(c, .22, .7), (.13, .26, .09), (.78, .3 + .02 * k, .05 + .09 * k), (0, 0, .1 * k), .02)
@@ -259,7 +265,7 @@ def barca(broken=False):
 def mina(broken=False):
     st = mat('#9b9791', .85, coat=0, noise=.12); r = random.Random(5)
     for i in range(26): a = r.uniform(-1.9, 1.9); R = r.uniform(.45, .95); x = -R * math.cos(a) * .7 - .15; y = R * math.sin(a); q = r.uniform(.25, .42); plants_rock(st, x, y, max(0, .95 - R) * 1.0 + q * .4, q, r)
-    ball(mat('iarba', .9, coat=0), .7, (-.55, 0, 1.0), (1, 1.2, .42)); box('#241d1d', (.3, .62, .72), (.08, 0, 0), bevel=.05); [box('lemn', (.13, .13, .8), (.27, s * .37, 0), (s * .06, 0, 0), .025) for s in (1, -1)]; box('lemn', (.16, .98, .14), (.27, 0, .76), bevel=.03); ball(mat('#ffd67a', .3, glow=1.5), .06, (.38, -.37, .58))
+    [ball(mat('iarba', .9, coat=0), q, (x, y, z), (1.1, 1.2, .5)) for x, y, z, q in ((-.6, 0, 1.0, .5), (-.5, .5, .85, .33), (-.45, -.5, .8, .36), (-.75, .15, 1.15, .3), (-.2, .15, 1.12, .24))]; [plants.leaf('verde2', .2, .06, (-.5 + .1 * k, -.4 + .2 * k, 1.1), (0, 0, k), .6) for k in range(5)]; box('#241d1d', (.3, .62, .72), (.08, 0, 0), bevel=.05); [box('lemn', (.13, .13, .8), (.27, s * .37, 0), (s * .06, 0, 0), .025) for s in (1, -1)]; box('lemn', (.16, .98, .14), (.27, 0, .76), bevel=.03); ball(mat('#ffd67a', .3, glow=1.5), .06, (.38, -.37, .58))
     [box('metal2', (1.1, .035, .035), (.75, s * .17, .03), bevel=.006) for s in (1, -1)]; [box('lemn2', (.08, .5, .035), (.35 + .2 * k, 0, .005), bevel=.008) for k in range(5)]
     if broken: [box('lemn3', (.04, .85, .12), (.4, 0, .2 + .22 * k), (.35 * (-1) ** k, 0, 0), .012) for k in range(3)]
     else: lathe('#6f5a4d', [(0, 0), (.16, 0), (.25, .26), (0, .24)], (.85, 0, .1), seg=4, sub=0, rot=(0, 0, .785)); [ball(mat(c, .25, .6), .075, (.85 + x, y, .37)) for c, x, y in (('#d9dde2', .06, .06), ('#f5c13c', -.06, .05), ('#bfe0e8', .02, -.07), ('#f5c13c', .1, -.05))]
