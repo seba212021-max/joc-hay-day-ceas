@@ -24,7 +24,10 @@ extension Farm {
         let c = Content.shared; var best = Touch.ground, d = slack
         func near(_ x: Double, _ y: Double, _ w: Double, _ h: Double) -> Double { let a = max(x - gx, 0, gx - x - w), b = max(y - gy, 0, gy - y - h); return (a * a + b * b).squareRoot() }
         func offer(_ q: Double, _ t: Touch) { if q < d || (q == 0 && best == .ground) { d = q; best = t } }
-        for t in things { let s = t.size; offer(near(Double(t.x), Double(t.y), Double(s.0), Double(s.1)), .thing(t.id)) }
+        for t in things {   // la o atingere pe lângă, lucrul care este gata pare mai aproape
+            let s = t.size, q = near(Double(t.x), Double(t.y), Double(s.0), Double(s.1)), done = t.kind == "camp" && t.crop != nil && t.end <= clock || t.kind == "pom" && t.left > 0 && t.end <= clock || !t.ready.isEmpty || t.animals.contains { $0.ready(clock) }
+            offer(q > 0 && q < slack && done ? max(0.001, q - 0.25) : q, .thing(t.id))
+        }
         for (k, o) in chests.enumerated() { offer(near(Double(o.x), Double(o.y), 1, 1), .chest(k)) }
         let gone = Set(cleared); for (k, o) in c.land.obstacles.enumerated() where zones.contains(o.zone) && !gone.contains(k) { offer(near(Double(o.x), Double(o.y), 1, 1), .obstacle(k)) }
         if best == .ground, let z = c.land.zones.first(where: { gx >= Double($0.x) && gx < Double($0.x + $0.w) && gy >= Double($0.y) && gy < Double($0.y + $0.h) }), !zones.contains(z.id) { return .locked(z.id) }

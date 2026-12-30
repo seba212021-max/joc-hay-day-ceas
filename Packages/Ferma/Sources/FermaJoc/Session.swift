@@ -27,6 +27,8 @@ struct Ghost: Equatable { var kind, ref: String; var x, y: Int; var id: Int?; va
     var panel: Panel?
     private(set) var ghost: Ghost?
     var fps = 60.0
+    /// Degetul mută harta sau unealta: cifrele din colț se dau la o parte.
+    var dragging = false
     /// Cifrele pentru ecranul de diagnostic.
     var figures = ""
     /// Fermă primită de pe telefon, care așteaptă confirmarea jucătorului.
@@ -47,6 +49,8 @@ struct Ghost: Equatable { var kind, ref: String; var x, y: Int; var id: Int?; va
     @ObservationIgnored private var autoTask: Task<Void, Never>?
     @ObservationIgnored private var lastTap = 0.0
     @ObservationIgnored private var spot = 0
+    @ObservationIgnored private var chain = 0
+    @ObservationIgnored private var chainAt = 0.0
     @ObservationIgnored private var levels: [Int] = []
     /// Scena ascultă evenimentele ca să arate animațiile.
     @ObservationIgnored var onEvents: (([FarmEvent]) -> Void)?
@@ -100,9 +104,11 @@ struct Ghost: Equatable { var kind, ref: String; var x, y: Int; var id: Int?; va
         dirty = true
         if saveTask == nil { saveTask = Task { [weak self] in try? await Task.sleep(for: .seconds(2)); guard !Task.isCancelled, let self else { return }; self.saveTask = nil; if self.dirty { self.dirty = false; self.store.save(self.engine.farm) } } }
     }
+    /// La tras peste un lan, fiecare plantă sună puțin mai sus decât cea dinainte.
+    private func step() -> Int { let t = now; chain = t - chainAt < 0.7 ? min(chain + 1, 9) : 0; chainAt = t; return chain }
     private func hear(_ e: FarmEvent) {
         switch e {
-        case .planted: sound.play("planteaza", 0.6); case .harvested: sound.play("recolta", 0.7); case .collected(let id, _): sound.play(farm.thing(id)?.ref ?? "aduna", 0.55); sound.play("aduna", 0.5); case .fed: sound.play("hraneste", 0.6)
+        case .planted: sound.play("planteaza", 0.6, tone: step()); case .harvested: sound.play("recolta", 0.7, tone: step()); case .collected(let id, _): sound.play(farm.thing(id)?.ref ?? "aduna", 0.55); sound.play("aduna", 0.5); case .fed: sound.play("hraneste", 0.6)
         case .built, .zone: sound.play("construieste"); case .moved: sound.play("atinge"); case .coins: sound.play("moneda", 0.55); case .gems, .coupons, .star: sound.play("diamant", 0.6); case .truckLeft, .truckBack: sound.play("camion", 0.5); case .cleared, .removed: sound.play("taie", 0.7)
         case .drop(let i): say("Ai găsit: \(Content.shared.name(i))"); sound.play("diamant", 0.6)
         case .visitor: say("A venit un vizitator"); case .boatLeft(let full): say(full ? "Barca a plecat plină!" : "Barca a plecat"); sound.play("apa")
@@ -126,7 +132,7 @@ struct Ghost: Equatable { var kind, ref: String; var x, y: Int; var id: Int?; va
 
     func tap(_ gx: Double, _ gy: Double) {
         let t = farm.touch(gx, gy); held = nil; tray = farm.tray(for: t, now: now); picked = tray.isEmpty ? nil : t; buzz(.click); sound.play("atinge", 0.4)
-        guard tray.isEmpty else { return }
+        guard tray.isEmpty else { if case .thing(let id) = t { onFocus?(.thing(id)) }; return }
         switch t {
         case .ground: break
         case .chest(let k): openChest(k)

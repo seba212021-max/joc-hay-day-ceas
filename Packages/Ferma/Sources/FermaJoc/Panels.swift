@@ -409,7 +409,7 @@ private struct DiagnosticsPanel: View {
     let session: Session, onTest: () -> Void
     var body: some View {
         Board(title: "Diagnostic", close: session.close) { _ in
-            Card { VStack(spacing: 3) { Ink(String(format: "%.0f FPS", session.fps), 20, session.fps >= 59 ? .green : .orange); Note(String(format: "Memorie %.0f MB", memory()), 12); Note(session.figures, 12).multilineTextAlignment(.center); Note("Temperatură: " + ["normală", "caldă", "mare", "critică"][min(3, ProcessInfo.processInfo.thermalState.rawValue)], 12) } }
+            Card { VStack(spacing: 3) { Ink(String(format: "%.0f FPS", session.fps), 20, session.fps >= 59 ? .green : .orange); Note(String(format: "Memorie %.0f MB", memory()), 12); Note(session.figures, 12).multilineTextAlignment(.center); Note("Temperatură: " + ["normală", "caldă", "mare", "critică"][min(3, ProcessInfo.processInfo.thermalState.rawValue)] + (ProcessInfo.processInfo.isLowPowerModeEnabled ? "\nMod economic pornit" : ""), 12) } }
             Plank(session.farm.settings.showFPS ? "Ascunde FPS" : "Arată FPS", .albastru) { session.change { $0.showFPS.toggle() } }
             Plank("Test de 3 minute", .verde, action: onTest); Note("Rulează pe o fermă de probă. Salvarea ta nu se schimbă.", 11, Paint.cream).multilineTextAlignment(.center)
         }

@@ -15,6 +15,8 @@
 - Paginile de atlas se încarcă la prima folosire. Icoanele din meniuri se decupează în imagini mici, ca să nu țină în memorie o pagină întreagă în plus.
 - Ce iese din cadru este scos din scenă, nu doar ascuns. Cât este deschis un meniu, scena stă pe loc.
 - Calitatea scade singură dacă jocul stă 2 secunde sub 58 FPS: mai puține particule, fără fluturi, nori și vânt. Revine după 45 de secunde bune, de cel mult trei ori.
+- Coroana trece prin trei trepte de zoom, cu alunecare între ele. Zoom-ul continuu ar fi lăsat sprite-urile la scări la care se văd neclar.
+- `ignoresSiblingOrder` nu poate fi setat prin `SpriteView` pe watchOS; ordinea se ține prin `zPosition`, iar desenele care stau împreună sunt pe aceeași pagină de atlas.
 - Meniurile au cel mult două niveluri: harta, meniul, foaia lui.
 - Testul de 3 minute rulează pe cea mai încărcată fermă demonstrativă, cu jocul automat pornit și camera în mișcare.
 - `WCSession` este folosit doar de aplicațiile gazdă (`Apps/Shared/Bridge.swift`), prin protocoalele `FermaLink` și `FermaWatchLink`. Așa, mai multe jocuri pot împărți aceeași sesiune. Mesajele au cheia `ferma`.

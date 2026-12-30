@@ -46,7 +46,7 @@ private struct GameView: View {
         s.route = { t in let a = t * 0.11, c = Iso.point(19 + 5.5 * cos(a * 2.1), 19 + 6 * sin(a * 1.7)); return (c.x, c.y) }
         Task { @MainActor [weak scene] in
             for k in 0..<Int(seconds / 5) { try? await Task.sleep(for: .seconds(5)); guard scene != nil else { return }; _ = scene?.zoom(k % 4 < 2 ? 1 : -1) }
-            if let r = scene?.meter.run { finish(r.text + String(format: "\nmemorie %.0f MB", memory())) }
+            if let r = scene?.meter.run { finish(r.text + String(format: "\nmemorie %.0f MB", memory()) + (ProcessInfo.processInfo.isLowPowerModeEnabled ? "\nmod economic: pornit" : "") + (ProcessInfo.processInfo.thermalState.rawValue > 1 ? "\nceas supraîncălzit" : "")) }
         }
     }
     @ViewBuilder private func content(_ session: Session, _ scene: FarmScene) -> some View {

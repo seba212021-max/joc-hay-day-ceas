@@ -14,8 +14,12 @@ jobs:
     container: swift:6.2-noble
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/verifica-arta.py
       - run: swift test --package-path Packages/Ferma -c release -Xswiftc -enable-testing --parallel
+  arta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/verifica-arta.py
   ceas:
     runs-on: macos-26
     timeout-minutes: 60
@@ -100,7 +104,7 @@ jobs:
           exit 0
   publicare:
     if: github.ref_type == 'tag'
-    needs: [reguli, ceas, ipa, windows, proba-lunga]
+    needs: [reguli, arta, ceas, ipa, windows, proba-lunga]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -11,7 +11,7 @@ struct Hud: View {
                     ZStack { Pic("ui_stea", 42); Ink("\(f.level)", 15) }.background(Circle().trim(from: 0, to: f.levelProgress()).stroke(Paint.gold, style: .init(lineWidth: 4, lineCap: .round)).rotationEffect(.degrees(-90)).padding(1)).accessibilityElement(children: .ignore).accessibilityLabel("Nivelul \(f.level)")
                     VStack(alignment: .leading, spacing: -1) { HStack(spacing: 2) { Pic("ui_moneda", 18); Ink(short(f.coins), 14) }.accessibilityElement(children: .ignore).accessibilityLabel("\(f.coins) monede"); HStack(spacing: 2) { Pic("ui_diamant", 16); Ink("\(f.gems)", 12) }.accessibilityElement(children: .ignore).accessibilityLabel("\(f.gems) diamante") }
                     Spacer()
-                }.padding(.leading, 14).padding(.top, 8)
+                }.padding(.leading, 14).padding(.top, 8).opacity(session.dragging ? 0 : 1).animation(.easeOut(duration: 0.2), value: session.dragging)
                 if let t = session.toast ?? hint?.text { Ink(t, 13).multilineTextAlignment(.center).padding(.horizontal, 11).padding(.vertical, 5).background(Capsule().fill(LinearGradient(colors: [Paint.wood, Paint.bark], startPoint: .top, endPoint: .bottom))).overlay(Capsule().strokeBorder(Paint.cream, lineWidth: 1.5).padding(1.5)).overlay(Capsule().strokeBorder(Paint.ink, lineWidth: 1.5)).padding(.horizontal, 10).transition(.scale.combined(with: .opacity)).accessibilityIdentifier("mesaj") }
                 if f.settings.showFPS { Ink(String(format: "%.0f FPS", session.fps), 11, session.fps >= 59 ? .green : .orange) }
                 Spacer()
@@ -19,7 +19,7 @@ struct Hud: View {
             VStack { Spacer()
                 if let g = session.ghost { HStack(spacing: 26) { Knob("ui_x", "Renunță", .rosu, side: 48) { session.cancel() }; Knob("ui_bifa", "Așază aici", g.ok ? .verde : .gri, side: 48) { session.confirm() } } }
                 else if session.tray.isEmpty { bottom(f) } else { trayBar(hint?.tool) }
-            }.padding(.bottom, 6)
+            }.padding(.bottom, 6).opacity(session.dragging && session.ghost == nil ? 0 : 1).animation(.easeOut(duration: 0.2), value: session.dragging)
         }.animation(.spring(duration: 0.25), value: session.toast ?? hint?.text).animation(.spring(duration: 0.22), value: session.tray)
     }
     @ViewBuilder private func bottom(_ f: Farm) -> some View {

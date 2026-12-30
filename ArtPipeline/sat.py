@@ -150,7 +150,7 @@ def ceainarie():
     p = var('#fff6ec'); al = mat(ALBAS, .6, brush=.03)
     with Rec() as q:
         blob(p, [(0, 0, .3, .78, .78, .42), (0, 0, .7, .8, .8, .5), (0, 0, 1.0, .62, .62, .3)], .04, 6); lathe(al, [(.5, 0), (.74, 0), (.8, .14), (.6, .14)], seg=40); lathe(al, [(0, .22), (.12, .2), (.36, .12), (.52, 0), (.5, -.05), (0, -.05)], (0, 0, 1.27), seg=36); ball(mat(AUR, .35, .5), .13, (0, 0, 1.58)); tube(p, [(0, .65, .5), (0, 1.02, .72), (0, 1.12, 1.15), (0, 1.24, 1.28)], .17, .09); tube(al, [(0, -.66, 1.05), (0, -1.12, 1.05), (0, -1.16, .5), (0, -.7, .35)], .08)
-        for k in range(12): a = k * .5236; o = box(mat((ALBAS, ROSU)[k % 2], .7), (.03, .12, .12), (.835 * math.cos(a), .835 * math.sin(a), .86)); o.rotation_euler = (Matrix.Rotation(a, 3, 'Z') @ Matrix.Rotation(math.pi / 4, 3, 'X')).to_euler()
+        for k in range(12): a = k * .5236; o = box(mat((ALBAS, ROSU)[k % 2], .7), (.08, .13, .13), (.722 * math.cos(a), .722 * math.sin(a), .84)); o.rotation_euler = (Matrix.Rotation(a, 3, 'Z') @ Matrix.Rotation(math.pi / 4, 3, 'X')).to_euler()
     usa('x', 0, .8, .42, .6, ALBAS, .02); masa(1.02, .72, .5, .5, .34, .3, lambda z: [(lathe(mat(ALB, .4), [(0, 0), (.05, 0), (.08, .08), (0, .07)], (x, y, z), seg=18), cyl(mat('#b9661c', .2), .068, .01, (x, y, z + .068), bevel=0)) for x, y in ((.08, -.1), (-.08, .1))], '#fff6ec'); cyl(lemn('#d99a55'), .13, .26, (1.38, .45, 0), bevel=.03); tufa(.9, -.78, .24, 5, flori='#ffd23a', n=430); tufa(-.6, 1.1, .22, 3, flori='#ffffff', n=420); slabs([(1.0, -.05, .15), (1.24, .05, .11)], 3)
 def pensiune():
     with Rec() as q:

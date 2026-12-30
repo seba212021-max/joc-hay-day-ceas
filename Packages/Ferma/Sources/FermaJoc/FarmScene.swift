@@ -167,7 +167,7 @@ import SpriteKit
         if session.ghost != nil { ghost(p) } else if grabbed { let c = cell(p); session.use(c.x, c.y); showHand(p) }
     }
     func moved(_ p: CGPoint) {
-        guard let f = finger else { began(p); return }; let q = (x: Double(p.x) * 2, y: Double(p.y) * 2); finger = q
+        if !session.dragging { session.dragging = true }; guard let f = finger else { began(p); return }; let q = (x: Double(p.x) * 2, y: Double(p.y) * 2); finger = q
         if session.ghost != nil { ghost(p) } else if grabbed { sweep(q); showHand(p) } else { lens.drag(dx: q.x - f.x, dy: q.y - f.y) }
     }
     private func sweep(_ q: (x: Double, y: Double)) {
@@ -175,7 +175,7 @@ import SpriteKit
         for c in Iso.path(from: a, to: m) { session.use(Double(c.0) + 0.5, Double(c.1) + 0.5) }
     }
     func ended(_ p: CGPoint, velocity v: CGSize, tap: Bool) {
-        defer { finger = nil; grabbed = false; path = nil; showHand(nil) }
+        defer { session.dragging = false; finger = nil; grabbed = false; path = nil; showHand(nil) }
         if tap && !grabbed { if let q = prop(at: p) { session.open(q) } else { let c = cell(p); session.tap(c.x, c.y) } } else if !grabbed { lens.fling(vx: v.width * 2, vy: v.height * 2) }
     }
     /// Ținut apăsat pe un lucru: îl ridică pentru mutare.

@@ -27,8 +27,14 @@ import AVFoundation
     func pause() { guard running else { return }; running = false; song.stop(); playing = nil; engine.pause() }
     /// Oprire completă la ieșirea din joc.
     func stop() { running = false; playing = nil; song.stop(); voices.forEach { $0.stop() }; engine.stop(); watchers.forEach(NotificationCenter.default.removeObserver); watchers = []; buffers = [:]; try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
-    func play(_ n: String, _ volume: Float = 0.8) {
-        guard running, effects, engine.isRunning, let b = load(n) else { return }
+    /// Același sunet cu `k` semitonuri de pentatonică mai sus, calculat o singură dată.
+    private func raised(_ n: String, _ k: Int) -> AVAudioPCMBuffer? {
+        guard k > 0 else { return load(n) }; let id = "\(n)#\(k)"; if let b = buffers[id] { return b }; guard let a = load(n), let src = a.floatChannelData?[0] else { return load(n) }
+        let r = pow(2, Double([0, 2, 4, 7, 9, 12, 14, 16, 19, 21][min(9, k)]) / 12), m = Int(Double(a.frameLength) / r) - 1; guard m > 0, let b = AVAudioPCMBuffer(pcmFormat: a.format, frameCapacity: AVAudioFrameCount(m)), let dst = b.floatChannelData?[0] else { return a }
+        b.frameLength = AVAudioFrameCount(m); for i in 0..<m { let x = Double(i) * r, j = Int(x), f = Float(x - Double(j)); dst[i] = src[j] * (1 - f) + src[min(j + 1, Int(a.frameLength) - 1)] * f }; buffers[id] = b; return b
+    }
+    func play(_ n: String, _ volume: Float = 0.8, tone: Int = 0) {
+        guard running, effects, engine.isRunning, let b = raised(n, tone) else { return }
         let t = ProcessInfo.processInfo.systemUptime; if t - (last[n] ?? 0) < 0.06 { return }; last[n] = t
         let v = voices[next]; next = (next + 1) % voices.count; v.volume = volume; v.scheduleBuffer(b, at: nil, options: .interrupts); if !v.isPlaying { v.play() }
     }
