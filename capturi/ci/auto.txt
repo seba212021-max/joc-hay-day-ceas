@@ -1,3 +1,3 @@
-0 s  117 MB  60 FPS  nivel 1  noduri 106  desenări 36
-20 s  37 MB  60 FPS  nivel 1  noduri 111  desenări 45
-40 s  37 MB  60 FPS  nivel 2  noduri 116  desenări 48
+0 s  114 MB  60 FPS  nivel 50  noduri 254  desenări 46 (4+1+0+0+40+1+0)
+20 s  39 MB  60 FPS  nivel 50  noduri 243  desenări 46 (4+1+0+0+40+1+0)
+40 s  47 MB  58 FPS  nivel 50  noduri 241  desenări 46 (4+1+0+0+40+1+0)
