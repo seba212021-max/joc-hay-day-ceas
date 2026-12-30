@@ -78,6 +78,14 @@ struct Card<C: View>: View {
     @ViewBuilder let content: C
     var body: some View { content.padding(7).frame(maxWidth: .infinity).background(RoundedRectangle(cornerRadius: 12).fill(LinearGradient(colors: [.white, Paint.cream], startPoint: .top, endPoint: .bottom))).overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Paint.wood.opacity(0.8), lineWidth: 1.6)) }
 }
+/// Rând de ofertă: numele pe toată lățimea, ca să nu se rupă un cuvânt lung, iar dedesubt detaliul și butonul.
+struct OfferRow<B: View>: View {
+    let pic: String, name: String, note: String, faded: Bool; @ViewBuilder let button: B
+    init(_ pic: String, _ name: String, _ note: String, faded: Bool = false, @ViewBuilder button: () -> B) { self.pic = pic; self.name = name; self.note = note; self.faded = faded; self.button = button() }
+    var body: some View {
+        Card { HStack(spacing: 6) { Pic(pic, 42).opacity(faded ? 0.45 : 1); VStack(alignment: .leading, spacing: 0) { Note(name, 13).lineLimit(1).minimumScaleFactor(0.65); HStack(spacing: 3) { if !note.isEmpty { Note(note, 10.5, Paint.bark).lineLimit(2).minimumScaleFactor(0.8) }; Spacer(minLength: 0); button }.frame(minHeight: 40) } } }
+    }
+}
 /// Titlul stă lângă ceasul sistemului; acolo atingerile nu ajung la joc, deci nu se pune niciun buton.
 struct Headline: View {
     let text: String; init(_ t: String) { text = t }

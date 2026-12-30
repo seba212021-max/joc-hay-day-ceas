@@ -143,14 +143,14 @@ private struct ShopPanel: View {
             case 1: ForEach(c.buildingList, id: \.id) { row("cladire", $0.id, $0.name, $0.level, "c_" + $0.id) }
             case 2: ForEach(c.treeList, id: \.id) { row("pom", $0.id, $0.name, $0.level, $0.item) }
             case 3: ForEach(c.decorList, id: \.id) { row("decor", $0.id, $0.name, $0.level, $0.id) }
-            default: ForEach(["topor", "ferastrau", "tarnacop", "galeata", "lopata", "dinamita", "butoi"], id: \.self) { t in Card { HStack { Pic(t, 38); VStack(alignment: .leading) { Note(c.name(t), 13); Note("Ai \(session.farm.count(t))", 11) }; Spacer(minLength: 0); Plank("", icon: "ui_moneda", amount: short(session.engine.toolPrice(t)), session.farm.coins >= session.engine.toolPrice(t) ? .verde : .gri) { if session.act(.buyTool(t)) { session.sound.play("moneda") } } } } }
+            default: ForEach(["topor", "ferastrau", "tarnacop", "galeata", "lopata", "dinamita", "butoi"], id: \.self) { t in OfferRow(t, c.name(t), "Ai \(session.farm.count(t))") { Plank("", icon: "ui_moneda", amount: short(session.engine.toolPrice(t)), session.farm.coins >= session.engine.toolPrice(t) ? .verde : .gri) { if session.act(.buyTool(t)) { session.sound.play("moneda") } } } }
             }
         }
     }
     private func row(_ kind: String, _ ref: String, _ name: String, _ level: Int, _ pic: String) -> some View {
         let f = session.farm, e = session.engine, n = e.count(kind, ref), top = e.limit(kind, ref), open = f.level >= level, coupons = kind == "decor" ? Content.shared.decor[ref]?.coupons ?? 0 : 0, price = coupons > 0 ? coupons : e.cost(kind, ref), rich = coupons > 0 ? f.coupons >= price : f.coins >= price
-        return Card { HStack(spacing: 5) { Pic(pic, 44).opacity(open ? 1 : 0.45); VStack(alignment: .leading, spacing: 1) { Note(name, 13).lineLimit(2).minimumScaleFactor(0.75); if open && kind != "decor" { Note("\(n) din \(top)", 11) } }; Spacer(minLength: 0)
-            if !open { VStack(spacing: 0) { Pic("ui_lacat", 20); Note("niv \(level)", 11) } } else if n >= top { Pic("ui_bifa", 26) } else { Plank("", icon: coupons > 0 ? "ui_cupon" : "ui_moneda", amount: price == 0 ? "gratis" : short(price), rich ? .verde : .gri) { if rich { session.plan(kind, ref) } else { session.say((coupons > 0 ? Refusal.coupons(price - f.coupons) : .coins(price - f.coins)).text); session.buzz(.failure, true) } } } } }
+        return OfferRow(pic, name, open && kind != "decor" ? "\(n) din \(top)" : "", faded: !open) {
+            if !open { HStack(spacing: 2) { Pic("ui_lacat", 20); Note("niv \(level)", 12) } } else if n >= top { Pic("ui_bifa", 26) } else { Plank("", icon: coupons > 0 ? "ui_cupon" : "ui_moneda", amount: price == 0 ? "gratis" : short(price), rich ? .verde : .gri) { if rich { session.plan(kind, ref) } else { session.say((coupons > 0 ? Refusal.coupons(price - f.coupons) : .coins(price - f.coins)).text); session.buzz(.failure, true) } } } }
             .accessibilityElement(children: .contain).accessibilityLabel(name)
     }
 }
@@ -211,7 +211,7 @@ private struct NewsPanel: View {
         let f = session.farm
         Board(title: "Foaia Satului", close: session.close) { now in
             Ink("Ediție nouă în \(span(max(0, f.newsAt + Content.shared.rules.newspaperSeconds - now)))", 11)
-            ForEach(f.news.indices, id: \.self) { k in let o = f.news[k]; Card { HStack(spacing: 5) { Pic(o.item, 38); VStack(alignment: .leading, spacing: 0) { Note("\(o.count) × \(Content.shared.name(o.item))", 12); Note(o.seller, 10, Paint.bark) }; Spacer(minLength: 0); if o.bought { Pic("ui_bifa", 26) } else { Plank("", icon: "ui_moneda", amount: short(o.price), f.coins >= o.price ? .verde : .gri) { if session.act(.buyOffer(k)) { session.sound.play("aduna"); session.buzz(.click) } } } } } }
+            ForEach(f.news.indices, id: \.self) { k in let o = f.news[k]; OfferRow(o.item, "\(o.count) × \(Content.shared.name(o.item))", o.seller) { if o.bought { Pic("ui_bifa", 26) } else { Plank("", icon: "ui_moneda", amount: short(o.price), f.coins >= o.price ? .verde : .gri) { if session.act(.buyOffer(k)) { session.sound.play("aduna"); session.buzz(.click) } } } } }
         }
     }
 }
@@ -251,7 +251,7 @@ private struct HelperPanel: View {
         Board(title: "Miron ajută", close: session.close) { now in
             if let i = h.item { Card { VStack(spacing: 5) { HStack { Pic("fata_miron", 46); Pic(i, 40); Ink("×\(h.count)", 15) }; if h.backAt > now { Bar(part: 1 - (h.backAt - now) / 180, text: span(h.backAt - now)) } else { Note("Așteaptă loc în depozit", 12) } } } }
             else if h.restUntil > now { Card { VStack(spacing: 5) { Pic("fata_miron", 60); Note("Se odihnește \(span(h.restUntil - now))", 13) } } }
-            else { Note("Ce să aducă?", 14); ForEach(c.itemList.filter { $0.level <= f.level && ["cultura", "produs", "animal", "fruct"].contains($0.kind) }) { i in let k = session.engine.helperCost(i.id); Card { HStack { Pic(i.id, 34); VStack(alignment: .leading) { Note(i.name, 12); Note("ai \(f.count(i.id)), aduce \(i.kind == "cultura" ? 5 : 2)", 10) }; Spacer(minLength: 0); Plank("", icon: "ui_moneda", amount: short(k), f.coins >= k ? .verde : .gri) { session.act(.hire(i.id)) } } } } }
+            else { Note("Ce să aducă?", 14); ForEach(c.itemList.filter { $0.level <= f.level && ["cultura", "produs", "animal", "fruct"].contains($0.kind) }) { i in let k = session.engine.helperCost(i.id); OfferRow(i.id, i.name, "ai \(f.count(i.id)), aduce \(i.kind == "cultura" ? 5 : 2)") { Plank("", icon: "ui_moneda", amount: short(k), f.coins >= k ? .verde : .gri) { session.act(.hire(i.id)) } } } }
         }
     }
 }
@@ -264,8 +264,8 @@ private struct MinePanel: View {
         let f = session.farm, c = Content.shared
         Board(title: "Mina veche", close: session.close) { _ in
             Card { VStack(spacing: 4) { Pic("mina", 88); if !found.isEmpty { HStack(spacing: 8) { ForEach(found, id: \.0) { p in HStack(spacing: 1) { Pic(p.0, 28); Ink("+\(p.1)", 14) } } }.transition(.scale) } } }
-            ForEach([("lopata", 2), ("dinamita", 3), ("butoi", 6)], id: \.0) { t in Card { HStack { Pic(t.0, 36); VStack(alignment: .leading) { Note(c.name(t.0), 13); Note("ai \(f.count(t.0)), scoate \(t.1)", 11) }; Spacer(minLength: 0)
-                if f.count(t.0) > 0 { Plank("Sapă", .verde) { if let e = session.run(.mine(t.0)) { var s: [String: Int] = [:]; for case .got(let i, let n, _) in e { s[i, default: 0] += n }; withAnimation(.spring) { found = s.sorted { $0.key < $1.key }.map { ($0.key, $0.value) } }; session.sound.play(t.0 == "lopata" ? "taie" : "explozie"); session.buzz(.notification, true) } } } else { Plank("", icon: "ui_moneda", amount: short(session.engine.toolPrice(t.0)), f.coins >= session.engine.toolPrice(t.0) ? .galben : .gri) { session.act(.buyTool(t.0)) } } } } }
+            ForEach([("lopata", 2), ("dinamita", 3), ("butoi", 6)], id: \.0) { t in OfferRow(t.0, c.name(t.0), "ai \(f.count(t.0)), scoate \(t.1)") {
+                if f.count(t.0) > 0 { Plank("Sapă", .verde) { if let e = session.run(.mine(t.0)) { var s: [String: Int] = [:]; for case .got(let i, let n, _) in e { s[i, default: 0] += n }; withAnimation(.spring) { found = s.sorted { $0.key < $1.key }.map { ($0.key, $0.value) } }; session.sound.play(t.0 == "lopata" ? "taie" : "explozie"); session.buzz(.notification, true) } } } else { Plank("", icon: "ui_moneda", amount: short(session.engine.toolPrice(t.0)), f.coins >= session.engine.toolPrice(t.0) ? .galben : .gri) { session.act(.buyTool(t.0)) } } } }
             HStack(spacing: 8) { ForEach(["min_argint", "min_aur", "min_platina"], id: \.self) { m in HStack(spacing: 1) { Pic(m, 26); Ink("\(f.count(m))", 13) } } }
         }
     }
