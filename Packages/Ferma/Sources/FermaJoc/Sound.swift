@@ -4,7 +4,8 @@ import AVFoundation
 @MainActor final class SoundBox {
     private let engine = AVAudioEngine(), song = AVAudioPlayerNode(); private var voices: [AVAudioPlayerNode] = [], next = 0
     private var buffers: [String: AVAudioPCMBuffer] = [:], last: [String: Double] = [:], playing: String?, wired = false, running = false, watchers: [NSObjectProtocol] = []
-    var effects = true, music = true { didSet { if oldValue != music { refresh() } } }
+    var effects = true
+    var music = true { didSet { if oldValue != music { refresh() } } }
     private func load(_ n: String) -> AVAudioPCMBuffer? {
         if let b = buffers[n] { return b }
         guard let u = Bundle.module.url(forResource: n, withExtension: "wav", subdirectory: "Sunete"), let f = try? AVAudioFile(forReading: u), let b = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(f.length)), (try? f.read(into: b)) != nil else { return nil }

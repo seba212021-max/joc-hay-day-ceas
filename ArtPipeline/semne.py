@@ -19,7 +19,7 @@ def grau():
         a = (k - 6) * .1; y = math.sin(a) * 1.0; x = .05 * ((k * 5) % 3 - 1); tube(V('#e0b040'), [(x, -y * .35, 0), (x, y * .12, .4), (x, y, .92)], .02); d = Vector((0, math.sin(a), 1)).normalized()
         for i in range(7):
             for s in (1, -1, 0): p = Vector((x, y, .9)) + d * i * .055; ball(mat(('#ffd23f', '#f5b92c', '#ffe27a')[(i + s) % 3], .6, glow=.1), .05, p + Vector((.035 * (s == 0), s * .04 * math.cos(a), 0)), (.8, .8, 1.35), (-a + s * -.45, 0, 0), seg=10)
-        tube(V('#ffe27a'), [Vector((x, y, .9)) + d * .36, Vector((x, y, .9)) + d * .58], .01, .004)
+        tube(V('#ffe27a'), [Vector((x, y, .9)) + d * .34, Vector((x, y, .9)) + d * .5], .026, .014)
     for z in (.36, .43): tube(mat(ROSU, .7), [(.17 * math.cos(a), .2 * math.sin(a), z) for a in [k * .5236 for k in range(13)]], .035)
     [ball(mat(ROSU, .7), .09, (.2, s * .1, .4), (.6, 1.2, .8), (s * .4, 0, 0)) for s in (1, -1)]
 @ic

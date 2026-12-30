@@ -24,7 +24,10 @@ def mare(f, k):
     with Rec() as r: f()
     r.group(scale=k)
 for p, (f, k) in F.PRIETENI.items(): add(p, [lambda f=f, k=k, i=i: mare(lambda: f(i / 8), k) for i in range(8)], 'animale', False); add('umbra_' + p, lambda f=f, k=k: mare(lambda: f(0), k), 'animale')
-for p, f in F.OAMENI.items(): add('om_' + p, lambda f=f: mare(f, 1.08), 'animale'); add('fata_' + p, f, 'icoane', False, 'fata')
+def portret(f):
+    """Omul fără undiță: altfel firul ar micșora chipul."""
+    u = F._undita; F._undita = lambda p: None; f(); F._undita = u
+for p, f in F.OAMENI.items(): add('om_' + p, lambda f=f: mare(f, 1.08), 'animale'); add('fata_' + p, lambda f=f: portret(f), 'icoane', False, 'fata')
 import cladiri as C, sat as T, semne as I
 from gospodarie import casa, camion
 for k, f in C.CLADIRI.items(): add('c_' + k, f, 'case')
@@ -68,7 +71,7 @@ def cut(ims):
     B = [i.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox() or (0, 0, 1, 1) for i in ims]; b = (max(0, min(x[0] for x in B) - 1), max(0, min(x[1] for x in B) - 1), min(ims[0].width, max(x[2] for x in B) + 1), min(ims[0].height, max(x[3] for x in B) + 1)); return [i.crop(b) for i in ims], b
 def contur(im, alb=2.6, inchis=1.1):
     """Contur alb gros, apoi unul maro subțire, ca un abțibild pictat."""
-    from PIL import ImageFilter; A = np.asarray(im.getchannel('A'), np.float32) / 255; n = 7; y, x = np.mgrid[-n:n + 1, -n:n + 1]; d = np.hypot(x, y); P = np.pad(A, n)
+    from PIL import ImageFilter; A = np.asarray(im.getchannel('A'), np.float32) / 255; n = 7; P = np.pad(np.clip((A - .3) / .4, 0, 1), n)   # firele abia vizibile nu primesc contur
     def dil(r): out = np.zeros_like(A); [np.maximum(out, P[n + j:n + j + A.shape[0], n + i:n + i + A.shape[1]] * min(1, max(0, r + 1 - math.hypot(i, j))), out) for i in range(-n, n + 1) for j in range(-n, n + 1) if math.hypot(i, j) < r + 1]; return out
     w, k = dil(alb), dil(alb + inchis); c = np.asarray(im, np.float32)[..., :3]; o = np.zeros((*A.shape, 4), np.float32); base = np.array([92, 58, 34]) * (1 - w[..., None]) + np.array([255, 252, 244]) * w[..., None]; o[..., :3] = base * (1 - A[..., None]) + c * A[..., None]; o[..., 3] = np.maximum(k, A) * 255; return Image.fromarray(o.clip(0, 255).astype(np.uint8), 'RGBA')
 def umbra(sc, name, m, x0, y0, w, h, g, tmp):

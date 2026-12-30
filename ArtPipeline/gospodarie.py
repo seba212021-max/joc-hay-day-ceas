@@ -97,7 +97,7 @@ def cuptor():
         c.group(loc=(-.42, -.1, 1.08), rot=(.03, -.04, 0))
         for k in range(7):   # brâu pictat, pe burta cuptorului
             a = -.9 + k * .38 + .3; R = .735; p = Vector((-.1 + R * math.cos(a + .55) * .97, R * .97 * math.sin(a + .55), .56)); d = box(mat(('#2f7fd0', '#d83a2c')[k % 2], .7), (.05, .13, .13), p, bevel=.015); d.rotation_euler = (Matrix.Rotation(a + .55, 3, 'Z') @ Matrix.Rotation(-.35, 3, 'Y') @ Matrix.Rotation(math.pi / 4, 3, 'X')).to_euler()
-    warp(q.o, lambda p: p, .3, .035, 5); abur(-.42, -.1, 1.9)
+    warp(q.o, lambda p: p, .3, .035, 5)
     r = random.Random(2)
     with Rec() as t:   # masa cu pâini
         [box(lemn(('#d99a55', '#c98a45', '#e0a866')[k], 'y'), (.2, .98, .075), (-.2 + .2 * k, 0, .36), (.0, 0, r.uniform(-.02, .02)), .022) for k in range(3)]; [tube(lemn('#a5652f', 'z'), [(a * .22, b * .4, .37), (a * .27, b * .44, 0)], .045, .04) for a in (1, -1) for b in (1, -1)]

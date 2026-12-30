@@ -10,7 +10,9 @@ import FermaTelefon
 @MainActor final class Bridge: NSObject {
     static let shared = Bridge()
     fileprivate let key = "ferma"
-    var onRequest: (() -> Void)?, onSave: ((Data) -> Void)? { didSet { if let onSave, let d = kept { kept = nil; onSave(d) } } }, onChange: (() -> Void)?
+    var onRequest: (() -> Void)?
+    var onSave: ((Data) -> Void)? { didSet { if let onSave, let d = kept { kept = nil; onSave(d) } } }
+    var onChange: (() -> Void)?
     /// Copie sosită cât timp ecranul nu era deschis.
     private var kept: Data?
     func wake() { guard WCSession.isSupported() else { return }; WCSession.default.delegate = self; WCSession.default.activate() }
