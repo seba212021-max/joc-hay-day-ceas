@@ -1,0 +1,866 @@
+{
+ "zones": [
+  {
+   "id": "3_3",
+   "x": 15,
+   "y": 15,
+   "w": 5,
+   "h": 5,
+   "level": 1,
+   "need": 0,
+   "coins": 0,
+   "name": "Curtea veche"
+  },
+  {
+   "id": "4_3",
+   "x": 20,
+   "y": 15,
+   "w": 5,
+   "h": 5,
+   "level": 1,
+   "need": 0,
+   "coins": 0,
+   "name": "Ograda"
+  },
+  {
+   "id": "3_4",
+   "x": 15,
+   "y": 20,
+   "w": 5,
+   "h": 5,
+   "level": 1,
+   "need": 0,
+   "coins": 0,
+   "name": "Lunca"
+  },
+  {
+   "id": "4_4",
+   "x": 20,
+   "y": 20,
+   "w": 5,
+   "h": 5,
+   "level": 1,
+   "need": 0,
+   "coins": 0,
+   "name": "La poartă"
+  },
+  {
+   "id": "3_2",
+   "x": 15,
+   "y": 10,
+   "w": 5,
+   "h": 5,
+   "level": 6,
+   "need": 1,
+   "coins": 150,
+   "name": "Livada pustie"
+  },
+  {
+   "id": "2_3",
+   "x": 10,
+   "y": 15,
+   "w": 5,
+   "h": 5,
+   "level": 8,
+   "need": 1,
+   "coins": 300,
+   "name": "Poiana cu ghinde"
+  },
+  {
+   "id": "4_2",
+   "x": 20,
+   "y": 10,
+   "w": 5,
+   "h": 5,
+   "level": 11,
+   "need": 2,
+   "coins": 700,
+   "name": "Tăpșanul"
+  },
+  {
+   "id": "2_4",
+   "x": 10,
+   "y": 20,
+   "w": 5,
+   "h": 5,
+   "level": 14,
+   "need": 2,
+   "coins": 1200,
+   "name": "Malul lacului"
+  },
+  {
+   "id": "2_2",
+   "x": 10,
+   "y": 10,
+   "w": 5,
+   "h": 5,
+   "level": 17,
+   "need": 3,
+   "coins": 2200,
+   "name": "Dâmbul"
+  },
+  {
+   "id": "3_5",
+   "x": 15,
+   "y": 25,
+   "w": 5,
+   "h": 5,
+   "level": 20,
+   "need": 3,
+   "coins": 3500,
+   "name": "Fâneața"
+  },
+  {
+   "id": "4_5",
+   "x": 20,
+   "y": 25,
+   "w": 5,
+   "h": 5,
+   "level": 23,
+   "need": 4,
+   "coins": 5200,
+   "name": "Zăvoiul"
+  },
+  {
+   "id": "3_1",
+   "x": 15,
+   "y": 5,
+   "w": 5,
+   "h": 5,
+   "level": 27,
+   "need": 4,
+   "coins": 7500,
+   "name": "Sub stâncă"
+  },
+  {
+   "id": "2_1",
+   "x": 10,
+   "y": 5,
+   "w": 5,
+   "h": 5,
+   "level": 31,
+   "need": 5,
+   "coins": 10500,
+   "name": "Fântâna mică"
+  },
+  {
+   "id": "1_2",
+   "x": 5,
+   "y": 10,
+   "w": 5,
+   "h": 5,
+   "level": 35,
+   "need": 6,
+   "coins": 14500,
+   "name": "La gară"
+  },
+  {
+   "id": "4_6",
+   "x": 20,
+   "y": 30,
+   "w": 5,
+   "h": 5,
+   "level": 40,
+   "need": 7,
+   "coins": 20000,
+   "name": "Vadul"
+  }
+ ],
+ "obstacles": [
+  {
+   "x": 17,
+   "y": 10,
+   "kind": "copac",
+   "zone": "3_2"
+  },
+  {
+   "x": 15,
+   "y": 14,
+   "kind": "copac",
+   "zone": "3_2"
+  },
+  {
+   "x": 17,
+   "y": 12,
+   "kind": "piatra",
+   "zone": "3_2"
+  },
+  {
+   "x": 19,
+   "y": 10,
+   "kind": "tufis",
+   "zone": "3_2"
+  },
+  {
+   "x": 15,
+   "y": 11,
+   "kind": "copac",
+   "zone": "3_2"
+  },
+  {
+   "x": 15,
+   "y": 12,
+   "kind": "tufis",
+   "zone": "3_2"
+  },
+  {
+   "x": 18,
+   "y": 12,
+   "kind": "balta",
+   "zone": "3_2"
+  },
+  {
+   "x": 15,
+   "y": 13,
+   "kind": "piatra",
+   "zone": "3_2"
+  },
+  {
+   "x": 17,
+   "y": 11,
+   "kind": "copac",
+   "zone": "3_2"
+  },
+  {
+   "x": 13,
+   "y": 18,
+   "kind": "copac",
+   "zone": "2_3"
+  },
+  {
+   "x": 10,
+   "y": 16,
+   "kind": "copac",
+   "zone": "2_3"
+  },
+  {
+   "x": 13,
+   "y": 16,
+   "kind": "piatra",
+   "zone": "2_3"
+  },
+  {
+   "x": 11,
+   "y": 16,
+   "kind": "tufis",
+   "zone": "2_3"
+  },
+  {
+   "x": 14,
+   "y": 18,
+   "kind": "copac",
+   "zone": "2_3"
+  },
+  {
+   "x": 10,
+   "y": 17,
+   "kind": "tufis",
+   "zone": "2_3"
+  },
+  {
+   "x": 12,
+   "y": 18,
+   "kind": "balta",
+   "zone": "2_3"
+  },
+  {
+   "x": 14,
+   "y": 19,
+   "kind": "piatra",
+   "zone": "2_3"
+  },
+  {
+   "x": 13,
+   "y": 19,
+   "kind": "copac",
+   "zone": "2_3"
+  },
+  {
+   "x": 21,
+   "y": 12,
+   "kind": "copac",
+   "zone": "4_2"
+  },
+  {
+   "x": 20,
+   "y": 12,
+   "kind": "copac",
+   "zone": "4_2"
+  },
+  {
+   "x": 23,
+   "y": 12,
+   "kind": "piatra",
+   "zone": "4_2"
+  },
+  {
+   "x": 22,
+   "y": 13,
+   "kind": "tufis",
+   "zone": "4_2"
+  },
+  {
+   "x": 20,
+   "y": 11,
+   "kind": "copac",
+   "zone": "4_2"
+  },
+  {
+   "x": 23,
+   "y": 13,
+   "kind": "tufis",
+   "zone": "4_2"
+  },
+  {
+   "x": 20,
+   "y": 13,
+   "kind": "balta",
+   "zone": "4_2"
+  },
+  {
+   "x": 24,
+   "y": 14,
+   "kind": "piatra",
+   "zone": "4_2"
+  },
+  {
+   "x": 24,
+   "y": 10,
+   "kind": "copac",
+   "zone": "4_2"
+  },
+  {
+   "x": 13,
+   "y": 23,
+   "kind": "copac",
+   "zone": "2_4"
+  },
+  {
+   "x": 14,
+   "y": 24,
+   "kind": "copac",
+   "zone": "2_4"
+  },
+  {
+   "x": 12,
+   "y": 22,
+   "kind": "piatra",
+   "zone": "2_4"
+  },
+  {
+   "x": 10,
+   "y": 21,
+   "kind": "tufis",
+   "zone": "2_4"
+  },
+  {
+   "x": 11,
+   "y": 22,
+   "kind": "copac",
+   "zone": "2_4"
+  },
+  {
+   "x": 14,
+   "y": 21,
+   "kind": "tufis",
+   "zone": "2_4"
+  },
+  {
+   "x": 13,
+   "y": 22,
+   "kind": "balta",
+   "zone": "2_4"
+  },
+  {
+   "x": 10,
+   "y": 24,
+   "kind": "piatra",
+   "zone": "2_4"
+  },
+  {
+   "x": 11,
+   "y": 24,
+   "kind": "copac",
+   "zone": "2_4"
+  },
+  {
+   "x": 12,
+   "y": 13,
+   "kind": "copac",
+   "zone": "2_2"
+  },
+  {
+   "x": 10,
+   "y": 14,
+   "kind": "copac",
+   "zone": "2_2"
+  },
+  {
+   "x": 13,
+   "y": 12,
+   "kind": "piatra",
+   "zone": "2_2"
+  },
+  {
+   "x": 10,
+   "y": 13,
+   "kind": "tufis",
+   "zone": "2_2"
+  },
+  {
+   "x": 13,
+   "y": 13,
+   "kind": "copac",
+   "zone": "2_2"
+  },
+  {
+   "x": 11,
+   "y": 14,
+   "kind": "tufis",
+   "zone": "2_2"
+  },
+  {
+   "x": 14,
+   "y": 12,
+   "kind": "balta",
+   "zone": "2_2"
+  },
+  {
+   "x": 11,
+   "y": 10,
+   "kind": "piatra",
+   "zone": "2_2"
+  },
+  {
+   "x": 14,
+   "y": 11,
+   "kind": "copac",
+   "zone": "2_2"
+  },
+  {
+   "x": 18,
+   "y": 28,
+   "kind": "copac",
+   "zone": "3_5"
+  },
+  {
+   "x": 19,
+   "y": 29,
+   "kind": "copac",
+   "zone": "3_5"
+  },
+  {
+   "x": 19,
+   "y": 25,
+   "kind": "piatra",
+   "zone": "3_5"
+  },
+  {
+   "x": 16,
+   "y": 26,
+   "kind": "tufis",
+   "zone": "3_5"
+  },
+  {
+   "x": 17,
+   "y": 26,
+   "kind": "copac",
+   "zone": "3_5"
+  },
+  {
+   "x": 15,
+   "y": 28,
+   "kind": "tufis",
+   "zone": "3_5"
+  },
+  {
+   "x": 18,
+   "y": 27,
+   "kind": "balta",
+   "zone": "3_5"
+  },
+  {
+   "x": 15,
+   "y": 27,
+   "kind": "piatra",
+   "zone": "3_5"
+  },
+  {
+   "x": 15,
+   "y": 26,
+   "kind": "copac",
+   "zone": "3_5"
+  },
+  {
+   "x": 23,
+   "y": 29,
+   "kind": "copac",
+   "zone": "4_5"
+  },
+  {
+   "x": 21,
+   "y": 26,
+   "kind": "copac",
+   "zone": "4_5"
+  },
+  {
+   "x": 23,
+   "y": 25,
+   "kind": "piatra",
+   "zone": "4_5"
+  },
+  {
+   "x": 24,
+   "y": 26,
+   "kind": "tufis",
+   "zone": "4_5"
+  },
+  {
+   "x": 23,
+   "y": 27,
+   "kind": "copac",
+   "zone": "4_5"
+  },
+  {
+   "x": 22,
+   "y": 28,
+   "kind": "tufis",
+   "zone": "4_5"
+  },
+  {
+   "x": 22,
+   "y": 25,
+   "kind": "balta",
+   "zone": "4_5"
+  },
+  {
+   "x": 22,
+   "y": 29,
+   "kind": "piatra",
+   "zone": "4_5"
+  },
+  {
+   "x": 24,
+   "y": 25,
+   "kind": "copac",
+   "zone": "4_5"
+  },
+  {
+   "x": 17,
+   "y": 6,
+   "kind": "copac",
+   "zone": "3_1"
+  },
+  {
+   "x": 16,
+   "y": 9,
+   "kind": "copac",
+   "zone": "3_1"
+  },
+  {
+   "x": 16,
+   "y": 7,
+   "kind": "piatra",
+   "zone": "3_1"
+  },
+  {
+   "x": 16,
+   "y": 5,
+   "kind": "tufis",
+   "zone": "3_1"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "kind": "copac",
+   "zone": "3_1"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "kind": "tufis",
+   "zone": "3_1"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "kind": "balta",
+   "zone": "3_1"
+  },
+  {
+   "x": 19,
+   "y": 8,
+   "kind": "piatra",
+   "zone": "3_1"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "kind": "copac",
+   "zone": "3_1"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "kind": "copac",
+   "zone": "2_1"
+  },
+  {
+   "x": 12,
+   "y": 5,
+   "kind": "copac",
+   "zone": "2_1"
+  },
+  {
+   "x": 12,
+   "y": 9,
+   "kind": "piatra",
+   "zone": "2_1"
+  },
+  {
+   "x": 11,
+   "y": 9,
+   "kind": "tufis",
+   "zone": "2_1"
+  },
+  {
+   "x": 13,
+   "y": 9,
+   "kind": "copac",
+   "zone": "2_1"
+  },
+  {
+   "x": 10,
+   "y": 7,
+   "kind": "tufis",
+   "zone": "2_1"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "kind": "balta",
+   "zone": "2_1"
+  },
+  {
+   "x": 13,
+   "y": 6,
+   "kind": "piatra",
+   "zone": "2_1"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "kind": "copac",
+   "zone": "2_1"
+  },
+  {
+   "x": 6,
+   "y": 10,
+   "kind": "copac",
+   "zone": "1_2"
+  },
+  {
+   "x": 7,
+   "y": 10,
+   "kind": "copac",
+   "zone": "1_2"
+  },
+  {
+   "x": 5,
+   "y": 14,
+   "kind": "piatra",
+   "zone": "1_2"
+  },
+  {
+   "x": 8,
+   "y": 10,
+   "kind": "tufis",
+   "zone": "1_2"
+  },
+  {
+   "x": 7,
+   "y": 13,
+   "kind": "copac",
+   "zone": "1_2"
+  },
+  {
+   "x": 5,
+   "y": 11,
+   "kind": "tufis",
+   "zone": "1_2"
+  },
+  {
+   "x": 5,
+   "y": 12,
+   "kind": "balta",
+   "zone": "1_2"
+  },
+  {
+   "x": 8,
+   "y": 12,
+   "kind": "piatra",
+   "zone": "1_2"
+  },
+  {
+   "x": 9,
+   "y": 13,
+   "kind": "copac",
+   "zone": "1_2"
+  },
+  {
+   "x": 22,
+   "y": 30,
+   "kind": "copac",
+   "zone": "4_6"
+  },
+  {
+   "x": 24,
+   "y": 32,
+   "kind": "copac",
+   "zone": "4_6"
+  },
+  {
+   "x": 22,
+   "y": 31,
+   "kind": "piatra",
+   "zone": "4_6"
+  },
+  {
+   "x": 23,
+   "y": 34,
+   "kind": "tufis",
+   "zone": "4_6"
+  },
+  {
+   "x": 23,
+   "y": 30,
+   "kind": "copac",
+   "zone": "4_6"
+  },
+  {
+   "x": 23,
+   "y": 33,
+   "kind": "tufis",
+   "zone": "4_6"
+  },
+  {
+   "x": 22,
+   "y": 34,
+   "kind": "balta",
+   "zone": "4_6"
+  },
+  {
+   "x": 20,
+   "y": 32,
+   "kind": "piatra",
+   "zone": "4_6"
+  },
+  {
+   "x": 23,
+   "y": 32,
+   "kind": "copac",
+   "zone": "4_6"
+  }
+ ],
+ "obstacleKinds": {
+  "copac": {
+   "name": "Copac",
+   "tool": "topor",
+   "xp": 6
+  },
+  "tufis": {
+   "name": "Tufiș",
+   "tool": "topor",
+   "xp": 4
+  },
+  "piatra": {
+   "name": "Bolovan",
+   "tool": "tarnacop",
+   "xp": 9
+  },
+  "balta": {
+   "name": "Baltă",
+   "tool": "galeata",
+   "xp": 9
+  }
+ },
+ "start": [
+  {
+   "kind": "casa",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "kind": "hambar",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "kind": "siloz",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "kind": "tarc:gaina",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "kind": "camp",
+   "x": 19,
+   "y": 21
+  },
+  {
+   "kind": "camp",
+   "x": 20,
+   "y": 21
+  },
+  {
+   "kind": "camp",
+   "x": 21,
+   "y": 21
+  },
+  {
+   "kind": "camp",
+   "x": 19,
+   "y": 22
+  },
+  {
+   "kind": "camp",
+   "x": 20,
+   "y": 22
+  },
+  {
+   "kind": "camp",
+   "x": 21,
+   "y": 22
+  },
+  {
+   "kind": "cladire:cuptor",
+   "x": 19,
+   "y": 18
+  }
+ ],
+ "sizes": {
+  "casa": [
+   3,
+   3
+  ],
+  "hambar": [
+   3,
+   3
+  ],
+  "siloz": [
+   2,
+   2
+  ],
+  "camp": [
+   1,
+   1
+  ],
+  "pom": [
+   1,
+   1
+  ]
+ }
+}

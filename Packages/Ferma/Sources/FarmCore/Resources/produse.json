@@ -1,0 +1,922 @@
+[
+ {
+  "id": "grau",
+  "name": "Grâu",
+  "kind": "cultura",
+  "level": 1,
+  "price": 1,
+  "xp": 1
+ },
+ {
+  "id": "porumb",
+  "name": "Porumb",
+  "kind": "cultura",
+  "level": 2,
+  "price": 2,
+  "xp": 1
+ },
+ {
+  "id": "morcov",
+  "name": "Morcov",
+  "kind": "cultura",
+  "level": 4,
+  "price": 2,
+  "xp": 2
+ },
+ {
+  "id": "floarea",
+  "name": "Floarea-soarelui",
+  "kind": "cultura",
+  "level": 5,
+  "price": 3,
+  "xp": 2
+ },
+ {
+  "id": "sfecla",
+  "name": "Sfeclă de zahăr",
+  "kind": "cultura",
+  "level": 7,
+  "price": 4,
+  "xp": 3
+ },
+ {
+  "id": "levantica",
+  "name": "Levănțică",
+  "kind": "cultura",
+  "level": 12,
+  "price": 6,
+  "xp": 4
+ },
+ {
+  "id": "dovleac",
+  "name": "Dovleac",
+  "kind": "cultura",
+  "level": 15,
+  "price": 8,
+  "xp": 6
+ },
+ {
+  "id": "cartof",
+  "name": "Cartof",
+  "kind": "cultura",
+  "level": 18,
+  "price": 9,
+  "xp": 6
+ },
+ {
+  "id": "ardei",
+  "name": "Ardei iute",
+  "kind": "cultura",
+  "level": 22,
+  "price": 11,
+  "xp": 8
+ },
+ {
+  "id": "rosie",
+  "name": "Roșie",
+  "kind": "cultura",
+  "level": 26,
+  "price": 13,
+  "xp": 9
+ },
+ {
+  "id": "capsuna",
+  "name": "Căpșună",
+  "kind": "cultura",
+  "level": 31,
+  "price": 15,
+  "xp": 10
+ },
+ {
+  "id": "mar",
+  "name": "Măr",
+  "kind": "fruct",
+  "level": 13,
+  "price": 16,
+  "xp": 8
+ },
+ {
+  "id": "zmeura",
+  "name": "Zmeură",
+  "kind": "fruct",
+  "level": 17,
+  "price": 14,
+  "xp": 7
+ },
+ {
+  "id": "cireasa",
+  "name": "Cireașă",
+  "kind": "fruct",
+  "level": 24,
+  "price": 19,
+  "xp": 10
+ },
+ {
+  "id": "hrana_gaini",
+  "name": "Grăunțe",
+  "kind": "hrana",
+  "level": 2,
+  "price": 2,
+  "xp": 1
+ },
+ {
+  "id": "ou",
+  "name": "Ou",
+  "kind": "animal",
+  "level": 1,
+  "price": 7,
+  "xp": 3
+ },
+ {
+  "id": "hrana_vaci",
+  "name": "Fân cu semințe",
+  "kind": "hrana",
+  "level": 6,
+  "price": 4,
+  "xp": 1
+ },
+ {
+  "id": "lapte",
+  "name": "Lapte",
+  "kind": "animal",
+  "level": 6,
+  "price": 12,
+  "xp": 5
+ },
+ {
+  "id": "hrana_porci",
+  "name": "Lături",
+  "kind": "hrana",
+  "level": 10,
+  "price": 4,
+  "xp": 1
+ },
+ {
+  "id": "sunca",
+  "name": "Șuncă",
+  "kind": "animal",
+  "level": 10,
+  "price": 21,
+  "xp": 10
+ },
+ {
+  "id": "hrana_oi",
+  "name": "Otavă",
+  "kind": "hrana",
+  "level": 15,
+  "price": 4,
+  "xp": 1
+ },
+ {
+  "id": "lana",
+  "name": "Lână",
+  "kind": "animal",
+  "level": 15,
+  "price": 25,
+  "xp": 13
+ },
+ {
+  "id": "hrana_capre",
+  "name": "Frunzar",
+  "kind": "hrana",
+  "level": 28,
+  "price": 7,
+  "xp": 1
+ },
+ {
+  "id": "lapte_capra",
+  "name": "Lapte de capră",
+  "kind": "animal",
+  "level": 28,
+  "price": 32,
+  "xp": 15
+ },
+ {
+  "id": "peste",
+  "name": "Păstrăv",
+  "kind": "animal",
+  "level": 27,
+  "price": 34,
+  "xp": 14
+ },
+ {
+  "id": "min_argint",
+  "name": "Minereu de argint",
+  "kind": "minereu",
+  "level": 24,
+  "price": 26,
+  "xp": 5
+ },
+ {
+  "id": "min_aur",
+  "name": "Minereu de aur",
+  "kind": "minereu",
+  "level": 24,
+  "price": 38,
+  "xp": 5
+ },
+ {
+  "id": "min_platina",
+  "name": "Minereu de platină",
+  "kind": "minereu",
+  "level": 24,
+  "price": 52,
+  "xp": 5
+ },
+ {
+  "id": "paine",
+  "name": "Pâine de casă",
+  "kind": "produs",
+  "level": 1,
+  "price": 6,
+  "xp": 3
+ },
+ {
+  "id": "turta",
+  "name": "Turtă de mălai",
+  "kind": "produs",
+  "level": 5,
+  "price": 18,
+  "xp": 5
+ },
+ {
+  "id": "covrigi",
+  "name": "Covrigi cu semințe",
+  "kind": "produs",
+  "level": 8,
+  "price": 11,
+  "xp": 5
+ },
+ {
+  "id": "paine_cartofi",
+  "name": "Pâine cu cartofi",
+  "kind": "produs",
+  "level": 18,
+  "price": 32,
+  "xp": 11
+ },
+ {
+  "id": "smantana",
+  "name": "Smântână",
+  "kind": "produs",
+  "level": 6,
+  "price": 18,
+  "xp": 5
+ },
+ {
+  "id": "unt",
+  "name": "Unt",
+  "kind": "produs",
+  "level": 9,
+  "price": 34,
+  "xp": 8
+ },
+ {
+  "id": "branza",
+  "name": "Brânză",
+  "kind": "produs",
+  "level": 11,
+  "price": 51,
+  "xp": 12
+ },
+ {
+  "id": "telemea",
+  "name": "Telemea de capră",
+  "kind": "produs",
+  "level": 28,
+  "price": 126,
+  "xp": 27
+ },
+ {
+  "id": "branza_iute",
+  "name": "Brânză cu ardei",
+  "kind": "produs",
+  "level": 29,
+  "price": 103,
+  "xp": 25
+ },
+ {
+  "id": "iaurt",
+  "name": "Iaurt cu căpșuni",
+  "kind": "produs",
+  "level": 31,
+  "price": 75,
+  "xp": 19
+ },
+ {
+  "id": "zahar_brun",
+  "name": "Zahăr brun",
+  "kind": "produs",
+  "level": 7,
+  "price": 9,
+  "xp": 4
+ },
+ {
+  "id": "zahar_alb",
+  "name": "Zahăr alb",
+  "kind": "produs",
+  "level": 13,
+  "price": 17,
+  "xp": 7
+ },
+ {
+  "id": "sirop",
+  "name": "Sirop de levănțică",
+  "kind": "produs",
+  "level": 14,
+  "price": 34,
+  "xp": 10
+ },
+ {
+  "id": "pop_simplu",
+  "name": "Floricele",
+  "kind": "produs",
+  "level": 8,
+  "price": 10,
+  "xp": 4
+ },
+ {
+  "id": "seminte",
+  "name": "Semințe prăjite",
+  "kind": "produs",
+  "level": 9,
+  "price": 16,
+  "xp": 6
+ },
+ {
+  "id": "pop_unt",
+  "name": "Floricele cu unt",
+  "kind": "produs",
+  "level": 11,
+  "price": 52,
+  "xp": 9
+ },
+ {
+  "id": "pop_caramel",
+  "name": "Floricele cu caramel",
+  "kind": "produs",
+  "level": 14,
+  "price": 24,
+  "xp": 7
+ },
+ {
+  "id": "pop_iute",
+  "name": "Floricele iuți",
+  "kind": "produs",
+  "level": 23,
+  "price": 27,
+  "xp": 9
+ },
+ {
+  "id": "clatite",
+  "name": "Clătite",
+  "kind": "produs",
+  "level": 9,
+  "price": 38,
+  "xp": 9
+ },
+ {
+  "id": "jumari",
+  "name": "Ouă cu șuncă",
+  "kind": "produs",
+  "level": 10,
+  "price": 57,
+  "xp": 13
+ },
+ {
+  "id": "cartofi_copti",
+  "name": "Cartofi copți",
+  "kind": "produs",
+  "level": 19,
+  "price": 80,
+  "xp": 16
+ },
+ {
+  "id": "frigarui",
+  "name": "Frigărui",
+  "kind": "produs",
+  "level": 26,
+  "price": 89,
+  "xp": 23
+ },
+ {
+  "id": "pastrav",
+  "name": "Păstrăv pe vatră",
+  "kind": "produs",
+  "level": 27,
+  "price": 130,
+  "xp": 21
+ },
+ {
+  "id": "pl_morcov",
+  "name": "Plăcintă cu morcovi",
+  "kind": "produs",
+  "level": 12,
+  "price": 27,
+  "xp": 10
+ },
+ {
+  "id": "pl_dovleac",
+  "name": "Plăcintă cu dovleac",
+  "kind": "produs",
+  "level": 15,
+  "price": 44,
+  "xp": 14
+ },
+ {
+  "id": "pl_mere",
+  "name": "Plăcintă cu mere",
+  "kind": "produs",
+  "level": 16,
+  "price": 112,
+  "xp": 22
+ },
+ {
+  "id": "pl_branza",
+  "name": "Poale-n brâu",
+  "kind": "produs",
+  "level": 17,
+  "price": 142,
+  "xp": 19
+ },
+ {
+  "id": "pl_sunca",
+  "name": "Merdenea cu șuncă",
+  "kind": "produs",
+  "level": 19,
+  "price": 86,
+  "xp": 19
+ },
+ {
+  "id": "tarta",
+  "name": "Tartă cu zmeură",
+  "kind": "produs",
+  "level": 21,
+  "price": 86,
+  "xp": 19
+ },
+ {
+  "id": "pl_cirese",
+  "name": "Plăcintă cu cireșe",
+  "kind": "produs",
+  "level": 25,
+  "price": 104,
+  "xp": 25
+ },
+ {
+  "id": "ulei",
+  "name": "Ulei presat",
+  "kind": "produs",
+  "level": 13,
+  "price": 17,
+  "xp": 6
+ },
+ {
+  "id": "suc_mere",
+  "name": "Suc de mere",
+  "kind": "produs",
+  "level": 13,
+  "price": 64,
+  "xp": 15
+ },
+ {
+  "id": "suc_morcov",
+  "name": "Suc de morcovi",
+  "kind": "produs",
+  "level": 14,
+  "price": 33,
+  "xp": 10
+ },
+ {
+  "id": "suc_cirese",
+  "name": "Suc de cireșe",
+  "kind": "produs",
+  "level": 25,
+  "price": 76,
+  "xp": 18
+ },
+ {
+  "id": "suc_rosii",
+  "name": "Suc de roșii",
+  "kind": "produs",
+  "level": 27,
+  "price": 55,
+  "xp": 17
+ },
+ {
+  "id": "fular",
+  "name": "Fular de lână",
+  "kind": "produs",
+  "level": 15,
+  "price": 70,
+  "xp": 18
+ },
+ {
+  "id": "pulover",
+  "name": "Pulover cu romburi",
+  "kind": "produs",
+  "level": 16,
+  "price": 110,
+  "xp": 27
+ },
+ {
+  "id": "caciula",
+  "name": "Căciulă mov",
+  "kind": "produs",
+  "level": 18,
+  "price": 78,
+  "xp": 20
+ },
+ {
+  "id": "covor",
+  "name": "Covor vărgat",
+  "kind": "produs",
+  "level": 24,
+  "price": 147,
+  "xp": 36
+ },
+ {
+  "id": "gem_zmeura",
+  "name": "Gem de zmeură",
+  "kind": "produs",
+  "level": 17,
+  "price": 81,
+  "xp": 18
+ },
+ {
+  "id": "dulc_dovleac",
+  "name": "Dulceață de dovleac",
+  "kind": "produs",
+  "level": 19,
+  "price": 51,
+  "xp": 15
+ },
+ {
+  "id": "dulc_cirese",
+  "name": "Dulceață de cireșe",
+  "kind": "produs",
+  "level": 24,
+  "price": 100,
+  "xp": 23
+ },
+ {
+  "id": "gem_capsuni",
+  "name": "Gem de căpșuni",
+  "kind": "produs",
+  "level": 32,
+  "price": 86,
+  "xp": 23
+ },
+ {
+  "id": "tort_morcov",
+  "name": "Tort de morcovi",
+  "kind": "produs",
+  "level": 20,
+  "price": 78,
+  "xp": 18
+ },
+ {
+  "id": "papanasi",
+  "name": "Papanași",
+  "kind": "produs",
+  "level": 21,
+  "price": 250,
+  "xp": 28
+ },
+ {
+  "id": "cozonac",
+  "name": "Cozonac",
+  "kind": "produs",
+  "level": 23,
+  "price": 71,
+  "xp": 18
+ },
+ {
+  "id": "tort_levantica",
+  "name": "Tort cu levănțică",
+  "kind": "produs",
+  "level": 25,
+  "price": 86,
+  "xp": 18
+ },
+ {
+  "id": "inghetata",
+  "name": "Înghețată de capră",
+  "kind": "produs",
+  "level": 30,
+  "price": 142,
+  "xp": 30
+ },
+ {
+  "id": "tort_capsuni",
+  "name": "Tort cu căpșuni",
+  "kind": "produs",
+  "level": 33,
+  "price": 132,
+  "xp": 30
+ },
+ {
+  "id": "tort_nunta",
+  "name": "Tort de nuntă",
+  "kind": "produs",
+  "level": 43,
+  "price": 210,
+  "xp": 44
+ },
+ {
+  "id": "supa_dovleac",
+  "name": "Supă de dovleac",
+  "kind": "produs",
+  "level": 22,
+  "price": 49,
+  "xp": 12
+ },
+ {
+  "id": "ciorba",
+  "name": "Ciorbă de cartofi",
+  "kind": "produs",
+  "level": 22,
+  "price": 54,
+  "xp": 14
+ },
+ {
+  "id": "bulz",
+  "name": "Bulz",
+  "kind": "produs",
+  "level": 23,
+  "price": 116,
+  "xp": 15
+ },
+ {
+  "id": "bors",
+  "name": "Borș de sfeclă",
+  "kind": "produs",
+  "level": 24,
+  "price": 56,
+  "xp": 15
+ },
+ {
+  "id": "tocanita",
+  "name": "Tocăniță",
+  "kind": "produs",
+  "level": 25,
+  "price": 72,
+  "xp": 20
+ },
+ {
+  "id": "zacusca",
+  "name": "Zacuscă",
+  "kind": "produs",
+  "level": 28,
+  "price": 93,
+  "xp": 27
+ },
+ {
+  "id": "ciorba_peste",
+  "name": "Ciorbă de pește",
+  "kind": "produs",
+  "level": 30,
+  "price": 120,
+  "xp": 26
+ },
+ {
+  "id": "saramura",
+  "name": "Saramură de păstrăv",
+  "kind": "produs",
+  "level": 39,
+  "price": 177,
+  "xp": 37
+ },
+ {
+  "id": "ling_argint",
+  "name": "Lingou de argint",
+  "kind": "produs",
+  "level": 24,
+  "price": 117,
+  "xp": 19
+ },
+ {
+  "id": "ling_aur",
+  "name": "Lingou de aur",
+  "kind": "produs",
+  "level": 26,
+  "price": 166,
+  "xp": 23
+ },
+ {
+  "id": "ling_platina",
+  "name": "Lingou de platină",
+  "kind": "produs",
+  "level": 29,
+  "price": 222,
+  "xp": 25
+ },
+ {
+  "id": "talanga",
+  "name": "Talangă",
+  "kind": "produs",
+  "level": 25,
+  "price": 181,
+  "xp": 21
+ },
+ {
+  "id": "saculet",
+  "name": "Săculeț parfumat",
+  "kind": "produs",
+  "level": 27,
+  "price": 62,
+  "xp": 17
+ },
+ {
+  "id": "papusa",
+  "name": "Păpușă de paie",
+  "kind": "produs",
+  "level": 28,
+  "price": 43,
+  "xp": 12
+ },
+ {
+  "id": "ie",
+  "name": "Ie brodată",
+  "kind": "produs",
+  "level": 30,
+  "price": 318,
+  "xp": 41
+ },
+ {
+  "id": "sapun",
+  "name": "Săpun de capră",
+  "kind": "produs",
+  "level": 31,
+  "price": 94,
+  "xp": 22
+ },
+ {
+  "id": "coronita",
+  "name": "Cunună de sărbătoare",
+  "kind": "produs",
+  "level": 34,
+  "price": 169,
+  "xp": 20
+ },
+ {
+  "id": "costum",
+  "name": "Costum de horă",
+  "kind": "produs",
+  "level": 45,
+  "price": 627,
+  "xp": 57
+ },
+ {
+  "id": "colac",
+  "name": "Colac împletit",
+  "kind": "produs",
+  "level": 10,
+  "price": 39,
+  "xp": 10
+ },
+ {
+  "id": "lipie",
+  "name": "Lipie cu roșii",
+  "kind": "produs",
+  "level": 26,
+  "price": 88,
+  "xp": 16
+ },
+ {
+  "id": "tigla",
+  "name": "Țiglă",
+  "kind": "material",
+  "level": 1,
+  "price": 60,
+  "xp": 0
+ },
+ {
+  "id": "caramida",
+  "name": "Cărămidă",
+  "kind": "material",
+  "level": 1,
+  "price": 60,
+  "xp": 0
+ },
+ {
+  "id": "sfoara",
+  "name": "Sfoară",
+  "kind": "material",
+  "level": 1,
+  "price": 60,
+  "xp": 0
+ },
+ {
+  "id": "scandura",
+  "name": "Scândură",
+  "kind": "material",
+  "level": 1,
+  "price": 60,
+  "xp": 0
+ },
+ {
+  "id": "balama",
+  "name": "Balama",
+  "kind": "material",
+  "level": 1,
+  "price": 60,
+  "xp": 0
+ },
+ {
+  "id": "vopsea",
+  "name": "Vopsea",
+  "kind": "material",
+  "level": 1,
+  "price": 60,
+  "xp": 0
+ },
+ {
+  "id": "hrisov",
+  "name": "Hrisov",
+  "kind": "material",
+  "level": 1,
+  "price": 80,
+  "xp": 0
+ },
+ {
+  "id": "tarus",
+  "name": "Țăruș",
+  "kind": "material",
+  "level": 1,
+  "price": 80,
+  "xp": 0
+ },
+ {
+  "id": "franghie",
+  "name": "Frânghie",
+  "kind": "material",
+  "level": 1,
+  "price": 80,
+  "xp": 0
+ },
+ {
+  "id": "topor",
+  "name": "Topor",
+  "kind": "unealta",
+  "level": 1,
+  "price": 30,
+  "xp": 0
+ },
+ {
+  "id": "ferastrau",
+  "name": "Ferăstrău",
+  "kind": "unealta",
+  "level": 1,
+  "price": 30,
+  "xp": 0
+ },
+ {
+  "id": "tarnacop",
+  "name": "Târnăcop",
+  "kind": "unealta",
+  "level": 1,
+  "price": 40,
+  "xp": 0
+ },
+ {
+  "id": "galeata",
+  "name": "Găleată",
+  "kind": "unealta",
+  "level": 1,
+  "price": 45,
+  "xp": 0
+ },
+ {
+  "id": "lopata",
+  "name": "Lopată",
+  "kind": "unealta",
+  "level": 1,
+  "price": 30,
+  "xp": 0
+ },
+ {
+  "id": "dinamita",
+  "name": "Dinamită",
+  "kind": "unealta",
+  "level": 1,
+  "price": 60,
+  "xp": 0
+ },
+ {
+  "id": "butoi",
+  "name": "Butoi cu praf",
+  "kind": "unealta",
+  "level": 1,
+  "price": 110,
+  "xp": 0
+ },
+ {
+  "id": "momeala",
+  "name": "Momeală",
+  "kind": "unealta",
+  "level": 1,
+  "price": 12,
+  "xp": 0
+ }
+]

@@ -150,7 +150,7 @@ def setup(spp=48):
         l = bpy.data.lights.new('s', 'SUN'); l.energy = e; l.color = col; l.angle = ang
         o = bpy.data.objects.new('s', l); o.rotation_euler = rot; sc.collection.objects.link(o); return o
     # soare cald din stânga-sus a ecranului, umplere rece din dreapta
-    sun(3.3, (1, .86, .66), .16, (math.radians(46), 0, math.radians(-8)))
+    sun(3.9, (1, .87, .68), .16, (math.radians(46), 0, math.radians(-8)))
     sun(.5, (.7, .8, 1), 1.2, (math.radians(55), 0, math.radians(100)))
     cd = bpy.data.cameras.new('c'); cd.type = 'ORTHO'; c = bpy.data.objects.new('c', cd); sc.collection.objects.link(c); sc.camera = c
     # camera privește de pe diagonala (+x,+y): x crește spre dreapta-jos, y spre stânga-jos

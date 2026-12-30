@@ -1,0 +1,35 @@
+[
+ {
+  "id": "pom_mar",
+  "name": "Măr bătrânesc",
+  "item": "mar",
+  "level": 13,
+  "seconds": 32400,
+  "cost": 140,
+  "fruits": 3,
+  "harvests": 5,
+  "xp": 8
+ },
+ {
+  "id": "tufa_zmeura",
+  "name": "Tufă de zmeură",
+  "item": "zmeura",
+  "level": 17,
+  "seconds": 25200,
+  "cost": 180,
+  "fruits": 3,
+  "harvests": 5,
+  "xp": 7
+ },
+ {
+  "id": "pom_cires",
+  "name": "Cireș",
+  "item": "cireasa",
+  "level": 24,
+  "seconds": 50400,
+  "cost": 320,
+  "fruits": 3,
+  "harvests": 6,
+  "xp": 10
+ }
+]

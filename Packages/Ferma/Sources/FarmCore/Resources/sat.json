@@ -1,0 +1,100 @@
+{
+ "services": [
+  {
+   "id": "bacanie",
+   "name": "Băcănie",
+   "level": 34,
+   "coins": 9000,
+   "seconds": 2400,
+   "goods": [
+    "paine",
+    "unt",
+    "ulei",
+    "zahar_alb",
+    "branza",
+    "suc_mere"
+   ],
+   "seats": 3
+  },
+  {
+   "id": "ceainarie",
+   "name": "Ceainărie",
+   "level": 35,
+   "coins": 14000,
+   "seconds": 3600,
+   "goods": [
+    "sirop",
+    "covrigi",
+    "tarta",
+    "gem_zmeura",
+    "cozonac",
+    "pl_mere"
+   ],
+   "seats": 3
+  },
+  {
+   "id": "pensiune",
+   "name": "Pensiune",
+   "level": 37,
+   "coins": 21000,
+   "seconds": 10800,
+   "goods": [
+    "clatite",
+    "jumari",
+    "ciorba",
+    "bulz",
+    "pulover",
+    "sapun"
+   ],
+   "seats": 3
+  },
+  {
+   "id": "teatru",
+   "name": "Teatru de păpuși",
+   "level": 41,
+   "coins": 30000,
+   "seconds": 7200,
+   "goods": [
+    "pop_simplu",
+    "pop_caramel",
+    "papusa",
+    "inghetata",
+    "suc_cirese",
+    "coronita"
+   ],
+   "seats": 4
+  }
+ ],
+ "people": [
+  {
+   "id": "ruja",
+   "name": "Mătușa Ruja"
+  },
+  {
+   "id": "toader",
+   "name": "Badea Toader"
+  },
+  {
+   "id": "lica",
+   "name": "Lică pescarul"
+  },
+  {
+   "id": "anca",
+   "name": "Anca de la gară"
+  },
+  {
+   "id": "miron",
+   "name": "Nea Miron"
+  },
+  {
+   "id": "sora",
+   "name": "Sora Ilinca"
+  }
+ ],
+ "villages": [
+  "Valea Ghindei",
+  "Dealu Mare",
+  "Izvoru Rece",
+  "Poiana Lungă"
+ ]
+}

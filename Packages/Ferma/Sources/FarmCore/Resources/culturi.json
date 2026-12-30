@@ -1,0 +1,68 @@
+[
+ {
+  "item": "grau",
+  "level": 1,
+  "seconds": 120,
+  "xp": 1
+ },
+ {
+  "item": "porumb",
+  "level": 2,
+  "seconds": 360,
+  "xp": 1
+ },
+ {
+  "item": "morcov",
+  "level": 4,
+  "seconds": 720,
+  "xp": 2
+ },
+ {
+  "item": "floarea",
+  "level": 5,
+  "seconds": 1200,
+  "xp": 2
+ },
+ {
+  "item": "sfecla",
+  "level": 7,
+  "seconds": 2100,
+  "xp": 3
+ },
+ {
+  "item": "levantica",
+  "level": 12,
+  "seconds": 6000,
+  "xp": 4
+ },
+ {
+  "item": "dovleac",
+  "level": 15,
+  "seconds": 9000,
+  "xp": 6
+ },
+ {
+  "item": "cartof",
+  "level": 18,
+  "seconds": 12000,
+  "xp": 6
+ },
+ {
+  "item": "ardei",
+  "level": 22,
+  "seconds": 15600,
+  "xp": 8
+ },
+ {
+  "item": "rosie",
+  "level": 26,
+  "seconds": 19800,
+  "xp": 9
+ },
+ {
+  "item": "capsuna",
+  "level": 31,
+  "seconds": 25200,
+  "xp": 10
+ }
+]

@@ -1,0 +1,67 @@
+[
+ {
+  "id": "gaina",
+  "name": "Găină",
+  "level": 1,
+  "product": "ou",
+  "seconds": 1200,
+  "capacity": 6,
+  "cost": 12,
+  "feed": "hrana_gaini",
+  "xp": 3,
+  "w": 3,
+  "h": 3
+ },
+ {
+  "id": "vaca",
+  "name": "Vacă",
+  "level": 6,
+  "product": "lapte",
+  "seconds": 3300,
+  "capacity": 4,
+  "cost": 70,
+  "feed": "hrana_vaci",
+  "xp": 5,
+  "w": 4,
+  "h": 3
+ },
+ {
+  "id": "porc",
+  "name": "Porc",
+  "level": 10,
+  "product": "sunca",
+  "seconds": 12600,
+  "capacity": 4,
+  "cost": 160,
+  "feed": "hrana_porci",
+  "xp": 10,
+  "w": 4,
+  "h": 3
+ },
+ {
+  "id": "oaie",
+  "name": "Oaie",
+  "level": 15,
+  "product": "lana",
+  "seconds": 18000,
+  "capacity": 4,
+  "cost": 260,
+  "feed": "hrana_oi",
+  "xp": 13,
+  "w": 4,
+  "h": 3
+ },
+ {
+  "id": "capra",
+  "name": "Capră",
+  "level": 28,
+  "product": "lapte_capra",
+  "seconds": 25200,
+  "capacity": 4,
+  "cost": 480,
+  "feed": "hrana_capre",
+  "xp": 15,
+  "w": 4,
+  "h": 3
+ }
+]

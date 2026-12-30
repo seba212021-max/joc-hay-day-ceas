@@ -1,1 +1,66 @@
-{}
+{
+ "startCoins": 60,
+ "startGems": 12,
+ "storage": 50,
+ "storageStep": 25,
+ "seedPriceFactor": 4,
+ "topFactor": 3.6,
+ "siloMaterials": [
+  "tigla",
+  "caramida",
+  "sfoara"
+ ],
+ "barnMaterials": [
+  "scandura",
+  "balama",
+  "vopsea"
+ ],
+ "landMaterials": [
+  "hrisov",
+  "tarus",
+  "franghie"
+ ],
+ "dropHarvest": 0.035,
+ "dropAnimal": 0.06,
+ "dropTruck": 0.16,
+ "dropBoat": 0.6,
+ "gemSeconds": 240,
+ "masteryHours": [
+  12,
+  60,
+  200
+ ],
+ "tutorialSpeed": 0.1,
+ "adSeconds": 1800,
+ "newspaperSeconds": 240,
+ "visitorSeconds": 540,
+ "boatSeconds": 57600,
+ "boatRest": 10800,
+ "helperRest": 7200,
+ "chestSeconds": 10800,
+ "startItems": {
+  "grau": 4,
+  "porumb": 4,
+  "hrana_gaini": 6,
+  "topor": 2
+ },
+ "features": {
+  "camion": 4,
+  "taraba": 6,
+  "ziar": 6,
+  "vizitatori": 5,
+  "roata": 5,
+  "cufere": 6,
+  "extindere": 6,
+  "realizari": 3,
+  "editare": 3,
+  "decoratiuni": 8,
+  "prietenos": 10,
+  "ajutor": 14,
+  "barca": 16,
+  "intrecere": 19,
+  "mina": 23,
+  "pescuit": 27,
+  "oras": 34
+ }
+}

@@ -1,0 +1,917 @@
+[
+ {
+  "item": "hrana_gaini",
+  "building": "moara",
+  "level": 2,
+  "seconds": 240,
+  "needs": {
+   "grau": 1,
+   "porumb": 1
+  },
+  "count": 3,
+  "xp": 1
+ },
+ {
+  "item": "hrana_vaci",
+  "building": "moara",
+  "level": 6,
+  "seconds": 540,
+  "needs": {
+   "porumb": 2,
+   "floarea": 1
+  },
+  "count": 3,
+  "xp": 1
+ },
+ {
+  "item": "hrana_porci",
+  "building": "moara",
+  "level": 10,
+  "seconds": 900,
+  "needs": {
+   "morcov": 2,
+   "porumb": 1
+  },
+  "count": 3,
+  "xp": 1
+ },
+ {
+  "item": "hrana_oi",
+  "building": "moara",
+  "level": 15,
+  "seconds": 1320,
+  "needs": {
+   "grau": 3,
+   "sfecla": 1
+  },
+  "count": 3,
+  "xp": 1
+ },
+ {
+  "item": "hrana_capre",
+  "building": "moara",
+  "level": 28,
+  "seconds": 1800,
+  "needs": {
+   "morcov": 2,
+   "grau": 1,
+   "cartof": 1
+  },
+  "count": 3,
+  "xp": 1
+ },
+ {
+  "item": "paine",
+  "building": "cuptor",
+  "level": 1,
+  "seconds": 300,
+  "needs": {
+   "grau": 3
+  },
+  "count": 1,
+  "xp": 3
+ },
+ {
+  "item": "turta",
+  "building": "cuptor",
+  "level": 5,
+  "seconds": 1200,
+  "needs": {
+   "porumb": 2,
+   "ou": 1
+  },
+  "count": 1,
+  "xp": 5
+ },
+ {
+  "item": "covrigi",
+  "building": "cuptor",
+  "level": 8,
+  "seconds": 1500,
+  "needs": {
+   "grau": 2,
+   "floarea": 1
+  },
+  "count": 1,
+  "xp": 5
+ },
+ {
+  "item": "colac",
+  "building": "cuptor",
+  "level": 10,
+  "seconds": 3300,
+  "needs": {
+   "grau": 3,
+   "ou": 2,
+   "zahar_brun": 1
+  },
+  "count": 1,
+  "xp": 10
+ },
+ {
+  "item": "paine_cartofi",
+  "building": "cuptor",
+  "level": 18,
+  "seconds": 3000,
+  "needs": {
+   "grau": 2,
+   "cartof": 2
+  },
+  "count": 1,
+  "xp": 11
+ },
+ {
+  "item": "lipie",
+  "building": "cuptor",
+  "level": 26,
+  "seconds": 4800,
+  "needs": {
+   "grau": 2,
+   "rosie": 1,
+   "branza": 1
+  },
+  "count": 1,
+  "xp": 16
+ },
+ {
+  "item": "smantana",
+  "building": "laptarie",
+  "level": 6,
+  "seconds": 900,
+  "needs": {
+   "lapte": 1
+  },
+  "count": 1,
+  "xp": 5
+ },
+ {
+  "item": "unt",
+  "building": "laptarie",
+  "level": 9,
+  "seconds": 1800,
+  "needs": {
+   "lapte": 2
+  },
+  "count": 1,
+  "xp": 8
+ },
+ {
+  "item": "branza",
+  "building": "laptarie",
+  "level": 11,
+  "seconds": 3600,
+  "needs": {
+   "lapte": 3
+  },
+  "count": 1,
+  "xp": 12
+ },
+ {
+  "item": "telemea",
+  "building": "laptarie",
+  "level": 28,
+  "seconds": 7200,
+  "needs": {
+   "lapte_capra": 3
+  },
+  "count": 1,
+  "xp": 27
+ },
+ {
+  "item": "branza_iute",
+  "building": "laptarie",
+  "level": 29,
+  "seconds": 9000,
+  "needs": {
+   "lapte_capra": 2,
+   "ardei": 1
+  },
+  "count": 1,
+  "xp": 25
+ },
+ {
+  "item": "iaurt",
+  "building": "laptarie",
+  "level": 31,
+  "seconds": 5400,
+  "needs": {
+   "lapte": 2,
+   "capsuna": 2
+  },
+  "count": 1,
+  "xp": 19
+ },
+ {
+  "item": "zahar_brun",
+  "building": "zaharie",
+  "level": 7,
+  "seconds": 1080,
+  "needs": {
+   "sfecla": 1
+  },
+  "count": 1,
+  "xp": 4
+ },
+ {
+  "item": "zahar_alb",
+  "building": "zaharie",
+  "level": 13,
+  "seconds": 2400,
+  "needs": {
+   "sfecla": 2
+  },
+  "count": 1,
+  "xp": 7
+ },
+ {
+  "item": "sirop",
+  "building": "zaharie",
+  "level": 14,
+  "seconds": 3600,
+  "needs": {
+   "levantica": 2,
+   "zahar_brun": 1
+  },
+  "count": 1,
+  "xp": 10
+ },
+ {
+  "item": "pop_simplu",
+  "building": "floricele",
+  "level": 8,
+  "seconds": 1200,
+  "needs": {
+   "porumb": 2
+  },
+  "count": 1,
+  "xp": 4
+ },
+ {
+  "item": "seminte",
+  "building": "floricele",
+  "level": 9,
+  "seconds": 1200,
+  "needs": {
+   "floarea": 3
+  },
+  "count": 1,
+  "xp": 6
+ },
+ {
+  "item": "pop_unt",
+  "building": "floricele",
+  "level": 11,
+  "seconds": 2700,
+  "needs": {
+   "porumb": 2,
+   "unt": 1
+  },
+  "count": 1,
+  "xp": 9
+ },
+ {
+  "item": "pop_caramel",
+  "building": "floricele",
+  "level": 14,
+  "seconds": 3600,
+  "needs": {
+   "porumb": 2,
+   "zahar_brun": 1
+  },
+  "count": 1,
+  "xp": 7
+ },
+ {
+  "item": "pop_iute",
+  "building": "floricele",
+  "level": 23,
+  "seconds": 3600,
+  "needs": {
+   "porumb": 2,
+   "ardei": 1
+  },
+  "count": 1,
+  "xp": 9
+ },
+ {
+  "item": "clatite",
+  "building": "gratar",
+  "level": 9,
+  "seconds": 1800,
+  "needs": {
+   "ou": 2,
+   "lapte": 1,
+   "grau": 1
+  },
+  "count": 1,
+  "xp": 9
+ },
+ {
+  "item": "jumari",
+  "building": "gratar",
+  "level": 10,
+  "seconds": 2700,
+  "needs": {
+   "ou": 3,
+   "sunca": 1
+  },
+  "count": 1,
+  "xp": 13
+ },
+ {
+  "item": "cartofi_copti",
+  "building": "gratar",
+  "level": 19,
+  "seconds": 3000,
+  "needs": {
+   "cartof": 3,
+   "unt": 1
+  },
+  "count": 1,
+  "xp": 16
+ },
+ {
+  "item": "frigarui",
+  "building": "gratar",
+  "level": 26,
+  "seconds": 5400,
+  "needs": {
+   "sunca": 2,
+   "ardei": 1,
+   "rosie": 1
+  },
+  "count": 1,
+  "xp": 23
+ },
+ {
+  "item": "pastrav",
+  "building": "gratar",
+  "level": 27,
+  "seconds": 4200,
+  "needs": {
+   "peste": 2,
+   "unt": 1
+  },
+  "count": 1,
+  "xp": 21
+ },
+ {
+  "item": "pl_morcov",
+  "building": "placintarie",
+  "level": 12,
+  "seconds": 3600,
+  "needs": {
+   "morcov": 3,
+   "grau": 2,
+   "ou": 1
+  },
+  "count": 1,
+  "xp": 10
+ },
+ {
+  "item": "pl_dovleac",
+  "building": "placintarie",
+  "level": 15,
+  "seconds": 6000,
+  "needs": {
+   "dovleac": 2,
+   "grau": 2,
+   "zahar_brun": 1
+  },
+  "count": 1,
+  "xp": 14
+ },
+ {
+  "item": "pl_mere",
+  "building": "placintarie",
+  "level": 16,
+  "seconds": 6600,
+  "needs": {
+   "mar": 3,
+   "grau": 2,
+   "unt": 1
+  },
+  "count": 1,
+  "xp": 22
+ },
+ {
+  "item": "pl_branza",
+  "building": "placintarie",
+  "level": 17,
+  "seconds": 5700,
+  "needs": {
+   "branza": 2,
+   "grau": 2,
+   "ou": 1
+  },
+  "count": 1,
+  "xp": 19
+ },
+ {
+  "item": "pl_sunca",
+  "building": "placintarie",
+  "level": 19,
+  "seconds": 6600,
+  "needs": {
+   "sunca": 2,
+   "grau": 2,
+   "smantana": 1
+  },
+  "count": 1,
+  "xp": 19
+ },
+ {
+  "item": "tarta",
+  "building": "placintarie",
+  "level": 21,
+  "seconds": 7200,
+  "needs": {
+   "zmeura": 3,
+   "grau": 2,
+   "smantana": 1
+  },
+  "count": 1,
+  "xp": 19
+ },
+ {
+  "item": "pl_cirese",
+  "building": "placintarie",
+  "level": 25,
+  "seconds": 8400,
+  "needs": {
+   "cireasa": 3,
+   "grau": 2,
+   "zahar_alb": 1
+  },
+  "count": 1,
+  "xp": 25
+ },
+ {
+  "item": "ulei",
+  "building": "presa",
+  "level": 13,
+  "seconds": 1800,
+  "needs": {
+   "floarea": 3
+  },
+  "count": 1,
+  "xp": 6
+ },
+ {
+  "item": "suc_mere",
+  "building": "presa",
+  "level": 13,
+  "seconds": 2400,
+  "needs": {
+   "mar": 3
+  },
+  "count": 1,
+  "xp": 15
+ },
+ {
+  "item": "suc_morcov",
+  "building": "presa",
+  "level": 14,
+  "seconds": 2400,
+  "needs": {
+   "morcov": 3,
+   "mar": 1
+  },
+  "count": 1,
+  "xp": 10
+ },
+ {
+  "item": "suc_cirese",
+  "building": "presa",
+  "level": 25,
+  "seconds": 3600,
+  "needs": {
+   "cireasa": 3
+  },
+  "count": 1,
+  "xp": 18
+ },
+ {
+  "item": "suc_rosii",
+  "building": "presa",
+  "level": 27,
+  "seconds": 3600,
+  "needs": {
+   "rosie": 3
+  },
+  "count": 1,
+  "xp": 17
+ },
+ {
+  "item": "fular",
+  "building": "razboi",
+  "level": 15,
+  "seconds": 5400,
+  "needs": {
+   "lana": 2
+  },
+  "count": 1,
+  "xp": 18
+ },
+ {
+  "item": "pulover",
+  "building": "razboi",
+  "level": 16,
+  "seconds": 9000,
+  "needs": {
+   "lana": 3,
+   "levantica": 1
+  },
+  "count": 1,
+  "xp": 27
+ },
+ {
+  "item": "caciula",
+  "building": "razboi",
+  "level": 18,
+  "seconds": 5700,
+  "needs": {
+   "lana": 2,
+   "levantica": 1
+  },
+  "count": 1,
+  "xp": 20
+ },
+ {
+  "item": "covor",
+  "building": "razboi",
+  "level": 24,
+  "seconds": 14400,
+  "needs": {
+   "lana": 4,
+   "sfecla": 2
+  },
+  "count": 1,
+  "xp": 36
+ },
+ {
+  "item": "gem_zmeura",
+  "building": "cazan",
+  "level": 17,
+  "seconds": 5400,
+  "needs": {
+   "zmeura": 3,
+   "zahar_alb": 1
+  },
+  "count": 1,
+  "xp": 18
+ },
+ {
+  "item": "dulc_dovleac",
+  "building": "cazan",
+  "level": 19,
+  "seconds": 6000,
+  "needs": {
+   "dovleac": 2,
+   "zahar_alb": 1
+  },
+  "count": 1,
+  "xp": 15
+ },
+ {
+  "item": "dulc_cirese",
+  "building": "cazan",
+  "level": 24,
+  "seconds": 7200,
+  "needs": {
+   "cireasa": 3,
+   "zahar_alb": 1
+  },
+  "count": 1,
+  "xp": 23
+ },
+ {
+  "item": "gem_capsuni",
+  "building": "cazan",
+  "level": 32,
+  "seconds": 7200,
+  "needs": {
+   "capsuna": 3,
+   "zahar_alb": 1
+  },
+  "count": 1,
+  "xp": 23
+ },
+ {
+  "item": "tort_morcov",
+  "building": "cofetarie",
+  "level": 20,
+  "seconds": 7200,
+  "needs": {
+   "morcov": 3,
+   "ou": 2,
+   "zahar_alb": 1,
+   "smantana": 1
+  },
+  "count": 1,
+  "xp": 18
+ },
+ {
+  "item": "papanasi",
+  "building": "cofetarie",
+  "level": 21,
+  "seconds": 7200,
+  "needs": {
+   "branza": 2,
+   "smantana": 1,
+   "gem_zmeura": 1
+  },
+  "count": 1,
+  "xp": 28
+ },
+ {
+  "item": "cozonac",
+  "building": "cofetarie",
+  "level": 23,
+  "seconds": 10800,
+  "needs": {
+   "grau": 3,
+   "ou": 2,
+   "lapte": 1,
+   "zahar_alb": 1
+  },
+  "count": 1,
+  "xp": 18
+ },
+ {
+  "item": "tort_levantica",
+  "building": "cofetarie",
+  "level": 25,
+  "seconds": 9600,
+  "needs": {
+   "levantica": 2,
+   "unt": 1,
+   "ou": 2
+  },
+  "count": 1,
+  "xp": 18
+ },
+ {
+  "item": "inghetata",
+  "building": "cofetarie",
+  "level": 30,
+  "seconds": 7200,
+  "needs": {
+   "lapte_capra": 2,
+   "zmeura": 2,
+   "zahar_alb": 1
+  },
+  "count": 1,
+  "xp": 30
+ },
+ {
+  "item": "tort_capsuni",
+  "building": "cofetarie",
+  "level": 33,
+  "seconds": 10800,
+  "needs": {
+   "capsuna": 3,
+   "smantana": 2,
+   "zahar_alb": 1
+  },
+  "count": 1,
+  "xp": 30
+ },
+ {
+  "item": "tort_nunta",
+  "building": "cofetarie",
+  "level": 43,
+  "seconds": 21600,
+  "needs": {
+   "zmeura": 3,
+   "capsuna": 3,
+   "smantana": 2,
+   "sirop": 1
+  },
+  "count": 1,
+  "xp": 44
+ },
+ {
+  "item": "supa_dovleac",
+  "building": "bucatarie",
+  "level": 22,
+  "seconds": 3600,
+  "needs": {
+   "dovleac": 2,
+   "smantana": 1
+  },
+  "count": 1,
+  "xp": 12
+ },
+ {
+  "item": "ciorba",
+  "building": "bucatarie",
+  "level": 22,
+  "seconds": 4200,
+  "needs": {
+   "cartof": 2,
+   "morcov": 1,
+   "smantana": 1
+  },
+  "count": 1,
+  "xp": 14
+ },
+ {
+  "item": "bulz",
+  "building": "bucatarie",
+  "level": 23,
+  "seconds": 3600,
+  "needs": {
+   "porumb": 3,
+   "branza": 1,
+   "unt": 1
+  },
+  "count": 1,
+  "xp": 15
+ },
+ {
+  "item": "bors",
+  "building": "bucatarie",
+  "level": 24,
+  "seconds": 4800,
+  "needs": {
+   "sfecla": 3,
+   "cartof": 1,
+   "smantana": 1
+  },
+  "count": 1,
+  "xp": 15
+ },
+ {
+  "item": "tocanita",
+  "building": "bucatarie",
+  "level": 25,
+  "seconds": 7200,
+  "needs": {
+   "cartof": 2,
+   "ardei": 1,
+   "sunca": 1
+  },
+  "count": 1,
+  "xp": 20
+ },
+ {
+  "item": "zacusca",
+  "building": "bucatarie",
+  "level": 28,
+  "seconds": 10800,
+  "needs": {
+   "ardei": 2,
+   "rosie": 2,
+   "ulei": 1
+  },
+  "count": 1,
+  "xp": 27
+ },
+ {
+  "item": "ciorba_peste",
+  "building": "bucatarie",
+  "level": 30,
+  "seconds": 6000,
+  "needs": {
+   "peste": 2,
+   "rosie": 1,
+   "ardei": 1
+  },
+  "count": 1,
+  "xp": 26
+ },
+ {
+  "item": "saramura",
+  "building": "bucatarie",
+  "level": 39,
+  "seconds": 7200,
+  "needs": {
+   "peste": 3,
+   "ardei": 1,
+   "rosie": 2
+  },
+  "count": 1,
+  "xp": 37
+ },
+ {
+  "item": "ling_argint",
+  "building": "topitorie",
+  "level": 24,
+  "seconds": 21600,
+  "needs": {
+   "min_argint": 3
+  },
+  "count": 1,
+  "xp": 19
+ },
+ {
+  "item": "ling_aur",
+  "building": "topitorie",
+  "level": 26,
+  "seconds": 32400,
+  "needs": {
+   "min_aur": 3
+  },
+  "count": 1,
+  "xp": 23
+ },
+ {
+  "item": "ling_platina",
+  "building": "topitorie",
+  "level": 29,
+  "seconds": 43200,
+  "needs": {
+   "min_platina": 3
+  },
+  "count": 1,
+  "xp": 25
+ },
+ {
+  "item": "talanga",
+  "building": "topitorie",
+  "level": 25,
+  "seconds": 7200,
+  "needs": {
+   "ling_argint": 1,
+   "lana": 1
+  },
+  "count": 1,
+  "xp": 21
+ },
+ {
+  "item": "saculet",
+  "building": "croitorie",
+  "level": 27,
+  "seconds": 5400,
+  "needs": {
+   "lana": 1,
+   "levantica": 3
+  },
+  "count": 1,
+  "xp": 17
+ },
+ {
+  "item": "papusa",
+  "building": "croitorie",
+  "level": 28,
+  "seconds": 3600,
+  "needs": {
+   "grau": 4,
+   "lana": 1
+  },
+  "count": 1,
+  "xp": 12
+ },
+ {
+  "item": "ie",
+  "building": "croitorie",
+  "level": 30,
+  "seconds": 14400,
+  "needs": {
+   "lana": 3,
+   "levantica": 2,
+   "ling_aur": 1
+  },
+  "count": 1,
+  "xp": 41
+ },
+ {
+  "item": "sapun",
+  "building": "croitorie",
+  "level": 31,
+  "seconds": 6000,
+  "needs": {
+   "lapte_capra": 2,
+   "levantica": 1
+  },
+  "count": 1,
+  "xp": 22
+ },
+ {
+  "item": "coronita",
+  "building": "croitorie",
+  "level": 34,
+  "seconds": 7200,
+  "needs": {
+   "floarea": 3,
+   "levantica": 1,
+   "ling_argint": 1
+  },
+  "count": 1,
+  "xp": 20
+ },
+ {
+  "item": "costum",
+  "building": "croitorie",
+  "level": 45,
+  "seconds": 21600,
+  "needs": {
+   "ie": 1,
+   "lana": 3,
+   "ling_argint": 1
+  },
+  "count": 1,
+  "xp": 57
+ }
+]

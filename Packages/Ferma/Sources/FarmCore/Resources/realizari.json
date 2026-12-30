@@ -1,0 +1,142 @@
+[
+ {
+  "id": "a_secer",
+  "name": "Mână iute",
+  "counter": "recoltat",
+  "goals": [
+   50,
+   600,
+   5000
+  ]
+ },
+ {
+  "id": "a_hrana",
+  "name": "Prieten cu animalele",
+  "counter": "colectat",
+  "goals": [
+   20,
+   300,
+   2500
+  ]
+ },
+ {
+  "id": "a_bucatar",
+  "name": "Hărnicie",
+  "counter": "produs",
+  "goals": [
+   15,
+   250,
+   2000
+  ]
+ },
+ {
+  "id": "a_camion",
+  "name": "La drum",
+  "counter": "livrat",
+  "goals": [
+   5,
+   80,
+   600
+  ]
+ },
+ {
+  "id": "a_taraba",
+  "name": "Negustor",
+  "counter": "vandut",
+  "goals": [
+   5,
+   100,
+   900
+  ]
+ },
+ {
+  "id": "a_vecin",
+  "name": "Vorbă bună",
+  "counter": "servit",
+  "goals": [
+   5,
+   60,
+   400
+  ]
+ },
+ {
+  "id": "a_barca",
+  "name": "Pânze sus",
+  "counter": "barci",
+  "goals": [
+   1,
+   15,
+   80
+  ]
+ },
+ {
+  "id": "a_teren",
+  "name": "Hotar larg",
+  "counter": "zone",
+  "goals": [
+   1,
+   5,
+   11
+  ]
+ },
+ {
+  "id": "a_mina",
+  "name": "Miner",
+  "counter": "minerit",
+  "goals": [
+   5,
+   60,
+   400
+  ]
+ },
+ {
+  "id": "a_peste",
+  "name": "Undiță",
+  "counter": "pescuit",
+  "goals": [
+   3,
+   40,
+   250
+  ]
+ },
+ {
+  "id": "a_sat",
+  "name": "Gazdă",
+  "counter": "oaspeti",
+  "goals": [
+   3,
+   50,
+   300
+  ]
+ },
+ {
+  "id": "a_curat",
+  "name": "Curățenie",
+  "counter": "curatat",
+  "goals": [
+   3,
+   30,
+   90
+  ]
+ },
+ {
+  "id": "a_bani",
+  "name": "Pungă plină",
+  "counter": "castigat",
+  "goals": [
+   500,
+   20000,
+   400000
+  ]
+ },
+ {
+  "id": "a_stele",
+  "name": "Meșter",
+  "counter": "stele",
+  "goals": [
+   1,
+   12,
+   40
+  ]
+ }
+]

@@ -1,0 +1,191 @@
+{
+ "decor": [
+  {
+   "id": "d_flori",
+   "name": "Strat de flori",
+   "level": 8,
+   "coins": 60,
+   "coupons": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_gard",
+   "name": "Gard de nuiele",
+   "level": 8,
+   "coins": 25,
+   "coupons": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_felinar",
+   "name": "Felinar",
+   "level": 9,
+   "coins": 140,
+   "coupons": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_banca",
+   "name": "Bancă pictată",
+   "level": 10,
+   "coins": 180,
+   "coupons": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_fantana",
+   "name": "Fântână cu cumpănă",
+   "level": 12,
+   "coins": 600,
+   "coupons": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_sperietoare",
+   "name": "Sperietoare",
+   "level": 11,
+   "coins": 0,
+   "coupons": 6,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_capita",
+   "name": "Căpiță de fân",
+   "level": 13,
+   "coins": 260,
+   "coupons": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_stupi",
+   "name": "Stupi vopsiți",
+   "level": 16,
+   "coins": 0,
+   "coupons": 12,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_troita",
+   "name": "Pridvor cu mușcate",
+   "level": 18,
+   "coins": 900,
+   "coupons": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_morisca",
+   "name": "Morișcă",
+   "level": 20,
+   "coins": 0,
+   "coupons": 18,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_iaz",
+   "name": "Iaz cu nuferi",
+   "level": 24,
+   "coins": 2400,
+   "coupons": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_foisor",
+   "name": "Foișor",
+   "level": 44,
+   "coins": 9000,
+   "coupons": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_ceas",
+   "name": "Ceas de flori",
+   "level": 46,
+   "coins": 0,
+   "coupons": 60,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_havuz",
+   "name": "Fântână arteziană",
+   "level": 47,
+   "coins": 16000,
+   "coupons": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_carusel",
+   "name": "Călușei",
+   "level": 48,
+   "coins": 0,
+   "coupons": 80,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_balon",
+   "name": "Balon cu aer cald",
+   "level": 49,
+   "coins": 30000,
+   "coupons": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "d_statuie",
+   "name": "Cocoșul de aur",
+   "level": 50,
+   "coins": 0,
+   "coupons": 90,
+   "w": 1,
+   "h": 1
+  }
+ ],
+ "pets": [
+  {
+   "id": "p_arici",
+   "name": "Ariciul Țepi",
+   "level": 10,
+   "coupons": 10,
+   "seconds": 21600,
+   "xp": 25
+  },
+  {
+   "id": "p_motan",
+   "name": "Motanul Ghindă",
+   "level": 15,
+   "coupons": 22,
+   "seconds": 28800,
+   "xp": 45
+  },
+  {
+   "id": "p_catel",
+   "name": "Cățelul Bujor",
+   "level": 22,
+   "coupons": 40,
+   "seconds": 36000,
+   "xp": 80
+  },
+  {
+   "id": "p_magar",
+   "name": "Măgărușul Pufi",
+   "level": 32,
+   "coupons": 70,
+   "seconds": 43200,
+   "xp": 140
+  }
+ ]
+}
