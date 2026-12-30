@@ -137,7 +137,7 @@ private struct ShopPanel: View {
     var body: some View {
         let c = Content.shared
         Board(title: "Magazin", close: session.close) { _ in
-            HStack(spacing: 0) { ForEach(Array(zip(0..., [("sol", "ou", "Câmp și țarcuri"), ("", "ui_hambar", "Clădiri"), ("", "mere", "Pomi"), ("", "d_flori", "Decor"), ("", "topor", "Unelte")])), id: \.0) { k, t in Knob(t.1, t.2, tab == k ? .galben : .crem, side: 38) { tab = k; session.buzz(.click) } } }
+            HStack(spacing: -3) { ForEach(Array(zip(0..., [("sol", "ou", "Câmp și țarcuri"), ("", "ui_hambar", "Clădiri"), ("", "mar", "Pomi"), ("", "d_flori", "Decor"), ("", "topor", "Unelte")])), id: \.0) { k, t in Knob(t.1, t.2, tab == k ? .galben : .crem, side: 36) { tab = k; session.buzz(.click) } } }
             switch tab {
             case 0: row("camp", "", "Brazdă nouă", 1, "grau"); ForEach(c.animalList, id: \.id) { row("tarc", $0.id, "Țarc: " + $0.name.lowercased(), $0.level, $0.id) }
             case 1: ForEach(c.buildingList, id: \.id) { row("cladire", $0.id, $0.name, $0.level, "c_" + $0.id) }
@@ -149,7 +149,7 @@ private struct ShopPanel: View {
     }
     private func row(_ kind: String, _ ref: String, _ name: String, _ level: Int, _ pic: String) -> some View {
         let f = session.farm, e = session.engine, n = e.count(kind, ref), top = e.limit(kind, ref), open = f.level >= level, coupons = kind == "decor" ? Content.shared.decor[ref]?.coupons ?? 0 : 0, price = coupons > 0 ? coupons : e.cost(kind, ref), rich = coupons > 0 ? f.coupons >= price : f.coins >= price
-        return Card { HStack(spacing: 5) { Pic(pic, 44).opacity(open ? 1 : 0.45); VStack(alignment: .leading, spacing: 1) { Note(name, 13); if open && kind != "decor" { Note("\(n) din \(top)", 11) } }; Spacer(minLength: 0)
+        return Card { HStack(spacing: 5) { Pic(pic, 44).opacity(open ? 1 : 0.45); VStack(alignment: .leading, spacing: 1) { Note(name, 13).lineLimit(2).minimumScaleFactor(0.75); if open && kind != "decor" { Note("\(n) din \(top)", 11) } }; Spacer(minLength: 0)
             if !open { VStack(spacing: 0) { Pic("ui_lacat", 20); Note("niv \(level)", 11) } } else if n >= top { Pic("ui_bifa", 26) } else { Plank("", icon: coupons > 0 ? "ui_cupon" : "ui_moneda", amount: price == 0 ? "gratis" : short(price), rich ? .verde : .gri) { if rich { session.plan(kind, ref) } else { session.say((coupons > 0 ? Refusal.coupons(price - f.coupons) : .coins(price - f.coins)).text); session.buzz(.failure, true) } } } } }
             .accessibilityElement(children: .contain).accessibilityLabel(name)
     }
@@ -323,7 +323,7 @@ private struct WheelPanel: View {
         ZStack(alignment: .top) {
             Timber()
             VStack(spacing: 2) {
-                HStack { Knob("ui_x", "Închide", .rosu, side: 36) { if !busy { session.close() } }; Ink("Roata norocului", 14); Spacer() }.padding(.leading, 14).padding(.top, 8)
+                HStack { Knob("ui_x", "Închide", .rosu, side: 36) { if !busy { session.close() } }; Ink("Roata", 15); Spacer() }.padding(.leading, 14).padding(.top, 8)
                 ZStack {
                     ZStack { ForEach(0..<8, id: \.self) { k in Slice(k: k).fill([Paint.berry, Paint.cream, Paint.gold, Paint.sky][k % 4]); Slice(k: k).stroke(Paint.ink, lineWidth: 1.2); VStack(spacing: -2) { Pic(face(p[k]).0, 24); Ink(short(face(p[k]).1), 10) }.offset(y: -48).rotationEffect(.degrees(Double(k) * 45)) }; Circle().strokeBorder(Paint.bark, lineWidth: 5); Circle().strokeBorder(Paint.ink, lineWidth: 1.2); Pic("b_galben", 30) }.frame(width: 148, height: 148).rotationEffect(.degrees(angle))
                     Pic("fx_indica", 24).offset(y: -76)

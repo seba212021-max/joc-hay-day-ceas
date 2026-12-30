@@ -50,7 +50,7 @@ struct Plank: View {
     init(_ text: String, icon: String? = nil, amount: String? = nil, _ tone: Tone = .verde, action: @escaping () -> Void) { self.text = text; self.icon = icon; self.amount = amount; self.tone = tone; self.action = action }
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 4) { if !text.isEmpty { Ink(text, 14).lineLimit(1).minimumScaleFactor(0.7) }; if let icon { Pic(icon, 20) }; if let amount { Ink(amount, 14).lineLimit(1) } }
+            HStack(spacing: 4) { if !text.isEmpty { Ink(text, 14).lineLimit(1).minimumScaleFactor(0.7) }; if let icon { Pic(icon, 20) }; if let amount { Ink(amount, 14).lineLimit(1).fixedSize() } }
                 .padding(.horizontal, 10).frame(minWidth: 52, minHeight: 36)
                 .background(RoundedRectangle(cornerRadius: 13).fill(tone.color)).overlay(RoundedRectangle(cornerRadius: 13).fill(LinearGradient(colors: [.white.opacity(0.45), .clear, .black.opacity(0.14)], startPoint: .top, endPoint: .bottom)))
                 .overlay(RoundedRectangle(cornerRadius: 13).strokeBorder(Paint.cream, lineWidth: 2).padding(1.5)).overlay(RoundedRectangle(cornerRadius: 13).strokeBorder(Paint.ink, lineWidth: 1.8)).padding(.vertical, 2).contentShape(Rectangle())

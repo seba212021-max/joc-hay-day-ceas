@@ -19,7 +19,8 @@ for s in $SCENE; do
   for k in 1 2; do lim 120 xcrun simctl launch --terminate-running-process "$W" $ID -scena "$s" >/dev/null && { ok=1; break; }; done
   sleep "${ASTEAPTA:-5}"
   for k in 1 2 3 4; do lim 60 xcrun simctl io "$W" screenshot "$OUT/$s.png" >/dev/null 2>&1 && [ "$(stat -f %z "$OUT/$s.png")" -gt 30000 ] && break; sleep 3; done
-  lim 30 xcrun simctl spawn "$W" launchctl list 2>/dev/null | grep -q "$ID" || { say "$s: aplicația nu mai rulează"; ok=0; }
+  viu=""; for k in 1 2 3; do viu=$(lim 30 xcrun simctl spawn "$W" launchctl list 2>/dev/null); case "$viu" in *"$ID"*) break;; esac; sleep 1; done   # fără „grep -q”: închide conducta și pare eroare
+  case "$viu" in *"$ID"*) true;; *) false;; esac || { say "$s: aplicația nu mai rulează"; ok=0; }
   [ $ok = 1 ] && say "$s" || { say "EROARE $s"; BAD=1; }
 done
 D=$(xcrun simctl get_app_container "$W" $ID data 2>/dev/null) && find "$D/Library/Application Support" "$D/tmp" -name '*.txt' -exec cp {} "$OUT/" \; 2>/dev/null
