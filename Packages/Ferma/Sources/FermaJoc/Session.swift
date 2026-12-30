@@ -6,10 +6,19 @@ import WatchKit
 /// O sesiune de joc: motorul, salvarea și legătura dintre scenă și ecran. Trăiește cât este deschis jocul și nu lasă nimic în urmă.
 @MainActor @Observable final class Session {
     private(set) var farm: Farm
-    var tray: [Tool] = [], held: Tool?, picked: Touch?, toast: String?, panel: Touch?
+    var tray: [Tool] = []
+    var held: Tool?
+    var picked: Touch?
+    var toast: String?
+    var panel: Touch?
     @ObservationIgnored private let engine: Engine
     @ObservationIgnored private let store: SaveStore
-    @ObservationIgnored private var dirty = false, saveTask: Task<Void, Never>?, clockTask: Task<Void, Never>?, toastTask: Task<Void, Never>?, lastTap = 0.0, spot = 0
+    @ObservationIgnored private var dirty = false
+    @ObservationIgnored private var saveTask: Task<Void, Never>?
+    @ObservationIgnored private var clockTask: Task<Void, Never>?
+    @ObservationIgnored private var toastTask: Task<Void, Never>?
+    @ObservationIgnored private var lastTap = 0.0
+    @ObservationIgnored private var spot = 0
     /// Scena ascultă evenimentele ca să arate animațiile.
     @ObservationIgnored var onEvents: (([FarmEvent]) -> Void)?
     @ObservationIgnored var onFocus: ((Spot) -> Void)?
@@ -50,7 +59,7 @@ import WatchKit
 
     func tap(_ gx: Double, _ gy: Double) {
         let t = farm.touch(gx, gy); held = nil; tray = farm.tray(for: t, now: now); picked = tray.isEmpty ? nil : t; panel = nil
-        if tray.isEmpty, t != .ground { panel = t; buzz(.click) } else if tray.count == 1 || !tray.isEmpty { buzz(.click) }
+        if tray.isEmpty, t != .ground { panel = t; buzz(.click) } else if !tray.isEmpty { buzz(.click) }
     }
     func dismiss() { tray = []; picked = nil; held = nil; panel = nil }
     /// Folosește unealta într-un punct al hărții; întoarce true dacă a făcut ceva.

@@ -11,8 +11,11 @@ public struct FermaRootView: View {
 
 private struct GameView: View {
     let size: CGSize, onExit: (() -> Void)?
-    @State private var session: Session, scene: FarmScene
-    @State private var crown = 0.0, notch = 0, down: Date?
+    @State private var session: Session
+    @State private var scene: FarmScene
+    @State private var crown = 0.0
+    @State private var notch = 0
+    @State private var down: Date?
     @FocusState private var focused: Bool
     @Environment(\.scenePhase) private var phase
     init(size: CGSize, onExit: (() -> Void)?) {

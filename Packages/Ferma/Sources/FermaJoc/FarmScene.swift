@@ -84,9 +84,9 @@ import SpriteKit
     }
     /// Punctele vin din SwiftUI: puncte de ecran, de la stânga-sus.
     func cell(_ p: CGPoint) -> (x: Double, y: Double) { let m = lens.map(p.x * 2, p.y * 2); return Iso.cell(m.x, m.y) }
-    func began(_ p: CGPoint) { lens.stop(); target = nil; grabbed = session.held != nil; finger = (p.x * 2, p.y * 2); path = lens.map(p.x * 2, p.y * 2); if grabbed { let c = cell(p); session.use(c.x, c.y) } }
+    func began(_ p: CGPoint) { lens.stop(); target = nil; grabbed = session.held != nil; finger = (Double(p.x) * 2, Double(p.y) * 2); path = lens.map(p.x * 2, p.y * 2); if grabbed { let c = cell(p); session.use(c.x, c.y) } }
     func moved(_ p: CGPoint) {
-        guard let f = finger else { began(p); return }; let q = (x: p.x * 2, y: p.y * 2); finger = q
+        guard let f = finger else { began(p); return }; let q = (x: Double(p.x) * 2, y: Double(p.y) * 2); finger = q
         if grabbed { sweep(q) } else { lens.drag(dx: q.x - f.x, dy: q.y - f.y) }
     }
     private func sweep(_ q: (x: Double, y: Double)) {
