@@ -54,7 +54,8 @@ struct AtlasTable {
         guard let n = ["i_" + id, "i_ui_" + id, "c_" + id, "fata_" + id, id, id + ".0", id + "_2"].first(where: { table.sprites[$0] != nil }), let r = table.sprites[n], r.count == 8 else { return nil }
         let k = Int(r[0]); if page?.k != k { guard table.pages.indices.contains(k), let c = AtlasTable.image(table.pages[k], "png")?.cgImage else { return nil }; page = (k, c) }
         guard let cut = page?.image.cropping(to: CGRect(x: r[1], y: r[2], width: r[3], height: r[4])) else { return nil }
-        let big = n.hasPrefix("t_") || n.hasPrefix("gara") || n == "tren", m = min(1, (big ? 330 : 120) / max(r[3], r[4]))   // satul le arată la mărime întreagă, w = max(1, Int(r[3] * m)), h = max(1, Int(r[4] * m))
+        // Satul le arată la mărime întreagă.
+        let big = n.hasPrefix("t_") || n.hasPrefix("gara") || n == "tren", m = min(1, (big ? 330 : 120) / max(r[3], r[4])), w = max(1, Int(r[3] * m)), h = max(1, Int(r[4] * m))
         guard let g = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
         g.interpolationQuality = .high; g.draw(cut, in: CGRect(x: 0, y: 0, width: w, height: h)); guard let small = g.makeImage() else { return nil }
         let i = UIImage(cgImage: small, scale: 2, orientation: .up); cache[id] = i; return i
