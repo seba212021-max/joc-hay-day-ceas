@@ -77,6 +77,41 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: $(FERMA_ID).proba
         GENERATE_INFOPLIST_FILE: "YES"
         TEST_TARGET_NAME: WatchApp
+  # Doar pentru teste în simulator: jocul deschis dintr-un meniu cu mai multe jocuri. Nu intră în IPA.
+  Colectie:
+    type: application
+    platform: watchOS
+    sources: [Apps/Colectie]
+    dependencies: [{ package: Ferma, product: FermaJoc }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(FERMA_ID).proba.colectie
+        INFOPLIST_FILE: build/Colectie-Info.plist
+        SKIP_INSTALL: "YES"
+        TARGETED_DEVICE_FAMILY: "4"
+    info:
+      path: build/Colectie-Info.plist
+      properties: { CFBundleDisplayName: Colectie, WKApplication: true, WKWatchOnly: true }
+  ProbaColectie:
+    type: bundle.ui-testing
+    platform: watchOS
+    sources: [Apps/ProbaColectie]
+    dependencies: [{ target: Colectie }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(FERMA_ID).proba.colectie.teste
+        GENERATE_INFOPLIST_FILE: "YES"
+        TEST_TARGET_NAME: Colectie
+  ProbaTelefon:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Apps/ProbaTelefon]
+    dependencies: [{ target: PhoneHost }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(FERMA_ID).proba.telefon
+        GENERATE_INFOPLIST_FILE: "YES"
+        TEST_TARGET_NAME: PhoneHost
 schemes:
   PhoneHost:
     build: { targets: { PhoneHost: all, WatchApp: all } }
@@ -85,5 +120,8 @@ schemes:
     build: { targets: { WatchApp: all } }
     run: { config: Release }
   ProbaCeas:
-    build: { targets: { WatchApp: [test], ProbaCeas: [test] } }
-    test: { targets: [ProbaCeas], config: Release }
+    build: { targets: { WatchApp: [test], ProbaCeas: [test], Colectie: [test], ProbaColectie: [test] } }
+    test: { targets: [ProbaCeas, ProbaColectie], config: Release }
+  ProbaTelefon:
+    build: { targets: { PhoneHost: [test], ProbaTelefon: [test] } }
+    test: { targets: [ProbaTelefon], config: Release }

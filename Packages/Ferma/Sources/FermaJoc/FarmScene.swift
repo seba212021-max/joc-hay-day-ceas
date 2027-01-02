@@ -3,10 +3,11 @@ import SpriteKit
 
 /// Harta fermei. Desenează starea motorului și nu ia nicio decizie de joc.
 @MainActor final class FarmScene: SKScene {
-    unowned let session: Session
+    /// Legătură tare: ecranul poate cere încă un cadru după ieșire, când nimeni altcineva nu mai ține sesiunea.
+    let session: Session
     let atlas: Atlas, world = SKNode(), over = SKNode()
     var lens: Lens, pieces: [Int: Piece] = [:], live: Life!, meter = Meter()
-    private var fresh = false, turn = 0, calm = 0.0, last = 0.0, slow = 0.0, gauge = 0.0, leadStep = -1, statics: [Int: Piece] = [:], shown = CGRect.null, halo: [SKSpriteNode] = [], ghostKey = ""
+    private var closed = false, fresh = false, turn = 0, calm = 0.0, last = 0.0, slow = 0.0, gauge = 0.0, leadStep = -1, statics: [Int: Piece] = [:], shown = CGRect.null, halo: [SKSpriteNode] = [], ghostKey = ""
     private var finger: (x: Double, y: Double)?, grabbed = false, path: (x: Double, y: Double)?, target: (x: Double, y: Double)?, hand: SKSpriteNode?, handID = ""
 
     /// Tot ce se vede dintr-un lucru. Când iese din cadru, nodurile lui părăsesc scena.
@@ -27,7 +28,7 @@ import SpriteKit
     }
     required init?(coder: NSCoder) { fatalError("nefolosit") }
     /// Eliberează tot la ieșirea din joc.
-    func teardown() { removeAllActions(); world.removeAllChildren(); over.removeAllChildren(); removeAllChildren(); pieces = [:]; statics = [:]; live.clear() }
+    func teardown() { closed = true; removeAllActions(); world.removeAllChildren(); over.removeAllChildren(); removeAllChildren(); pieces = [:]; statics = [:]; live.clear() }
 
     // MARK: oglinda stării
 
@@ -246,6 +247,7 @@ import SpriteKit
     // MARK: cadru cu cadru
 
     override func update(_ now: TimeInterval) {
+        guard !closed else { return }
         let dt = last == 0 ? 1.0 / 60 : min(0.05, now - last), real = last == 0 ? 1.0 / 60 : now - last; last = now; meter.frame(real, now); let began = ProcessInfo.processInfo.systemUptime
         if grabbed, let f = finger, lens.edge(f.x, f.y, dt: dt) { if session.ghost != nil { ghost(CGPoint(x: f.x / 2, y: f.y / 2)) } else { sweep(f) } }
         if let r = session.route { let p = r(now); target = nil; lens.drag(dx: -(p.0 - lens.x) * min(1, dt * 3) * lens.zoom, dy: -(p.1 - lens.y) * min(1, dt * 3) * lens.zoom) }
