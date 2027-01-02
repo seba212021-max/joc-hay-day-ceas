@@ -26,6 +26,10 @@
 - Notificările se cer abia după tutorial. Cel mult una la 30 de minute, grupate, în afara orelor de liniște. Se șterg doar cele cu prefixul `ferma.`.
 - Satele din întrecere și fermierii din ziar sunt simulați local. Jocul nu folosește internetul.
 
+- Scena ține sesiunea cu o legătură tare: SpriteKit mai poate cere un cadru după ieșire, iar o legătură `unowned` ar fi închis aplicația.
+- `Apps/Colectie` are identificator propriu, dar rulează doar în simulator. În IPA intră tot numai cele două identificatoare fixe.
+- Memoria la intrări repetate se măsoară fără atingeri simulate: unealta de test ține ea însăși date despre ecran și o face să pară că jocul pierde memorie.
+
 ## Reguli de joc
 - O clădire ține cel mult 9 produse gata; apoi cere să fie golită. Fără limită, simularea de 60 de zile strângea mii de produse nefolosite.
 - Bundle ID-uri fixe: `ro.fermadebuzunar.joc` și `ro.fermadebuzunar.joc.watchkitapp`. Nu se schimbă niciodată, fiindcă s-ar pierde salvarea.

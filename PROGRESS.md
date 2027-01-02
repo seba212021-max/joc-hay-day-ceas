@@ -1,6 +1,6 @@
 # Stadiul lucrului
 
-Actualizat: 30 decembrie 2026. „Simulator” înseamnă Apple Watch Series 10 (46 mm) în CI. **Nimic nu este testat încă pe ceasul real**; lista este în [TESTE-ACASA.md](TESTE-ACASA.md).
+Actualizat: 2 ianuarie 2027. „Simulator” înseamnă Apple Watch Series 10 (46 mm) în CI. **Nimic nu este testat încă pe ceasul real**; lista este în [TESTE-ACASA.md](TESTE-ACASA.md).
 
 | Etapa | Stare | Ce mai lipsește |
 |---|---|---|
@@ -23,8 +23,15 @@ Jocul automat a rulat 30 de minute fără cădere; memoria medie a mers de la 51
 ## Versiunea 0.9.0
 Toate verificările automate au trecut pe codul final: reguli, desene, 4 teste de interfață, 30 de minute de joc automat, IPA și scriptul de Windows. Versiunea trebuie creată din pagina de versiuni GitHub, cu eticheta `v0.9.0` pe ramura `claude/nice-carson-yxj4jf`; verificările se refac și fișierele se adaugă singure. Verificările au fost refăcute și au trecut și după traducerea textelor în engleză.
 
+## Verificarea finală, 2 ianuarie 2027
+Reparat: jocul se putea închide singur la ieșirea spre alt meniu; rândurile derulate treceau peste titlul meniului. Probe noi, trecute în simulator:
+- jocul deschis dintr-un meniu cu mai multe jocuri (`Apps/Colectie`): ferma rămâne după ieșire și după închiderea bruscă, procesorul se liniștește, iar memoria rămâne aceeași după 12 intrări;
+- instalarea peste jocul existent, de două ori: ferma rămâne;
+- folderul pentru PC (`scripts/pachet-pc.sh`), dezarhivat pe Windows: scriptul ia jocul din el și pregătește unealta de semnare;
+- ecranul aplicației de pe iPhone se deschide.
+
 ## Ce nu este dovedit
 - **60 FPS pe ceas.** Simulatorul nu spune nimic despre viteza ceasului. Decide testul de 3 minute.
 - **Instalarea și reînnoirea** cu Apple ID gratuit, pe iPhone-ul și ceasul tău.
-- **Copia fermei între ceas și iPhone.** Codul compilează, dar legătura dintre două dispozitive nu a fost încercată.
+- **Copia fermei între ceas și iPhone.** Încercată în simulator cu iPhone și ceas împerecheate (`.github/workflows/telefon.yml`): telefonul simulat nu recunoaște jocul instalat pe ceas, deci copia nu a putut pleca. Nu se știe dacă este o limită a simulatorului; se vede abia pe dispozitivele reale.
 - **Sunetul și vibrațiile**, care nu se pot judeca din capturi.

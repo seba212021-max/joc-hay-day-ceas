@@ -30,5 +30,5 @@ Pentru cine face aplicația-meniu (tu sau o altă sesiune Claude). Exemplul care
 
 Fiecare aplicație are spațiul ei, deci o aplicație cu **alte** identificatoare pornește cu o fermă goală. Sunt două căi:
 
-- Aplicația comună păstrează `ro.fermadebuzunar.joc` și `ro.fermadebuzunar.joc.watchkitapp` și se instalează peste ferma existentă. Ferma rămâne.
-- Aplicația comună are identificatoare noi. Înainte de trecere fă o copie cu **Back up from watch**, salveaz-o în Fișiere, apoi pune-o în aplicația nouă cu **Send a farm to the watch…**. Dezinstalează jocul vechi abia după ce vezi ferma în cel nou.
+- **Recomandat:** aplicația comună păstrează `ro.fermadebuzunar.joc` și `ro.fermadebuzunar.joc.watchkitapp`, folosește același Apple ID și se instalează peste ferma existentă. Ferma rămâne.
+- Aplicația comună are identificatoare noi. Înainte de trecere fă o copie cu **Back up from watch**, salveaz-o în Fișiere, apoi pune-o în aplicația nouă cu **Send a farm to the watch…**. Dezinstalează jocul vechi abia după ce vezi ferma în cel nou. Copia prin iPhone **nu este încă dovedită** pe dispozitive reale (vezi `PROGRESS.md`), așa că încearc-o înainte să te bazezi pe ea.
