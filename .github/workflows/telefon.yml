@@ -1,6 +1,9 @@
-# Aplicația de pe iPhone, împerecheată cu un ceas simulat. Se pornește manual; nu face parte din publicarea unei versiuni.
+# Aplicația de pe iPhone, împerecheată cu un ceas simulat. Pornește când se schimbă aplicația de pe iPhone sau manual; nu face parte din publicarea unei versiuni.
 name: Telefon
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/telefon.yml, scripts/proba-telefon.sh, 'Apps/ProbaTelefon/**', 'Apps/PhoneHost/**', 'Apps/Shared/**', 'Packages/Ferma/Sources/FermaTelefon/**']
 concurrency: { group: 'telefon-${{ github.ref }}', cancel-in-progress: true }
 permissions: { contents: read }
 env: { DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer }
