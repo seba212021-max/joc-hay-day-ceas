@@ -1,0 +1,18 @@
+# Ce rămâne în memorie după ieșirea din joc. Pornește când se schimbă proba sau manual.
+name: Memorie
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/memorie.yml, scripts/proba-memorie.sh]
+concurrency: { group: 'memorie-${{ github.ref }}', cancel-in-progress: true }
+permissions: { contents: read }
+env: { DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer }
+jobs:
+  memorie:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: (which xcodegen || brew install xcodegen) && xcodegen generate
+      - run: xcodebuild -quiet -project FermaDeBuzunar.xcodeproj -scheme ProbaCeas -configuration Release -destination 'generic/platform=watchOS Simulator' -derivedDataPath build/sim ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build-for-testing
+      - run: DETALII=1 bash scripts/proba-memorie.sh build/sim 12 "plina plina+meniu"
