@@ -87,13 +87,26 @@ jobs:
           shasum -a 256 FermaDeBuzunar.ipa | tee FermaDeBuzunar.ipa.sha256
       - uses: actions/upload-artifact@v4
         with: { name: ipa, path: 'FermaDeBuzunar.ipa*' }
-  windows:
-    runs-on: windows-latest
+  # Un singur ZIP pentru PC: jocul compilat, instalarea și tot codul.
+  pachet:
+    runs-on: ubuntu-latest
     needs: ipa
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: ipa, path: ipa }
+      - run: bash scripts/pachet-pc.sh ipa Ferma-de-Buzunar-PC.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: Ferma-de-Buzunar-PC, path: Ferma-de-Buzunar-PC.zip, compression-level: 0 }
+  windows:
+    runs-on: windows-latest
+    needs: pachet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: ipa, path: ipa }
+      - uses: actions/download-artifact@v4
+        with: { name: Ferma-de-Buzunar-PC, path: pachet }
       - name: Scriptul de reînnoire, fără telefon
         shell: powershell
         run: |
@@ -104,6 +117,14 @@ jobs:
           Get-ChildItem -Recurse $env:FERMA_FOLDER | Select-Object -First 30 FullName, Length
           if (-not (Test-Path "$env:FERMA_FOLDER\FermaDeBuzunar.ipa")) { throw 'Lipseste IPA-ul' }
           if (-not (Test-Path "$env:FERMA_FOLDER\WatchBridge\WatchBridge.exe")) { throw 'Lipseste WatchBridge' }
+          # Folderul pentru PC: dezarhivat într-o cale cu spații, scriptul ia jocul de lângă el
+          $pc = Join-Path $env:RUNNER_TEMP 'Jocuri ceas\Ferma'; Expand-Archive pachet\Ferma-de-Buzunar-PC.zip $pc
+          $env:FERMA_FOLDER = $null; $env:FERMA_IPA_LOCAL = $null
+          $iesire = powershell -NoProfile -ExecutionPolicy Bypass -File "$pc\reinnoieste.ps1" | Out-String; $iesire
+          if ($LASTEXITCODE -ne 0) { throw "Folderul pentru PC: cod $LASTEXITCODE" }
+          if ($iesire -notmatch 'din acest folder') { throw 'Nu a folosit jocul din folder' }
+          foreach ($f in 'REINNOIESTE.bat', 'CITESTE-MA.txt', 'instalare-pc\FermaDeBuzunar.ipa', 'instalare-pc\WatchBridge\WatchBridge.exe', 'cod\project.yml', 'cod\INTEGRARE.md', 'cod\Packages\Ferma\Package.swift') { if (-not (Test-Path "$pc\$f")) { throw "Lipseste $f" } }
+          $env:FERMA_FOLDER = Join-Path $env:RUNNER_TEMP 'Ferma cu spatii'; $env:FERMA_IPA_LOCAL = "$PWD\ipa"
           # IPA stricat: scriptul trebuie sa refuze si sa pastreze copia buna
           $bun = (Get-FileHash "$env:FERMA_FOLDER\FermaDeBuzunar.ipa").Hash
           Set-Content ipa\FermaDeBuzunar.ipa 'gresit'
@@ -112,17 +133,19 @@ jobs:
           exit 0
   publicare:
     if: github.ref_type == 'tag'
-    needs: [reguli, arta, ceas, ipa, windows, proba-lunga]
+    needs: [reguli, arta, ceas, ipa, pachet, windows, proba-lunga]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: ipa }
+      - uses: actions/download-artifact@v4
+        with: { name: Ferma-de-Buzunar-PC }
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           sha256sum -c FermaDeBuzunar.ipa.sha256
-          F="FermaDeBuzunar.ipa FermaDeBuzunar.ipa.sha256 instalare/REINNOIESTE.bat instalare/reinnoieste.ps1 instalare/reinnoieste.command"
-          N="IPA nesemnat (iPhone + Apple Watch), trecut prin toate verificările. Pe Windows descarcă REINNOIESTE.bat și dă dublu-click. Pașii: INSTALARE.md din repo."
+          F="Ferma-de-Buzunar-PC.zip FermaDeBuzunar.ipa FermaDeBuzunar.ipa.sha256 instalare/REINNOIESTE.bat instalare/reinnoieste.ps1 instalare/reinnoieste.command"
+          N="IPA nesemnat (iPhone + Apple Watch), trecut prin toate verificările. Pentru PC: descarcă Ferma-de-Buzunar-PC.zip (joc, instalare și cod), dezarhivează-l și dă dublu-click pe REINNOIESTE.bat. Pașii: INSTALARE.md din repo."
           # Dacă versiunea a fost creată din pagina GitHub, fișierele se adaugă la ea.
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then gh release upload "$GITHUB_REF_NAME" $F --clobber; gh release edit "$GITHUB_REF_NAME" --prerelease=false --latest --title "Ferma de Buzunar $GITHUB_REF_NAME" --notes "$N"
           else gh release create "$GITHUB_REF_NAME" $F --latest --title "Ferma de Buzunar $GITHUB_REF_NAME" --notes "$N"; fi

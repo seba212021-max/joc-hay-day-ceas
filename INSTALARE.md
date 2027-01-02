@@ -16,8 +16,8 @@ Ai nevoie de: un PC cu Windows 10 sau 11, un cablu pentru iPhone, iPhone cu iOS 
 
 1. Instalează **Apple Devices** din Microsoft Store și pornește-l o dată.
 2. Conectează iPhone-ul prin cablu, deblochează-l și apasă **Ai încredere**.
-3. Descarcă `REINNOIESTE.bat` de pe [pagina cu versiuni](https://github.com/seba212021-max/joc-hay-day-ceas/releases/latest). Fă dublu-click pe el. Dacă Windows spune „Windows protected your PC”, apasă **More info**, apoi **Run anyway**.
-4. Scriptul descarcă jocul în `Documente\Ferma de Buzunar`, îl verifică și pornește **WatchBridge**, unealta care semnează și instalează.
+3. Dacă ai folderul pregătit pentru PC (`Ferma-de-Buzunar-PC.zip`, dezarhivat cu click dreapta > **Extract All**), deschide-l. Altfel, descarcă `REINNOIESTE.bat` de pe [pagina cu versiuni](https://github.com/seba212021-max/joc-hay-day-ceas/releases/latest). Fă dublu-click pe `REINNOIESTE.bat`. Dacă Windows spune „Windows protected your PC”, apasă **More info**, apoi **Run anyway**.
+4. Scriptul ia jocul din folder sau, dacă nu este acolo, îl descarcă în `Documente\Ferma de Buzunar`. Îl verifică și pornește **WatchBridge**, unealta care semnează și instalează.
 5. În WatchBridge: alege iPhone-ul, apoi asociază ceasul. Ține ceasul pe mână, deblocat, lângă telefon.
 6. Pornește **Developer Mode** (vezi mai jos).
 7. Conectează-te cu Apple ID-ul, alege fișierul `FermaDeBuzunar.ipa` (calea este deja copiată: `Ctrl+V`) și pornește instalarea.

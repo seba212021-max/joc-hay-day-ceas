@@ -1,5 +1,6 @@
 ﻿# Ferma de Buzunar: ia ultimul IPA, verifică PC-ul și telefonul, pregătește WatchBridge pentru semnare și instalare.
 # Nu cere și nu salvează parola Apple ID; aceasta se scrie numai în fereastra WatchBridge.
+# Dacă FermaDeBuzunar.ipa și suma lui stau lângă script, le folosește pe acelea și nu descarcă jocul.
 # Pentru teste: FERMA_TEST=1 (nu deschide nimic), FERMA_FOLDER (destinația), FERMA_IPA_LOCAL (folder cu IPA și sumă).
 $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
@@ -8,6 +9,9 @@ $repo = 'https://github.com/seba212021-max/joc-hay-day-ceas/releases/latest/down
 $wbUrl = 'https://github.com/AdminZachary/WatchBridge/releases/download/v0.1.10/watchbridge-windows.zip'
 $wbSum = '931e343ef139b33a1bcbc3872c30f1891ad31ffb6cad402ddf46f6e77661526e'
 $folder = if ($env:FERMA_FOLDER) { $env:FERMA_FOLDER } else { Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Ferma de Buzunar' }
+# Jocul aflat lângă script (folderul pregătit pentru PC) are prioritate față de descărcare.
+$local = if ($env:FERMA_IPA_LOCAL) { $env:FERMA_IPA_LOCAL } elseif ((Test-Path (Join-Path $PSScriptRoot 'FermaDeBuzunar.ipa')) -and (Test-Path (Join-Path $PSScriptRoot 'FermaDeBuzunar.ipa.sha256'))) { $PSScriptRoot } else { $null }
+if (-not $env:FERMA_FOLDER -and $local -eq $PSScriptRoot) { $folder = Join-Path $PSScriptRoot 'instalare-pc' }
 $ipa = Join-Path $folder 'FermaDeBuzunar.ipa'; $nota = Join-Path $folder 'ultima-reinnoire.txt'
 $temp = Join-Path ([IO.Path]::GetTempPath()) ('ferma-' + [Guid]::NewGuid().ToString('N'))
 function Ok($t) { Write-Host "  [OK] $t" -ForegroundColor Green }
@@ -27,7 +31,7 @@ try {
     Pas '1/4  Jocul'
     $nou = Join-Path $temp 'FermaDeBuzunar.ipa'; $suma = "$nou.sha256"
     try {
-        if ($env:FERMA_IPA_LOCAL) { Copy-Item (Join-Path $env:FERMA_IPA_LOCAL 'FermaDeBuzunar.ipa*') $temp }
+        if ($local) { Copy-Item (Join-Path $local 'FermaDeBuzunar.ipa*') $temp }
         else {
             Invoke-WebRequest -UseBasicParsing "$repo/FermaDeBuzunar.ipa" -OutFile $nou
             Invoke-WebRequest -UseBasicParsing "$repo/FermaDeBuzunar.ipa.sha256" -OutFile $suma
@@ -35,7 +39,7 @@ try {
         $bun = ((Get-Content -Raw $suma).Trim() -split '\s+')[0]
         if ((Get-FileHash -Algorithm SHA256 $nou).Hash -ne $bun) { throw 'fișierul descărcat este incomplet' }
         if (-not (Versiune $nou)) { throw 'fișierul nu conține aplicația de ceas' }
-        Move-Item -Force $nou $ipa; Ok 'Am ultima versiune.'
+        Move-Item -Force $nou $ipa; if ($local) { Ok 'Am luat jocul din acest folder.' } else { Ok 'Am ultima versiune.' }
     } catch {
         if ((Test-Path $ipa) -and (Versiune $ipa)) { Atentie "Nu am putut lua ultima versiune ($($_.Exception.Message)). Folosesc copia de pe PC." }
         else { throw "Nu am putut descărca jocul și nu există o copie pe PC. Verifică internetul. ($($_.Exception.Message))" }

@@ -5,6 +5,7 @@ Un joc de fermă făcut pentru Apple Watch Series 10 (46 mm). Se joacă direct p
 - **Instalare și reînnoire:** [INSTALARE.md](INSTALARE.md)
 - **Ce este gata și ce nu:** [PROGRESS.md](PROGRESS.md)
 - **Teste de făcut pe ceasul real:** [TESTE-ACASA.md](TESTE-ACASA.md)
+- **Ferma într-o aplicație cu mai multe jocuri:** [INTEGRARE.md](INTEGRARE.md)
 - **Decizii tehnice:** [DECISIONS.md](DECISIONS.md) · **Specificația:** [SPEC.md](SPEC.md) · **Stilul grafic:** [STIL.md](STIL.md)
 
 ## Cum este făcut
