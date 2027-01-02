@@ -102,7 +102,7 @@ struct Board<C: View>: View {
     var body: some View {
         VStack(spacing: 0) {
             Headline(title)
-            TimelineView(.periodic(from: .now, by: 1)) { t in ScrollView { VStack(spacing: 6) { content(t.date.timeIntervalSince1970) }.padding(.horizontal, 10).padding(.top, 3).padding(.bottom, 58) }.scrollIndicators(.hidden) }
+            TimelineView(.periodic(from: .now, by: 1)) { t in ScrollView { VStack(spacing: 6) { content(t.date.timeIntervalSince1970) }.padding(.horizontal, 10).padding(.top, 3).padding(.bottom, 58) }.scrollIndicators(.hidden) }.clipped()   // fără tăiere, rândurile derulate trec peste titlu
         }.background(Timber()).overlay(alignment: .bottom) { LinearGradient(colors: [.clear, Paint.bark.opacity(0.85)], startPoint: .top, endPoint: .bottom).frame(height: 40).ignoresSafeArea().allowsHitTesting(false) }.overlay(alignment: .bottomLeading) { Shut(action: close) }.accessibilityIdentifier("meniu")
     }
 }

@@ -3,7 +3,7 @@ import AVFoundation
 /// Sunetele și muzica fermei. Categoria „ambient” respectă modul silențios și lasă muzica altor aplicații să meargă.
 @MainActor final class SoundBox {
     private let engine = AVAudioEngine(), song = AVAudioPlayerNode(); private var voices: [AVAudioPlayerNode] = [], next = 0
-    private var buffers: [String: AVAudioPCMBuffer] = [:], last: [String: Double] = [:], playing: String?, wired = false, running = false, watchers: [NSObjectProtocol] = []
+    private var buffers: [String: AVAudioPCMBuffer] = [:], last: [String: Double] = [:], playing: String?, wired = false, running = false, over = false, watchers: [NSObjectProtocol] = []
     var effects = true
     var music = true { didSet { if oldValue != music { refresh() } } }
     private func load(_ n: String) -> AVAudioPCMBuffer? {
@@ -12,7 +12,7 @@ import AVFoundation
         buffers[n] = b; return b
     }
     func start() {
-        guard !running, effects || music, let probe = load("atinge") else { return }
+        guard !over, !running, effects || music, let probe = load("atinge") else { return }
         if !wired {
             wired = true; for _ in 0..<8 { let v = AVAudioPlayerNode(); engine.attach(v); engine.connect(v, to: engine.mainMixerNode, format: probe.format); voices.append(v) }
             engine.attach(song); engine.connect(song, to: engine.mainMixerNode, format: load("muzica_zi")?.format ?? probe.format)
@@ -25,8 +25,8 @@ import AVFoundation
     }
     private func again() { running = false; start() }
     func pause() { guard running else { return }; running = false; song.stop(); playing = nil; engine.pause() }
-    /// Oprire completă la ieșirea din joc.
-    func stop() { running = false; playing = nil; song.stop(); voices.forEach { $0.stop() }; engine.stop(); watchers.forEach(NotificationCenter.default.removeObserver); watchers = []; buffers = [:]; try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
+    /// Oprire completă la ieșirea din joc. O repornire cerută de sistem chiar atunci nu mai are efect.
+    func stop() { over = true; running = false; playing = nil; song.stop(); voices.forEach { $0.stop() }; engine.stop(); watchers.forEach(NotificationCenter.default.removeObserver); watchers = []; buffers = [:]; try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
     /// Același sunet cu `k` semitonuri de pentatonică mai sus, calculat o singură dată.
     private func raised(_ n: String, _ k: Int) -> AVAudioPCMBuffer? {
         guard k > 0 else { return load(n) }; let id = "\(n)#\(k)"; if let b = buffers[id] { return b }; guard let a = load(n), let src = a.floatChannelData?[0] else { return load(n) }
