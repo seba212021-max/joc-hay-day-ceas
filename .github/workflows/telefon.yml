@@ -1,0 +1,17 @@
+# Aplicația de pe iPhone, împerecheată cu un ceas simulat. Se pornește manual; nu face parte din publicarea unei versiuni.
+name: Telefon
+on: workflow_dispatch
+concurrency: { group: 'telefon-${{ github.ref }}', cancel-in-progress: true }
+permissions: { contents: read }
+env: { DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer }
+jobs:
+  telefon:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: (which xcodegen || brew install xcodegen) && xcodegen generate
+      - run: bash scripts/proba-telefon.sh build/tel capturi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: telefon, path: capturi }
