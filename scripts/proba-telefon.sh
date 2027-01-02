@@ -16,8 +16,12 @@ xcodebuild -project FermaDeBuzunar.xcodeproj -scheme ProbaTelefon -configuration
 A=$(find "$DD/Build/Products" -maxdepth 2 -name PhoneHost.app | head -1); C="$A/Watch/WatchApp.app"; [ -d "$C" ] || { echo "Ceasul lipsește din aplicație"; exit 1; }
 xcrun simctl boot "$P"; xcrun simctl boot "$W"; xcrun simctl bootstatus "$P" -b >/dev/null; xcrun simctl bootstatus "$W" -b >/dev/null
 codesign -dv "$A" 2>&1 | grep -E 'Identifier|Signature'; codesign -dv "$C" 2>&1 | grep -E 'Identifier|Signature'
-xcrun simctl install "$P" "$A" && xcrun simctl install "$W" "$C" && xcrun simctl launch "$P" $ID && xcrun simctl launch "$W" $ID.watchkitapp || exit 1
-sleep 25; xcrun simctl list pairs | grep -A2 '(active, connected)'
+# Telefonul află cu întârziere ce este instalat pe ceas: se încearcă pe rând așteptarea și repornirea amândurora.
+vede() { xcrun simctl launch --terminate-running-process "$P" $ID >/dev/null; xcrun simctl launch "$W" $ID.watchkitapp >/dev/null; for k in $(seq 6); do sleep 10; xcrun simctl spawn "$P" log show --last 15s --style compact --predicate 'process == "PhoneHost" AND subsystem BEGINSWITH "com.apple.wc"' 2>/dev/null | grep -q 'appInstalled: YES' && { echo "telefon vede jocul: $1"; return 0; }; done; echo "telefon nu vede jocul: $1"; return 1; }
+porneste() { for d in "$P" "$W"; do xcrun simctl boot "$d" 2>/dev/null; xcrun simctl bootstatus "$d" -b >/dev/null; done; }
+xcrun simctl install "$W" "$C" && xcrun simctl install "$P" "$A" || exit 1
+vede "ceasul instalat primul" || { xcrun simctl shutdown "$W"; xcrun simctl shutdown "$P"; porneste; vede "după repornire"; } || { xcrun simctl uninstall "$W" $ID.watchkitapp; sleep 5; xcrun simctl install "$P" "$A"; sleep 20; xcrun simctl install "$W" "$C"; vede "reinstalat pe ceas"; }
+xcrun simctl list pairs | grep -A2 '(active, connected)'
 xcodebuild -project FermaDeBuzunar.xcodeproj -scheme ProbaTelefon -configuration Release -destination "platform=iOS Simulator,id=$P" -derivedDataPath "$DD" -resultBundlePath build/telefon.xcresult test-without-building 2>&1 | tee proba-tel.log | grep -E "error:|Test Case|\*\*"; R=${PIPESTATUS[0]}
 [ "$R" = 0 ] || { echo "== legătura, văzută de telefon"; xcrun simctl spawn "$P" log show --last 6m --style compact --predicate 'process == "wcd" OR (process == "PhoneHost" AND subsystem BEGINSWITH "com.apple.wc")' 2>/dev/null | grep -iE 'ferma|paired|installed|error|fail' | cut -c1-400 | tail -60; }
 xcrun simctl io "$W" screenshot "$OUT/ceas impreuna cu telefonul.png" >/dev/null 2>&1
