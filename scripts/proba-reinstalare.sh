@@ -14,8 +14,9 @@ for k in 1 2; do
   python3 - "$2" "$(dosar)/ferma.fermasave" <<'P'
 import json, sys
 a, b = (json.loads(open(p, 'rb').read().split(b'\n', 1)[1]) for p in sys.argv[1:3])
-rau = [k for k in ('created', 'xp', 'tutorial', 'zones', 'cleared') if a.get(k) != b.get(k)] + (['things'] if {t['id'] for t in a['things']} != {t['id'] for t in b['things']} else [])
-print('instalare peste: xp', b['xp'], 'monede', b['coins'], 'lucruri', len(b['things']), 'timp mers mai departe:', b['clock'] > a['clock']); sys.exit('S-a schimbat: ' + ', '.join(rau) if rau else 0)
+# experiența și banii pot doar să crească: camionul plecat se întoarce între timp
+rau = [k for k in ('created', 'tutorial', 'zones', 'cleared') if a.get(k) != b.get(k)] + [k for k in ('xp', 'coins') if b[k] < a[k]] + (['things'] if {t['id'] for t in a['things']} != {t['id'] for t in b['things']} else [])
+print('instalare peste: xp', b['xp'], 'monede', b['coins'], 'lucruri', len(b['things'])); sys.exit('S-a schimbat: ' + ', '.join(rau) if rau else 0)
 P
 done
 rm -rf "$(dosar)"; echo "TRECUT: ferma a rămas după două instalări peste"
