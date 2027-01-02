@@ -3,7 +3,7 @@ on:
   push:
     branches: ['**']
     tags: ['v*']
-    paths-ignore: ['**.md']
+    paths-ignore: ['**.md', .github/workflows/telefon.yml, scripts/proba-telefon.sh, 'Apps/ProbaTelefon/**']
   workflow_dispatch:
 concurrency: { group: 'ci-${{ github.ref }}', cancel-in-progress: true }
 permissions: { contents: write }
