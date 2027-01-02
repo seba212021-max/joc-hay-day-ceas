@@ -34,6 +34,8 @@ jobs:
         run: bash scripts/ci-capturi.sh build/sim capturi "$(cat scripts/scene.txt)"
       - name: Instalare peste jocul existent
         run: bash scripts/proba-reinstalare.sh build/sim Packages/Ferma/Tests/FarmCoreTests/Fixtures/v0.1.0.fermasave
+      - name: Memoria după ieșiri repetate din joc
+        run: bash scripts/proba-memorie.sh build/sim 8 "plina+meniu"
       - name: Teste de interfață
         run: |
           set -o pipefail
